@@ -248,8 +248,16 @@ body .MillenniumSettings .DialogControlsSection.MillenniumButtonsSection {
 */
 body .MillenniumSettings .PagedSettingsDialog_PageListItem {
     color: rgb(var(--st-text-soft, 186, 194, 222)) !important;
-    box-shadow: inset 0 0 0 1px rgba(88, 91, 112, 0.45) !important;
-    transition: background-color 0.12s ease, box-shadow 0.12s ease;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    border-radius: 999px !important;
+    /* One edge, one radius. The rest edge is 2px inset so it sits exactly
+       on the 2px gradient ring from hover-rings.css. A 1px edge on a small
+       radius read as tiny specks at every corner. */
+    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(69, 71, 90, 0.9)) !important;
+    transition: background-color 0.15s ease-out;
 }
 
 body .MillenniumSettings .PagedSettingsDialog_PageListItem:hover {
@@ -258,7 +266,9 @@ body .MillenniumSettings .PagedSettingsDialog_PageListItem:hover {
 
 body .MillenniumSettings .PagedSettingsDialog_PageListItem.Active {
     background-color: rgba(var(--st-surface-0, 49, 50, 68), 0.55) !important;
-    box-shadow: inset 0 0 0 1px rgba(137, 180, 250, 0.85) !important;
+    /* Active keeps its ring on via hover-rings.css (mocha-settings.css
+       sets ::after opacity to 1); the rest edge drops away under it. */
+    box-shadow: none !important;
 }
 
 
