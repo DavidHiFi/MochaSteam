@@ -348,7 +348,7 @@
 }
 
 ._25YVDTaClw6Y2COPsU0UaV ._1FnTqlsi2_-TJf1d5apoS6 {
-    background-color: rgb(var(--st-accent-1));
+    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
 }
 
 
@@ -1423,6 +1423,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
 :is(._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX,
     ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi,
     ._3qDWQGB0rtwM3qpXTb11Q-.MenuButton,
+    .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-,
     .DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ,
     ._1kCN0pAntrcGCSmcc-vYdk):not(#a):not(#b) {
     position: relative !important;
@@ -1436,6 +1437,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
 :is(._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX,
     ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi,
     ._3qDWQGB0rtwM3qpXTb11Q-.MenuButton,
+    .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-,
     .DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ,
     ._1kCN0pAntrcGCSmcc-vYdk):not(#a):not(#b)::after {
     content: "" !important;
@@ -1455,6 +1457,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
 :is(._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX,
     ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi,
     ._3qDWQGB0rtwM3qpXTb11Q-.MenuButton,
+    .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-,
     .DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ,
     ._1kCN0pAntrcGCSmcc-vYdk):not(#a):not(#b):hover {
     background: rgba(17, 17, 27, .85) !important;
@@ -1463,6 +1466,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
 :is(._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX,
     ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi,
     ._3qDWQGB0rtwM3qpXTb11Q-.MenuButton,
+    .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-,
     .DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ,
     ._1kCN0pAntrcGCSmcc-vYdk):not(#a):not(#b):hover::after { opacity: 1 !important; }
 
@@ -1776,6 +1780,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     margin: 0 0 12px !important;
     padding: 12px !important;
     border-radius: 12px !important;
+    overflow: hidden !important;
 }
 /* The progress track was a square edge round a rounded bar. */
 ._2YzOLNBx6TonKU0Zmp20l4.ProgressBar:not(#a):not(#b) {
@@ -1785,7 +1790,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     background: rgb(24, 24, 37) !important;
 }
 ._2YzOLNBx6TonKU0Zmp20l4.ProgressBar > ._1u7tlq5OcUVR8p7-ic_ZVw:not(#a):not(#b) {
-    background: none !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
     border-radius: 8px !important;
 }
 /* Controller row: the icon no longer sits 12px further in than the text. */
@@ -1813,6 +1818,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     border-radius: 16px !important;
     background: rgba(24, 24, 37, .6) !important;
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, .9) !important;
+    overflow: hidden !important;
     transition: background-color .15s !important;
 }
 .S2Fu9HxHCA5MaCLGrN2ib .UVeN0kaD3zv1feMj_mMw5.Event:not(#a):not(#b):not(#c):hover {
