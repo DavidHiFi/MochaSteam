@@ -252,7 +252,7 @@ body.v6 .game_area_dlc_row {
     color: rgb(var(--st-text-strong)) !important;
 }
 body.v6 .game_area_dlc_row:hover {
-    background: rgba(var(--st-surface-1), 0.6) !important;
+    background: rgba(var(--st-surface-0), 0.6) !important;
 }
 body.v6 .game_area_dlc_row .game_area_dlc_name {
     color: rgb(var(--st-text-strong)) !important;
@@ -282,7 +282,7 @@ body.v6 .rightcol a.linkbar {
 body.v6 #category_block .game_area_details_specs_ctn:hover,
 body.v6 #category_block a[class]:has(> div:first-child + div:last-child):hover,
 body.v6 .rightcol a.linkbar:hover {
-    background: rgba(var(--st-surface-1), 0.6) !important;
+    background: rgba(var(--st-surface-0), 0.6) !important;
 }
 body.v6 #category_block .game_area_details_specs_ctn > div,
 body.v6 #category_block a[class]:has(> div:first-child + div:last-child) > div {

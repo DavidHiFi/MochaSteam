@@ -1688,7 +1688,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
     border: 3px solid rgb(255, 255, 255);
     border-radius: var(--st-border-radius);
     color: rgb(255, 255, 255);
-    background-color: rgb(255, 255, 255, .2);
+    background-color: rgb(49, 50, 68);
 }
 
 .game_bg.application .game_meta_data .shared_game_rating:not(:has(.game_rating_icon)) .game_rating_title {
@@ -1700,7 +1700,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
     content: "0";
     border: 3px solid rgb(255, 255, 255);
     color: rgb(255, 255, 255);
-    background-color: rgb(255, 255, 255, .2);
+    background-color: rgb(49, 50, 68);
 }
 
 /*^ 3+ */
@@ -1708,7 +1708,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
     content: "3";
     border: 3px solid rgb(255, 255, 255);
     color: rgb(255, 255, 255);
-    background-color: rgb(255, 255, 255, .2);
+    background-color: rgb(49, 50, 68);
 }
 
 /*^ 6+ */

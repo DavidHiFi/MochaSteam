@@ -83,7 +83,7 @@ body .ControlBox.Variant-basic:not(#a) {
     color: rgb(205, 214, 244) !important;
 }
 body .ControlBox.Variant-basic:not(#a):hover {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
 }
 body .ControlBox.Variant-basic:not(#a)::after {
     content: "";
@@ -126,7 +126,7 @@ body .DriveSettingsButton:not(#a) {
     box-shadow: inset 0 0 0 2px var(--st-edge) !important;
 }
 body .DriveSettingsButton:not(#a):hover {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
 }
 
 /* Game recording intro */
@@ -207,7 +207,7 @@ body .DialogCheckbox:not(#a) .SVGIcon_DialogCheck linearGradient stop:last-child
     stop-color: #cba6f7 !important;
 }
 body .SinglePageIntro .Bullet.Muted .IconCircle:not(#a) {
-    background-color: rgb(88, 91, 112) !important;
+    background-color: rgb(49, 50, 68) !important;
     color: rgb(205, 214, 244) !important;
 }
 

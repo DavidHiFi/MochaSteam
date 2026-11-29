@@ -37,7 +37,6 @@ body [class*="MillenniumThemes_ThemeItem"],
 ._3_xMyCJAh_Dv99KgZ54P3j,
 ._8YrRmy_c6O0FCxFT8gjqo,
 ._3IWn-2rn7x98o5fDd0rAxb,
-._1HS4twEHtDJ_8MWgJT4VBd,
 ._1VNuYHM6BPBOJspC6zPf5r,
 ._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR,
 ._3x1HklzyDs4TEjACrRO2tB ._2PF_m-I5yte3WnQhpcz8RC,
@@ -82,7 +81,6 @@ body [class*="MillenniumThemes_ThemeItem"]::after,
 ._3_xMyCJAh_Dv99KgZ54P3j::after,
 ._8YrRmy_c6O0FCxFT8gjqo::after,
 ._3IWn-2rn7x98o5fDd0rAxb::after,
-._1HS4twEHtDJ_8MWgJT4VBd::after,
 ._1VNuYHM6BPBOJspC6zPf5r::after,
 ._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR::after,
 ._3x1HklzyDs4TEjACrRO2tB ._2PF_m-I5yte3WnQhpcz8RC::after,
@@ -139,7 +137,6 @@ body [class*="MillenniumThemes_ThemeItem"]:hover::after,
 ._3_xMyCJAh_Dv99KgZ54P3j:hover::after,
 ._8YrRmy_c6O0FCxFT8gjqo:hover::after,
 ._3IWn-2rn7x98o5fDd0rAxb:hover::after,
-._1HS4twEHtDJ_8MWgJT4VBd:hover::after,
 ._1VNuYHM6BPBOJspC6zPf5r:hover::after,
 ._1VNuYHM6BPBOJspC6zPf5r._3-SbBb63lDnu6LzKV-q3Cg::after,
 ._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR:hover::after,
@@ -211,33 +208,6 @@ body .MillenniumSettings .DialogControlsSection:has(:is(.DialogDropDown, input, 
     opacity: 1;
 }
 
-/* Main downloads page edge. The library sidebar keeps its own resting edge in
-   sidebar.css and uses the existing LeftListSizableContainer hover ring above. */
-.RGNMWtyj73_-WdhflrmuY:has(> .st-downloads-sidebar) {
-    position: relative;
-    border-radius: var(--st-border-radius, 16px);
-    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(69, 71, 90, 0.9));
-}
-.RGNMWtyj73_-WdhflrmuY:has(> .st-downloads-sidebar)::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    border-radius: inherit;
-    padding: 2px;
-    background: var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.15s ease-out;
-    pointer-events: none;
-}
-.RGNMWtyj73_-WdhflrmuY:has(> .st-downloads-sidebar):hover::after {
-    opacity: 1;
-}
-
 /* URL bar over store pages (2026-11-09 round 6): the whole bar is a dock and
    gets the ring on hover; the address inside is a pill with its own resting
    edge, a surface fill on hover and its own ring. Both hosts are already
@@ -280,7 +250,7 @@ body .UkR3sY319PuaUNuUWks2K.URLBar ._2m_orETo6AghzAnc0sISCt.URLBarText {
 }
 body .UkR3sY319PuaUNuUWks2K.URLBar ._2m_orETo6AghzAnc0sISCt.URLBarText:hover,
 body .UkR3sY319PuaUNuUWks2K.URLBar .StatusIcon:hover {
-    background: rgba(69, 71, 90, 0.85) !important;
+    background: rgba(49, 50, 68, 0.85) !important;
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
 }
 body .UkR3sY319PuaUNuUWks2K.URLBar ._2m_orETo6AghzAnc0sISCt.URLBarText .URL {

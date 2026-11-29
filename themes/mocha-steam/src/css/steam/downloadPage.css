@@ -210,7 +210,7 @@
 ._1VNuYHM6BPBOJspC6zPf5r:hover ._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:enabled:hover:not(#a),
 ._1VNuYHM6BPBOJspC6zPf5r.IbePLaw-vSvhG1GTenYFg ._3oavRVhIS9tC3vBsFT4Ggi.DialogButton:enabled._2xR-V97DWI7svSjgiCb3N-:hover:not(#a) {
     border-color: transparent !important;
-    background: linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
+    background: linear-gradient(#181825, #181825) padding-box,
         var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) border-box !important;
     color: rgb(205, 214, 244) !important;
 }
@@ -228,7 +228,7 @@
     border-radius: var(--st-border-radius, 16px) !important;
 }
 ._1VNuYHM6BPBOJspC6zPf5r:hover ._1vMU1vG5ZtLihr3mfXUymR._2XedpgsgZ3gMAUuPRtnfld div:not(#a) {
-    background-color: rgb(108, 112, 134) !important;
+    background-color: rgb(var(--st-surface-0, 49, 50, 68)) !important;
 }
 
 /* Section list drop zone, divider rule, and auto-update hours hover */
@@ -268,7 +268,6 @@
 ._3Mbhnlk1Go2j8yCdjthzc7._2KB3yVOsiRCK9qK6mwKl9c:not(#a) {
     border-radius: 16px !important;
     overflow: hidden !important;
-    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, .9) !important;
 }
 ._1SyggnJY6qbRSmbZpkK3-H.SectionItemStatus:not(#a) {
     flex: 0 1 auto !important;
@@ -285,4 +284,38 @@
     -webkit-line-clamp: 2 !important;
     overflow: hidden !important;
     min-width: 0 !important;
+}
+
+.AppDetailsTransitionGroup:has(> .AppDetailsMain > .DownloadsPage),
+.DownloadsPage > .TopSection {
+    border-radius: var(--st-border-radius, 16px);
+}
+
+.AppDetailsTransitionGroup:has(> .AppDetailsMain > .DownloadsPage)::after,
+.DownloadsPage > .TopSection::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 2px;
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    background: var(--st-edge, rgba(69, 71, 90, .9));
+}
+
+.AppDetailsTransitionGroup:has(> .AppDetailsMain > .DownloadsPage):hover::after,
+.DownloadsPage > .TopSection:hover::after {
+    background: var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7));
+}
+
+.DownloadsPage .SectionItemButtons:has(button.RemoveFromQueue) {
+    margin-inline-end: 8px;
+}
+
+.DownloadsPage button.RemoveAllButton.DialogButton:not(:disabled):is(:hover, :focus-visible, .gpfocus) {
+    border-color: transparent !important;
+    background: linear-gradient(#181825, #181825) padding-box,
+        var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box !important;
 }

@@ -147,7 +147,7 @@ i:is(.fa-brands, .fab) {
 }
 .luatools-api-item[style*="pointer"]:hover,
 :is(.luatools-overlay, .luatools-settings-overlay, .luatools-loadedapps-overlay, .luatools-alert-overlay, .luatools-confirm-overlay) a:not(.luatools-btn):hover {
-    background: rgba(69, 71, 90, 0.75) !important;
+    background: rgba(49, 50, 68, 0.75) !important;
     color: rgb(255, 255, 255) !important;
 }
 
@@ -166,7 +166,7 @@ i:is(.fa-brands, .fab) {
     transition: background-color 0.15s ease-out !important;
 }
 .luatools-btn:hover:not([data-disabled="1"]) {
-    background: rgb(69, 71, 90) !important;
+    background: rgb(49, 50, 68) !important;
     color: rgb(255, 255, 255) !important;
     transform: none !important;
     box-shadow: none !important;
@@ -235,7 +235,7 @@ i:is(.fa-brands, .fab) {
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
 }
 :is(.luatools-overlay, .luatools-settings-overlay, .luatools-loadedapps-overlay) select option:checked {
-    background: rgb(69, 71, 90) !important;
+    background: rgb(49, 50, 68) !important;
 }
 
 .luatools-slider {
@@ -305,7 +305,7 @@ button.luatools-header-button::before {
     pointer-events: none !important;
 }
 button.luatools-header-button:hover {
-    background: rgba(69, 71, 90, 0.85) !important;
+    background: rgba(49, 50, 68, 0.85) !important;
     box-shadow: inset 0 0 0 2px rgba(88, 91, 112, 0.9), 0 4px 14px -6px rgba(203, 166, 247, 0.6) !important;
     transform: none !important;
 }

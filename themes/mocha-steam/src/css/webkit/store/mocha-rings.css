@@ -197,7 +197,7 @@ form[role="search"]:focus-within {
     transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
 .home_page_body_ctn .home_tab_button:hover {
-    background: rgba(69, 71, 90, 0.85) !important;
+    background: rgba(49, 50, 68, 0.85) !important;
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
 }
 .home_page_body_ctn .home_tab_button.active {
@@ -263,7 +263,7 @@ body .btnv6_white_transparent {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
 }
 body .btnv6_white_transparent:hover {
-    background: rgb(69, 71, 90) !important;
+    background: rgb(49, 50, 68) !important;
 }
 body .btnv6_white_transparent > span {
     background: transparent !important;
@@ -284,7 +284,7 @@ a.znS2DqGQQHM- {
     transition: background-color 0.15s ease-out;
 }
 a.znS2DqGQQHM-:hover {
-    background: rgb(69, 71, 90) !important;
+    background: rgb(49, 50, 68) !important;
     color: rgb(255, 255, 255) !important;
 }
 
@@ -753,7 +753,7 @@ body .searchbar_left #term_options li:is(:hover, .selected),
 body .dselect_container #sort_by_droplist a:is(:hover, .highlighted_selection),
 body .popup_block_new .popup_body a.popup_menu_item:hover,
 [id^="searchSuggestions"] :is(a.QHiQcR8jG10-, a.JhiIqI-S0Js-, a.KKRHY2AccFo-):hover {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
     color: #ffffff !important;
 }
 
@@ -1186,7 +1186,7 @@ body .dhoOKL-yTAw- ._1WAcs3o8Lg4- svg:not(#a),
 body .dhoOKL-yTAw- ._1WAcs3o8Lg4- svg path:not(#a) { fill: currentColor !important; }
 /* Video progress bar in the player. */
 body .GsDewiltMCM-:not(#a) { border-radius: 999px !important; overflow: hidden; background: rgba(49, 50, 68, 0.7) !important; }
-body .GsDewiltMCM- .aejFKWIp7Dg-:not(#a) { background: rgba(108, 112, 134, 0.45) !important; }
+body .GsDewiltMCM- .aejFKWIp7Dg-:not(#a) { background: rgba(49, 50, 68, 0.45) !important; }
 body .GsDewiltMCM- .eBjRkRA8NpA-:not(#a) { background: linear-gradient(90deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important; }
 
 /* Title row icons: one glyph colour, one size, the same pill as the text buttons. */
@@ -1326,7 +1326,7 @@ body a.rsPEubiF9HI-:not(#a) {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
 }
 body a.rsPEubiF9HI-:not(#a):hover {
-    background: rgb(69, 71, 90) !important;
+    background: rgb(49, 50, 68) !important;
 }
 
 /* React carousel paging dots (Discounts, Calendar, Recommended): Mocha
@@ -1399,7 +1399,7 @@ html body a.G2kxyJoDZqw-:not(#a):not(#b) {
     color: #cdd6f4 !important;
     white-space: nowrap !important;
 }
-html body a.G2kxyJoDZqw-:not(#a):not(#b):hover { background: rgba(69, 71, 90, 0.75) !important; color: #ffffff !important; }
+html body a.G2kxyJoDZqw-:not(#a):not(#b):hover { background: rgba(49, 50, 68, 0.75) !important; color: #ffffff !important; }
 /* Genre list pills: grow with their text, centred, never touching the edge. */
 html body .gRhdWCxmw-8-:not(#a):not(#b) { gap: 6px !important; padding: 2px !important; }
 html body a.PcE8-n5Eb6Y-:not(#a):not(#b) {
@@ -1415,7 +1415,7 @@ html body a.PcE8-n5Eb6Y-:not(#a):not(#b) {
     background: rgba(49, 50, 68, 0.45) !important;
     color: #cdd6f4 !important;
 }
-html body a.PcE8-n5Eb6Y-:not(#a):not(#b):hover { background: rgba(69, 71, 90, 0.75) !important; color: #ffffff !important; }
+html body a.PcE8-n5Eb6Y-:not(#a):not(#b):hover { background: rgba(49, 50, 68, 0.75) !important; color: #ffffff !important; }
 /* Category tile labels: dark Mocha glass chip instead of a white box. */
 html body .M6mNSwpY86U-:not(#a):not(#b) {
     background: rgba(17, 17, 27, 0.58) !important;
@@ -1438,7 +1438,7 @@ html body button.Un3zTmTFcr4-:not(#a):not(#b) {
     border-radius: 14px !important;
     background: rgba(49, 50, 68, 0.45) !important;
 }
-html body button.Un3zTmTFcr4-:not(#a):not(#b):hover { color: #b4befe !important; background: rgba(69, 71, 90, 0.75) !important; }
+html body button.Un3zTmTFcr4-:not(#a):not(#b):hover { color: #b4befe !important; background: rgba(49, 50, 68, 0.75) !important; }
 html body button.Un3zTmTFcr4-:not(#a):not(#b) svg { fill: currentColor !important; color: inherit !important; }
 html body ._9xUJS3bqcGc-:not(#a):not(#b) { height: 30px !important; align-items: center !important; padding: 3px !important; box-sizing: border-box !important; }
 html body a.lfJfTM-2a4M-:not(#a):not(#b) {
@@ -1605,7 +1605,7 @@ html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b) {
 html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b)::before,
 html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b)::after { content: none !important; display: none !important; }
 html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b) > svg { width: 12px !important; height: 12px !important; margin: 0 !important; flex: none !important; color: #cdd6f4 !important; }
-html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b):hover { background: rgba(69, 71, 90, 0.55) !important; }
+html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b):hover { background: rgba(49, 50, 68, 0.55) !important; }
 
 /* Round 16c: points shop sidebar and section banners, wishlist avatar. */
 html body .d7He2hxHNDQ-:not(#a):not(#b) {
@@ -1831,7 +1831,7 @@ body .SliderBody :is(.carousel__back-button, .carousel__next-button):hover polyg
 }
 body div.IxjyotVSZiA-:not(#a):not(#b) {
     height: 2px !important;
-    background: rgba(69, 71, 90, 0.9) !important;
+    background: rgba(49, 50, 68, 0.9) !important;
     border-radius: 1px;
 }
 body div.cD9zjaueru0-:not(#a):not(#b) {
@@ -1906,7 +1906,7 @@ body button.SnXunF8fARU-:not(#a):not(#b) {
     color: rgb(205, 214, 244) !important;
 }
 body button.rmyhMJV7U78-:not(#a):not(#b) {
-    background: rgba(69, 71, 90, 0.6) !important;
+    background: rgba(49, 50, 68, 0.6) !important;
     color: rgb(205, 214, 244) !important;
     border-radius: 8px !important;
 }
@@ -1946,7 +1946,7 @@ body div.FFdVb5PNBwQ-.qXOh-7nWDCE-:not(#a):not(#b) {
     color: rgb(186, 194, 222) !important;
 }
 body div.HnrHdXpIj-8-:not(#a):not(#b) {
-    background: rgb(69, 71, 90) !important;
+    background: rgb(49, 50, 68) !important;
 }
 body div.ev-4YE2674o-:not(#a):not(#b) {
     background: rgba(49, 50, 68, 0.7) !important;

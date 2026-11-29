@@ -70,7 +70,7 @@ html ._3GiOMfMgSIk-:not(#a) {
 }
 /* Unread notification */
 html ._3GiOMfMgSIk-._78CF9aUvUeY-:not(#a) {
-    background: rgba(69, 71, 90, 0.55) !important;
+    background: rgba(49, 50, 68, 0.55) !important;
     box-shadow: inset 0 0 0 2px rgba(137, 180, 250, 0.55) !important;
 }
 html .BIeyjH0P840-.rreXhb5OR24-:not(#a) {
@@ -138,7 +138,7 @@ html .trjttlcEZl4-:not(#a):hover,
 html #inventory_more_trigger:not(#a):hover,
 html .pagebtn:not(#a):hover,
 html #ScreenshotManagementToggle:not(#a):hover {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
 }
 /* Green actions keep their meaning, in Mocha green */
 html .btn_green_white_innerfade:not(#a) {
@@ -171,11 +171,11 @@ html a.help_wizard_button:not(#a) {
 html a.nav_item:not(#a):hover,
 html .vTcFSSwtmjE-:not(#a):hover,
 html a.help_wizard_button:not(#a):hover {
-    background: rgba(69, 71, 90, 0.6) !important;
+    background: rgba(49, 50, 68, 0.6) !important;
 }
 html a.nav_item.active:not(#a),
 html .vTcFSSwtmjE-.active:not(#a) {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
     color: rgb(137, 180, 250) !important;
 }
 
@@ -422,7 +422,7 @@ html button.filter_tag_button:not(#a) {
     color: rgb(205, 214, 244) !important;
 }
 html button.filter_tag_button:not(#a):hover {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
 }
 
 
@@ -704,12 +704,12 @@ html a.games_list_tab:not(#a):hover,
 html a.icon_item:not(#a):hover,
 html .PCL0HJzDkR8-:not(#a):hover,
 html .market_search_game_button_group a.game_button:not(#a):hover {
-    background: rgba(69, 71, 90, 0.6) !important;
+    background: rgba(49, 50, 68, 0.6) !important;
 }
 html a.games_list_tab.active:not(#a),
 html a.icon_item.active:not(#a),
 html .PCL0HJzDkR8-.qQNvrDnd2aM-:not(#a) {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
     background-image: none !important;
     color: rgb(137, 180, 250) !important;
 }
@@ -771,11 +771,11 @@ html .VK34WouHuaw-:not(#a):hover,
 html .EYF1OQwj3TE-:not(#a):hover,
 html a.addfunds_linkbar:not(#a):hover,
 html .market_tab_well_tab:not(#a):hover {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
 }
 html a.group_tab.active:not(#a),
 html .market_tab_well_tab.market_tab_well_tab_active:not(#a) {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
     color: rgb(137, 180, 250) !important;
 }
 /* Blue and green actions keep their meaning */
@@ -835,7 +835,7 @@ html body.account_preferences button.DialogButton.Primary:not(#a) {
 }
 html body.profile_edit_page button.DialogButton:not(#a):hover,
 html body.account_preferences button.DialogButton:not(#a):hover {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
 }
 
 /* Text fields */
@@ -907,7 +907,7 @@ html .DialogToggleField_Option:not(#a) {
     color: rgb(127, 132, 156) !important;
 }
 html .DialogToggleField_Option.Off.Active:not(#a) {
-    background: rgba(69, 71, 90, 0.9) !important;
+    background: rgba(49, 50, 68, 0.9) !important;
     color: rgb(205, 214, 244) !important;
 }
 html .DialogToggleField_Option.On.Active:not(#a) {
@@ -976,7 +976,7 @@ html .playerAvatar.offline:not(#a),
 html .playerAvatar.offline:not(#a) img,
 html .appHubIconHolder.offline:not(#a),
 html .appHubIconHolder.offline:not(#a) img {
-    background: linear-gradient(rgb(108, 112, 134) 5%, rgb(88, 91, 112) 95%) !important;
+    background: linear-gradient(rgb(49, 50, 68) 5%, rgb(49, 50, 68) 95%) !important;
 }
 html .blotter_playerAvatarSmall.online:not(#a) {
     background: rgb(116, 199, 236) !important;
@@ -985,7 +985,7 @@ html .blotter_playerAvatarSmall.in-game:not(#a) {
     background: rgb(166, 227, 161) !important;
 }
 html .blotter_playerAvatarSmall.offline:not(#a) {
-    background: rgb(108, 112, 134) !important;
+    background: rgb(49, 50, 68) !important;
 }
 html .persona.online:not(#a),
 html .persona.online:not(#a) .friend_block_content,
@@ -1333,7 +1333,7 @@ html .market_search_advanced_button:not(#a) {
     box-shadow: inset 0 0 0 2px var(--st-edge) !important;
     color: rgb(205, 214, 244) !important;
 }
-html .market_search_advanced_button:not(#a):hover { background: rgba(69, 71, 90, 0.7) !important; }
+html .market_search_advanced_button:not(#a):hover { background: rgba(49, 50, 68, 0.7) !important; }
 html .market_listing_row:not(#a) {
     background: rgba(49, 50, 68, 0.35) !important;
     border: none !important;
@@ -1371,7 +1371,7 @@ html input.searchAppImage:not(#a) {
 }
 html .browseOption:not(#a) { border-radius: 12px !important; }
 html .browseOption.selected:not(#a) {
-    background: rgba(69, 71, 90, 0.7) !important;
+    background: rgba(49, 50, 68, 0.7) !important;
 }
 html .workshopAppsRow:not(#a) {
     background: none !important;
@@ -1509,7 +1509,7 @@ html .community_home_app_shortcuts:not(#a) {
     box-shadow: inset 0 0 0 2px var(--st-edge) !important;
 }
 html .ix748b4zK34-:not(#a) { background: transparent !important; }
-html .XWjEvL39Yi4-:not(#a) { background: rgb(69, 71, 90) !important; }
+html .XWjEvL39Yi4-:not(#a) { background: rgb(49, 50, 68) !important; }
 html .not_interested_container:not(#a),
 html .ScreenshotManagementControlsTop:not(#a),
 html #ScreenshotManagementControlsTop:not(#a),

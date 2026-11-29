@@ -152,7 +152,7 @@ body.st-has-millennium-sidebar .DialogDropDownMenu:not(#a):not(#b) .DialogDropDo
 }
 body.st-has-millennium-sidebar .DialogDropDownMenu:not(#a):not(#b) .DialogDropDownMenu_Item:is(:hover, :focus, .gpfocus) {
     color: #ffffff !important;
-    background: rgba(69, 71, 90, 0.45) !important;
+    background: rgba(49, 50, 68, 0.45) !important;
     outline: none !important;
 }
 body.st-has-millennium-sidebar .DialogDropDownMenu:not(#a):not(#b) .DialogDropDownMenu_Item.st-current {

@@ -173,7 +173,7 @@ body .AdvancedSearchPane .AccessibilityOptionsButton:not(#a):not(#b) {
 body .AdvancedSearchPane .AccessibilityOptionsButton:not(#a):not(#b):hover,
 body .AdvancedSearchPane .AccessibilityOptionsButton:not(#a):not(#b):focus-visible,
 body .AdvancedSearchPane .AccessibilityOptionsButton.gpfocus:not(#a):not(#b) {
-    background: linear-gradient(rgba(69, 71, 90, 0.75), rgba(69, 71, 90, 0.75)) padding-box,
+    background: linear-gradient(rgba(49, 50, 68, 0.75), rgba(49, 50, 68, 0.75)) padding-box,
         linear-gradient(135deg, #89b4fa, #cba6f7) border-box !important;
 }
 body .AdvancedSearchPane .SaveButton:not(#a):not(#b) {
@@ -190,7 +190,7 @@ body .AdvancedSearchPane .SaveButton.Disabled:not(#a):not(#b) {
     color: #9399b2 !important;
     cursor: default !important;
     background: linear-gradient(rgba(49, 50, 68, 0.3), rgba(49, 50, 68, 0.3)) padding-box,
-        linear-gradient(rgba(69, 71, 90, 0.7), rgba(69, 71, 90, 0.7)) border-box !important;
+        linear-gradient(rgba(49, 50, 68, 0.7), rgba(49, 50, 68, 0.7)) border-box !important;
 }
 /* Owner 2026-11-22: label sat 4px low (inline box on a 36px line) and 6px right. */
 body .AdvancedSearchPane .SaveButton:not(#a):not(#b) {
@@ -241,4 +241,24 @@ body ._29uten9Yy8q-n7woDEOXVF.SectionCount {
    clip). End them with an ellipsis instead (2026-11-26). */
 body :is(._1vO6BoiVslZgs1kqDGdUs8, .GameListEntryContainer) span {
     text-overflow: ellipsis !important;
+}
+
+:is(._1HS4twEHtDJ_8MWgJT4VBd, #hltb-for-millennium .hltb-info ul li) {
+    box-sizing: border-box;
+    border: 2px solid var(--st-edge, rgba(69, 71, 90, .9)) !important;
+    border-radius: var(--st-border-radius, 16px) !important;
+    background: #181825 !important;
+    background-clip: padding-box !important;
+    box-shadow: none !important;
+}
+
+#hltb-for-millennium .hltb-info ul li:has(.hltb-details-btn) {
+    border-radius: 50% !important;
+    width: 38px;
+}
+
+:is(._1HS4twEHtDJ_8MWgJT4VBd, #hltb-for-millennium .hltb-info ul li):is(:hover, :focus-visible, :focus-within) {
+    border-color: transparent !important;
+    background: linear-gradient(#1e1e2e, #1e1e2e) padding-box,
+        var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box !important;
 }

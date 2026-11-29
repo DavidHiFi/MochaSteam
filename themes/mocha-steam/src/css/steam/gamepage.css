@@ -81,20 +81,7 @@
     margin: 0;
     padding: 6px 12px;
     font-weight: 700;
-    border: unset;
     color: #fff;
-    /* Was `rgb(var(--st-color-1), .65)`: with dwmx.css --st-color-1 already
-       carries the mica alpha, so the value expanded to five arguments, was
-       invalid and dropped. What was left was a 4px blur of the banner with no
-       fill, which is why INSTALLED / LUA TOOLS / STEAMTOOLS sat unreadable on
-       the artwork. Readability comes from the fill, not from more blur. */
-    background-color: rgba(var(--st-panel, 24, 24, 37), 0.58) !important;
-    backdrop-filter: blur(24px) saturate(1.4) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(1.4) !important;
-    box-shadow: 0px 4px 8px 0px rgb(0 0 0 / 50%);
-}
-._1HS4twEHtDJ_8MWgJT4VBd:hover {
-    background-color: rgba(var(--st-panel-hover, 49, 50, 68), 0.72) !important;
 }
 
 
@@ -1529,8 +1516,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     ._1ul9ZRBfhF0vyj-hrit6nU.AuthorSection,
     ._2DUDvAhXoEOSsd8GTIsKLY.CardContainer,
     ._2B8NkDc3EmF3XM6hl1qpQ8.Thumbnail,
-    ._1JlC29Ic6L-QvL-39X_d-X.PostTextEntryArea,
-    ._1HS4twEHtDJ_8MWgJT4VBd.InCollection):not(#a):not(#b) {
+    ._1JlC29Ic6L-QvL-39X_d-X.PostTextEntryArea):not(#a):not(#b) {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, .9) !important;
 }
 
@@ -1933,7 +1919,6 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     ._1ul9ZRBfhF0vyj-hrit6nU.AuthorSection,
     ._2B8NkDc3EmF3XM6hl1qpQ8.Thumbnail,
     ._2aVnDeExEHiUFX0zwr_BTO.AdditionalItem,
-    ._1HS4twEHtDJ_8MWgJT4VBd.InCollection,
     ._2iJsgdTIX9Tj23rWnB7Q-c.Alert,
     .FramerateReportingBanner,
     ._3Cdin80d-hVsakHUZboheb.AppDetailsButton):not(#a):not(#b):not(#c) {
@@ -1949,7 +1934,6 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     ._1ul9ZRBfhF0vyj-hrit6nU.AuthorSection,
     ._2B8NkDc3EmF3XM6hl1qpQ8.Thumbnail,
     ._2aVnDeExEHiUFX0zwr_BTO.AdditionalItem,
-    ._1HS4twEHtDJ_8MWgJT4VBd.InCollection,
     ._2iJsgdTIX9Tj23rWnB7Q-c.Alert,
     .FramerateReportingBanner,
     ._3Cdin80d-hVsakHUZboheb.AppDetailsButton):not(#a):not(#b):not(#c)::after {
@@ -1977,7 +1961,20 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     ._1ul9ZRBfhF0vyj-hrit6nU.AuthorSection,
     ._2B8NkDc3EmF3XM6hl1qpQ8.Thumbnail,
     ._2aVnDeExEHiUFX0zwr_BTO.AdditionalItem,
-    ._1HS4twEHtDJ_8MWgJT4VBd.InCollection,
     ._2iJsgdTIX9Tj23rWnB7Q-c.Alert,
     .FramerateReportingBanner,
     ._3Cdin80d-hVsakHUZboheb.AppDetailsButton):not(#a):not(#b):not(#c):hover::after { opacity: 1 !important; }
+
+/* The loading question mark is taller than the native play-bar icons. */
+._1tIg-QIrwMNtCm7NcYADyi:has(> svg[viewBox="0 0 384 512"]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 26px;
+    min-width: 26px;
+}
+._1tIg-QIrwMNtCm7NcYADyi > svg[viewBox="0 0 384 512"] {
+    display: block;
+    width: 26px;
+    height: 26px;
+}

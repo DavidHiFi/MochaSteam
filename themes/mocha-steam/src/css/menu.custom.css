@@ -92,7 +92,7 @@ html.mocha-acrylic.ContextMenuPopup body.DesktopUI :is(._1n7Wloe5jZ6fSuvV18NNWI,
 }
 html.mocha-acrylic.ContextMenuPopup body.DesktopUI :is(._1n7Wloe5jZ6fSuvV18NNWI, ._1BAKXmqQdWRWmWX9_CbhuY):hover,
 html.mocha-acrylic.ContextMenuPopup body.DesktopUI ._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK {
-    background-color: rgba(69, 71, 90, 0.5);
+    background-color: rgba(49, 50, 68, 0.5);
 }
 
 body.DesktopUI :has(._1bGewp3tfzqAF6fVTFFUOz:not([style="display: none;"])) .PP7LM0Ow1K5qkR8WElLpt {
@@ -124,11 +124,11 @@ body.DesktopUI ._1BAKXmqQdWRWmWX9_CbhuY {
 body.DesktopUI ._1n7Wloe5jZ6fSuvV18NNWI:hover,
 body.DesktopUI ._1BAKXmqQdWRWmWX9_CbhuY:hover {
     color: rgb(var(--st-text-strong, 205, 214, 244));
-    background-color: rgba(69, 71, 90, 0.85);
+    background-color: rgba(49, 50, 68, 0.85);
 }
 body.DesktopUI ._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK {
     color: rgb(var(--st-text-strong, 205, 214, 244));
-    background: rgba(69, 71, 90, 0.85);
+    background: rgba(49, 50, 68, 0.85);
 }
 
 
@@ -449,11 +449,11 @@ html.mocha-acrylic.ContextMenuPopup .DialogDropDownMenu:not(#a):not(#b) .DialogD
 }
 html.ContextMenuPopup .DialogDropDownMenu:not(#a):not(#b) .DialogDropDownMenu_Item:is(:hover, :focus, .gpfocus) {
     color: #ffffff !important;
-    background: rgba(69, 71, 90, 0.85) !important;
+    background: rgba(49, 50, 68, 0.85) !important;
     outline: none !important;
 }
 html.mocha-acrylic.ContextMenuPopup .DialogDropDownMenu:not(#a):not(#b) .DialogDropDownMenu_Item:is(:hover, :focus, .gpfocus) {
-    background: rgba(69, 71, 90, 0.5) !important;
+    background: rgba(49, 50, 68, 0.5) !important;
 }
 /* The current choice (Steam marks it aria-selected): the selected box. */
 html.ContextMenuPopup .DialogDropDownMenu:not(#a):not(#b) .DialogDropDownMenu_Item[aria-selected="true"] {

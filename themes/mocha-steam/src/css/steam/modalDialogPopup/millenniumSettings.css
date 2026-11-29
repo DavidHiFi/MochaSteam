@@ -373,7 +373,7 @@ body .DialogDropDown {
 body button.DialogButton.MillenniumIconButton:hover,
 body [class*="AccessibilityOptionsButton"]:hover,
 body .DialogDropDown:hover {
-    background: rgb(var(--st-surface-1, 69, 71, 90)) !important;
+    background: rgb(var(--st-surface-0, 49, 50, 68)) !important;
 }
 body button[class*="SaveButton"] {
     color: #11111b !important;

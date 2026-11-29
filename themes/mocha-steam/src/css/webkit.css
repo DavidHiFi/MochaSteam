@@ -1063,7 +1063,7 @@ html body.responsive_page #footer .rule:nth-child(1) {
     color: rgb(var(--st-text-strong, 205, 214, 244));
 }
 .btnv6_white_transparent:hover {
-    background: rgb(69, 71, 90);
+    background: rgb(49, 50, 68);
     color: rgb(var(--st-text-strong, 205, 214, 244));
 }
 

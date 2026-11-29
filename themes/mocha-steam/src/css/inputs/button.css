@@ -95,7 +95,7 @@ body button.DialogButton:not(:disabled):hover,
 body button.DialogButton.gpfocus {
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
     border-color: transparent !important;
-    background: linear-gradient(rgb(var(--st-surface-1, 69, 71, 90)), rgb(var(--st-surface-1, 69, 71, 90))) padding-box,
+    background: linear-gradient(#181825, #181825) padding-box,
         var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) border-box !important;
 }
 body button.DialogButton.Primary {
