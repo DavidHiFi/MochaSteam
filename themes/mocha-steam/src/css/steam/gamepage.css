@@ -1965,16 +1965,21 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     .FramerateReportingBanner,
     ._3Cdin80d-hVsakHUZboheb.AppDetailsButton):not(#a):not(#b):not(#c):hover::after { opacity: 1 !important; }
 
-/* The loading question mark is taller than the native play-bar icons. */
+/* Gratitude's loading icon shares Steam's play-bar icon slot. */
 ._1tIg-QIrwMNtCm7NcYADyi:has(> svg[viewBox="0 0 384 512"]) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 26px;
+    position: relative;
     min-width: 26px;
+    min-height: 26px;
+}
+._1tIg-QIrwMNtCm7NcYADyi:has(> svg[viewBox="0 0 384 512"])::before,
+._1tIg-QIrwMNtCm7NcYADyi:has(> svg[viewBox="0 0 384 512"])::after {
+    content: none !important;
 }
 ._1tIg-QIrwMNtCm7NcYADyi > svg[viewBox="0 0 384 512"] {
     display: block;
+    position: absolute;
+    inset: 0;
+    margin: auto;
     width: 26px;
     height: 26px;
 }
