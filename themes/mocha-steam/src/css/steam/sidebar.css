@@ -368,7 +368,9 @@ body.QsvsRVwbsApgKt1MhM0fz.st-has-download-active ._1ijTaXJJA5YWl_fW2IxcaT {
 }
 
 ._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ {
+    box-sizing: border-box;
     margin: 0 0 0 6px;
+    padding-right: 8px;
     border: none;
     border-radius: var(--st-border-radius);
 }
@@ -573,6 +575,7 @@ body:not(.st-has-game-list) ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
 }
 ._1_yS5UP7el0aN4vntx3dx ._2_FomluqqgQ2Hx8ON3AVep .wi0pDywRgOCxhG7OqQNaA::after {
     border-radius: var(--st-border-radius);
+    background: linear-gradient(135deg, #89b4fa, #cba6f7) !important;
 }
 
 
