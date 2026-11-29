@@ -252,9 +252,35 @@ body :is(._1vO6BoiVslZgs1kqDGdUs8, .GameListEntryContainer) span {
     box-shadow: none !important;
 }
 
+/* The HLTB row reads as one pill: chips touch (ul gap 0), each chip keeps
+   only its outer corners rounded, and the round details button stretches
+   flush with the chips' 2px edges so no banner shows through the row
+   (2026-11-29). */
+#hltb-for-millennium .hltb-info ul li {
+    border-radius: 0 !important;
+}
+#hltb-for-millennium .hltb-info ul li:first-child {
+    border-radius: var(--st-border-radius, 16px) 0 0 var(--st-border-radius, 16px) !important;
+}
+#hltb-for-millennium .hltb-info ul li:last-child {
+    border-radius: 0 var(--st-border-radius, 16px) var(--st-border-radius, 16px) 0 !important;
+}
+#hltb-for-millennium .hltb-info ul li + li {
+    margin-left: -2px;
+}
+#hltb-for-millennium .hltb-info ul li {
+    position: relative;
+}
+#hltb-for-millennium .hltb-info ul li:is(:hover, :focus-visible, :focus-within) {
+    z-index: 1;
+}
+#hltb-for-millennium .hltb-info ul li:has(.hltb-details-btn):only-child {
+    border-radius: var(--st-border-radius, 16px) !important;
+}
 #hltb-for-millennium .hltb-info ul li:has(.hltb-details-btn) {
-    border-radius: 50% !important;
+    align-self: stretch;
     width: 38px;
+    padding: 0;
 }
 
 :is(._1HS4twEHtDJ_8MWgJT4VBd, #hltb-for-millennium .hltb-info ul li):is(:hover, :focus-visible, :focus-within) {

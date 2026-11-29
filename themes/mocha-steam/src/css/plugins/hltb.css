@@ -11,17 +11,13 @@
 }
 
 #hltb-for-millennium .hltb-info ul {
-    gap: 6px;
+    gap: 0;
     padding: 0;
 }
 
 #hltb-for-millennium .hltb-info ul li {
     text-align: center;
     padding: 6px 12px;
-}
-#hltb-for-millennium .hltb-info ul li:has(.hltb-details-btn) {
-    height: 38px;
-    padding: 0;
 }
 
 #hltb-for-millennium .hltb-info ul li .hltb-gametime {
