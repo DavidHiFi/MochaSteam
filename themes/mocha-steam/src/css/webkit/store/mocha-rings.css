@@ -2170,3 +2170,676 @@ body .RZQWX-64UNU-:not(#a):not(#b) {
 body .RZQWX-64UNU- .jYoDYbgCCU0-:has(> .sXPjq4p3Ws4-):not(#a):not(#b) {
     min-height: 250px !important;
 }
+
+/* Store home deal tiles: Steam paints a navy gradient with blue glows behind
+   each tile (on a ::before). Swap it for the Mocha base fill. 2026-12-03 audit. */
+[class*="_5w6AlYMyKXw-"]:not(#a)::before {
+    background: rgb(30, 30, 46) !important;
+}
+
+/* The tile's "..." wishlist/ignore button was a light grey pill. Dark fill,
+   2px rest edge, gradient ring on hover. */
+button[class*="_7U7Xu4nDCJA-"]:not(#a) {
+    box-sizing: border-box !important;
+    border: 2px solid rgba(69, 71, 90, 0.9) !important;
+    background: rgb(30, 30, 46) !important;
+    color: rgb(205, 214, 244) !important;
+    box-shadow: none !important;
+}
+button[class*="_7U7Xu4nDCJA-"]:not(#a) svg,
+button[class*="_7U7Xu4nDCJA-"]:not(#a) path {
+    color: rgb(205, 214, 244) !important;
+}
+button[class*="_7U7Xu4nDCJA-"]:not(#a):hover,
+button[class*="_7U7Xu4nDCJA-"]:not(#a):focus-visible {
+    border-color: transparent !important;
+    background: linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
+                linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+}
+
+/* Store game page, 2026-12-03 audit. Feature rows: the icon cells kept
+   Steam's navy and blue tints, and the plain-text row had no box at all. */
+body ._2Pn7yJB3D4M-:not(#a):not(#b),
+body .gOWLvh1zsGE-:not(#a):not(#b),
+body .TM-gf0Qc-hM-:not(#a):not(#b) {
+    background: transparent !important;
+}
+body div.GMZfIVrEZB0-:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    border-radius: 10px !important;
+}
+/* The Accessibility summary label matches the other rows, not a blue tint. */
+body span.LtwI-MuOmiI-:not(#a):not(#b):not(#c) {
+    background: rgba(49, 50, 68, 0.45) !important;
+}
+
+/* Pill links that hovered to a flat blue edge now use the house ring. */
+body div.FollowButton:not(#a):not(#b),
+body div.steam_curators_block .block_header > .right > a:not(#a):not(#b),
+body button.game_purchase_options_editions_header_compare_button:not(#a):not(#b),
+body #shareEmbedRow a.btnv6_blue_hoverfade:not(#a):not(#b) {
+    position: relative !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+body div.FollowButton:not(#a):not(#b):hover,
+body div.steam_curators_block .block_header > .right > a:not(#a):not(#b):hover,
+body button.game_purchase_options_editions_header_compare_button:not(#a):not(#b):hover,
+body #shareEmbedRow a.btnv6_blue_hoverfade:not(#a):not(#b):hover {
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    background: rgb(49, 50, 68) !important;
+}
+body div.FollowButton:not(#a):not(#b)::after,
+body div.steam_curators_block .block_header > .right > a:not(#a):not(#b)::after,
+body button.game_purchase_options_editions_header_compare_button:not(#a):not(#b)::after,
+body #shareEmbedRow a.btnv6_blue_hoverfade:not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+body div.FollowButton:not(#a):not(#b):hover::after,
+body div.steam_curators_block .block_header > .right > a:not(#a):not(#b):hover::after,
+body button.game_purchase_options_editions_header_compare_button:not(#a):not(#b):hover::after,
+body #shareEmbedRow a.btnv6_blue_hoverfade:not(#a):not(#b):hover::after {
+    opacity: 1;
+}
+
+/* ProtonDB block (a plugin, inline styles): stock blue button and a light
+   1px-edged tier chip. Keep the tier colour on the text, Mocha the boxes. */
+body #protondb-badge:not(#a) {
+    border-top-color: rgba(69, 71, 90, 0.9) !important;
+}
+body #protondb-badge div[style*="border: 1px solid"]:not(#a) {
+    background: rgb(24, 24, 37) !important;
+    border: 2px solid rgba(69, 71, 90, 0.9) !important;
+    border-radius: 999px !important;
+}
+body #protondb-badge a[href*="protondb"]:not(#a) {
+    position: relative !important;
+    background: rgb(30, 30, 46) !important;
+    color: rgb(205, 214, 244) !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+body #protondb-badge a[href*="protondb"]:not(#a):hover {
+    background: linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
+                linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border: 2px solid transparent !important;
+    padding: 5px 12px !important;
+}
+
+/* Bundle "more items" marker: same 2px rest edge as the capsules beside it
+   (it is not clickable, so no hover ring). */
+.game_bg.application .game_description_column :is(.bundle_contents_preview_item, .package_contents_capsule):nth-child(4)::before {
+    background-color: rgb(24, 24, 37) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+
+/* "More Info" on the recommendation box kept a stock blue tint. */
+body .responsive_apppage_details_right a.btnv6_blue_hoverfade:not(#a):not(#b) {
+    position: relative !important;
+    background: rgb(30, 30, 46) !important;
+    color: rgb(205, 214, 244) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+body .responsive_apppage_details_right a.btnv6_blue_hoverfade:not(#a):not(#b) > span {
+    background: transparent !important;
+    color: inherit !important;
+}
+body .responsive_apppage_details_right a.btnv6_blue_hoverfade:not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+body .responsive_apppage_details_right a.btnv6_blue_hoverfade:not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+body .responsive_apppage_details_right a.btnv6_blue_hoverfade:not(#a):not(#b):hover::after {
+    opacity: 1;
+}
+
+/* Search: the warning lost its bottom padding (round 16), so the old -6px
+   lift pushed the settings gear over the banner's top edge. Centre it. */
+html body #search_results_filtered_warning_persistent:not(#a):not(#b) .settings_tab {
+    transform: translateY(-50%) !important;
+    right: 12px !important;
+}
+
+/* Cart, 2026-12-03 audit: the empty-cart notice, the total panel and the
+   recommendation capsules had no edge; disabled buttons read as navy. */
+body .i-xXuvHLioU-:not(#a):not(#b),
+body .i1XZFikuzME-:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    border-radius: 16px !important;
+}
+body .hAT7-qU1HuU-:not(#a):not(#b) {
+    position: relative !important;
+    background: rgb(24, 24, 37) !important;
+}
+body .hAT7-qU1HuU-:not(#a):not(#b)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9);
+    pointer-events: none;
+    z-index: 20;
+}
+body a.inqz7Zdx9Xg-[aria-disabled="true"]:not(#a):not(#b) {
+    opacity: 1 !important;
+    background: rgb(24, 24, 37) !important;
+    color: rgb(108, 112, 134) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+
+/* Points shop, 2026-12-03 audit: item cards took Steam's per-category tint
+   (stock blue, brown) with no edge, and "See All" was a stock grey pill. */
+html body .cL3tfa-JDBE-:not(#a):not(#b) {
+    position: relative !important;
+    background: rgb(24, 24, 37) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body .cL3tfa-JDBE-:not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+html body .yu4-si75KQE-:not(#a):not(#b) {
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body button.AqGaS--D2n0-:not(#a):not(#b) {
+    position: relative !important;
+    background: rgb(30, 30, 46) !important;
+    color: rgb(205, 214, 244) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body button.AqGaS--D2n0-:not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+html body :is(.cL3tfa-JDBE-, button.AqGaS--D2n0-):not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+html body :is(.cL3tfa-JDBE-, button.AqGaS--D2n0-):not(#a):not(#b):is(:hover, :focus-visible)::after {
+    opacity: 1;
+}
+
+/* Community game hub header, 2026-12-03 audit: square black bars with a
+   thin grey border, a stock blue store button and a blue divider image. */
+html body .apphub_HeaderBottom:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    border-radius: 16px !important;
+}
+html body .apphub_StoreInfoHeader:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    border: 0 !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body .apphub_StorePrice:not(#a):not(#b) {
+    border: 2px solid rgba(69, 71, 90, 0.9) !important;
+    border-radius: 12px !important;
+    background: rgb(17, 17, 27) !important;
+}
+html body .apphub_HubDivider:not(#a):not(#b) {
+    background: rgba(69, 71, 90, 0.9) !important;
+    height: 2px !important;
+    border-radius: 2px !important;
+}
+html body a#app_header_view_store_page_btn:not(#a):not(#b) {
+    position: relative !important;
+    background: rgb(30, 30, 46) !important;
+    color: rgb(205, 214, 244) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body a#app_header_view_store_page_btn:not(#a):not(#b) > span {
+    background: transparent !important;
+    color: inherit !important;
+}
+html body a#app_header_view_store_page_btn:not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+html body a#app_header_view_store_page_btn:not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+html body a#app_header_view_store_page_btn:not(#a):not(#b):hover::after { opacity: 1; }
+
+/* ProtonDB floats a panel on community hubs with Steam's navy fill. */
+html body #protondb-badge[style*="position: fixed"]:not(#a) {
+    background: rgb(30, 30, 46) !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9), 0 8px 24px rgba(17, 17, 27, 0.6) !important;
+}
+html body #protondb-badge[style*="position: fixed"]:not(#a) > div:not([style*="border: 1px solid"]) {
+    background: transparent !important;
+}
+
+/* New community market (2026 React build), 2026-12-03 audit: the page sat
+   on a grey-blue fill and its panels were square navy tints with no edge. */
+html body .ehjQMAdlrkI-.MCrEfjh4wsk-:not(#a):not(#b) {
+    background: rgb(30, 30, 46) !important;
+}
+html body .ekE5QEU9qis-.P5l1h4VfEfg-:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    border-radius: 16px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body .P5l1h4VfEfg-:not(#a) {
+    background-color: rgb(24, 24, 37) !important;
+}
+html body ._-1PRvvg35hk-.SxMdVrGe9aY-:not(#a):not(#b) {
+    position: relative !important;
+    border-radius: 12px !important;
+    outline: none !important;
+    border-color: transparent !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body ._-1PRvvg35hk-.SxMdVrGe9aY-:not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+html body ._-1PRvvg35hk-.SxMdVrGe9aY-:not(#a):not(#b):hover::after { opacity: 1; }
+/* The card's inner layer drew a 1px game-colour border and glow. */
+html body ._-1PRvvg35hk-.SxMdVrGe9aY- .yLiBlmqdKqY-:not(#a):not(#b) {
+    border: 0 !important;
+    border-radius: inherit !important;
+    background-image: none !important;
+}
+
+/* Discussions, 2026-12-03 audit: unread topics used Steam's blue row fill
+   and the paging bar was a square navy strip. */
+html body .forum_topic:not(#a):not(#b) {
+    position: relative !important;
+    background: rgb(24, 24, 37) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body .forum_topic.unread:not(#a):not(#b) {
+    background: rgb(30, 30, 46) !important;
+}
+html body .forum_topic:not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+html body .forum_topic:not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+html body .forum_topic:not(#a):not(#b):hover::after { opacity: 1; }
+html body .forum_paging:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+
+/* Workshop item page, 2026-12-03 audit. The header still drew Steam's blue
+   workshop banner, required items used the stock blue tint, and the media
+   strip was pure black with a grey stock slider handle. */
+html body .apphub_HeaderTop.workshop:not(#a):not(#b) {
+    background-image: none !important;
+}
+html body .requiredItem:not(#a):not(#b) {
+    position: relative !important;
+    background: rgb(30, 30, 46) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body a:hover > .requiredItem:not(#a):not(#b),
+html body .requiredItem:not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+html body .requiredItem:not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+html body a:hover > .requiredItem:not(#a):not(#b)::after,
+html body .requiredItem:not(#a):not(#b):hover::after { opacity: 1; }
+html body .workshopItemPreviewImageEnlargeableContainer:not(#a):not(#b),
+html body .highlight_strip_item:not(#a):not(#b),
+html body #highlight_strip_bg:not(#a):not(#b) {
+    background-color: rgb(17, 17, 27) !important;
+}
+html body #highlight_slider.slider:not(#a):not(#b) {
+    background: rgb(17, 17, 27) !important;
+    border-radius: 6px !important;
+}
+html body #highlight_slider .handle:not(#a):not(#b) {
+    background: linear-gradient(90deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    border-radius: 6px !important;
+}
+
+/* Inventory: item details panel, no light frame, grey glow or navy sales box */
+html body :is(#iteminfo0, #iteminfo1) > div > div:not(#a):not(#b) {
+    border: 0 !important;
+    background: rgb(24, 24, 37) !important;
+    border-radius: 16px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    overflow: hidden !important;
+}
+html body :is(#iteminfo0, #iteminfo1) .X9cxQuOx9-M-:not(#a):not(#b) {
+    background: rgba(69, 71, 90, 0.9) !important;
+    height: 2px !important;
+}
+html body :is(#iteminfo0, #iteminfo1) .HEEsuypcul0-:not(#a):not(#b) {
+    background: rgb(17, 17, 27) !important;
+    border-radius: 0 0 14px 14px !important;
+    margin: 0 2px 2px !important;
+    width: auto !important;
+}
+html body :is(#iteminfo0, #iteminfo1) ._-56FHcFNl2U-:not(#a):not(#b) {
+    position: relative !important;
+    background: rgb(30, 30, 46) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    color: rgb(137, 180, 250) !important;
+    transition: background 0.15s ease-out !important;
+}
+html body :is(#iteminfo0, #iteminfo1) button._-56FHcFNl2U-:not(#a):not(#b) {
+    background: rgba(166, 227, 161, 0.12) !important;
+    color: rgb(166, 227, 161) !important;
+    padding: 0 14px !important;
+}
+html body :is(#iteminfo0, #iteminfo1) ._-56FHcFNl2U-:not(#a):not(#b):hover { background: rgb(49, 50, 68) !important; }
+html body :is(#iteminfo0, #iteminfo1) ._-56FHcFNl2U-:not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+html body :is(#iteminfo0, #iteminfo1) ._-56FHcFNl2U-:not(#a):not(#b):hover::after { opacity: 1; }
+html body .inventory_page .item.activeInfo:not(#a):not(#b) {
+    border: 2px solid rgb(137, 180, 250) !important;
+}
+
+/* Profile: base fill in place of stock navy, edged panels */
+html body.profile_page :is(.profile_header_bg_texture, .profile_content):not(#a):not(#b) {
+    background-color: rgba(30, 30, 46, 0.93) !important;
+    background-image: none !important;
+}
+html body.profile_page :is(.profile_customization, .profile_rightcol, .profile_comment_area, .profile_header_badge):not(#a):not(#b) {
+    background-color: rgba(24, 24, 37, 0.75) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+
+/* Guides: category tiles, guide rows, search box and the top bar lose stock blue */
+html body :is(.guide_home_category_selection, .workshopItemCollection):not(#a):not(#b) {
+    position: relative !important;
+    background: rgb(24, 24, 37) !important;
+    background-image: none !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    transition: background 0.15s ease-out !important;
+}
+html body :is(.guide_home_category_selection, .workshopItemCollection):not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+html body :is(.guide_home_category_selection, .workshopItemCollection):not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+html body :is(.guide_home_category_selection, .workshopItemCollection):not(#a):not(#b):hover::after { opacity: 1; }
+html body .workshopItemCollection .workshopItemPreviewHolder:not(#a):not(#b) {
+    background: rgb(17, 17, 27) !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+html body .searchTextContainer:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    background-image: none !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body .subtitle_ctn:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b) {
+    position: relative !important;
+    background: rgb(30, 30, 46) !important;
+    color: rgb(205, 214, 244) !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b) > span { background: transparent !important; color: inherit !important; }
+html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b):hover { background: rgb(49, 50, 68) !important; }
+html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b):hover::after { opacity: 1; }
+
+/* Guide page: header box and the floating vote bar lose stock blue, index box fits its column */
+html body .guideTop:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    border-radius: 16px 16px 0 0 !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body .workshopItemControls:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9), 0 6px 16px rgba(17, 17, 27, 0.6) !important;
+}
+html body #GuideTableOfContents:not(#a):not(#b) {
+    box-sizing: border-box !important;
+    width: 283px !important;
+}
+html body div.hr:not(#a):not(#b) {
+    background: rgba(69, 71, 90, 0.9) !important;
+    border: 0 !important;
+    height: 2px !important;
+}
+html body a.dynamiclink_box:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body a.dynamiclink_box:not(#a):not(#b):hover { background: rgb(49, 50, 68) !important; }
+html body a.dynamiclink_box:not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+html body a.dynamiclink_box:not(#a):not(#b):hover::after { opacity: 1; }
+html body span.bb_spoiler:not(#a):not(#b) {
+    background: rgb(17, 17, 27) !important;
+    border-radius: 4px !important;
+}
+
+/* Help site: the big buttons lost their border, so their text margins collapsed and the icons stacked */
+html a.help_wizard_button:not(#a):not(#b) {
+    display: flow-root !important;
+}
+html .help_divider:not(#a):not(#b) {
+    background: rgba(69, 71, 90, 0.9) !important;
+    height: 2px !important;
+}
+
+/* News hub: stock navy page, menu, coming-soon band and news cards */
+html body :is(.QiZCPwhEAvE-, .yDJ1-6CIoOA-, .xE9Dp6pmE08-):not(#a):not(#b) {
+    background: rgb(30, 30, 46) !important;
+}
+html body :is(.xE9Dp6pmE08-.SqY7DmeCIqo-, .MaaVjvZivZw-):not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+}
+html body ._1-sUXu7fTvU-:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    box-shadow: inset -2px 0 0 rgba(69, 71, 90, 0.9) !important;
+}
+html body :is(._0sA1Zp8H8XE-, .aNHqqAqPfAg-, ._0az7EQ9Oqik-, .bOEXfqM27eQ-):not(#a):not(#b) {
+    position: relative;
+    background: rgb(30, 30, 46) !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body ._0az7EQ9Oqik-:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    border-radius: 16px !important;
+}
+html body ._0az7EQ9Oqik- .bOEXfqM27eQ-:not(#a):not(#b) { margin: 0 6px !important; width: calc(100% - 12px) !important; box-sizing: border-box !important; }
+html body ._0sA1Zp8H8XE-:not(#a):not(#b) { margin-bottom: 4px !important; width: calc(100% - 12px) !important; }
+html body .aNHqqAqPfAg-:not(#a):not(#b) { color: rgb(205, 214, 244) !important; }
+html body :is(._0sA1Zp8H8XE-, .aNHqqAqPfAg-, .bOEXfqM27eQ-):not(#a):not(#b):hover,
+html body ._0sA1Zp8H8XE-.-lh-rCi0CMA-:not(#a):not(#b) {
+    background: rgb(49, 50, 68) !important;
+}
+html body ._0sA1Zp8H8XE-.-lh-rCi0CMA-:not(#a):not(#b) * { color: rgb(137, 180, 250) !important; }
+html body :is(._0sA1Zp8H8XE-, .aNHqqAqPfAg-, .bOEXfqM27eQ-):not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+html body :is(._0sA1Zp8H8XE-, .aNHqqAqPfAg-, .bOEXfqM27eQ-):not(#a):not(#b):hover::after,
+html body ._0sA1Zp8H8XE-.-lh-rCi0CMA-:not(#a):not(#b)::after { opacity: 1; }
+html body .rtSzZU-QRcY-:not(#a):not(#b) {
+    background: rgb(17, 17, 27) !important;
+    color: rgb(205, 214, 244) !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+html body .QiZCPwhEAvE- input.DialogInput:not(#a):not(#b) {
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}

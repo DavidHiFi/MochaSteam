@@ -19,15 +19,19 @@
 
 
 /* Buttons */
+/* 2px #45475A rest edge, blue to mauve ring on hover, solid dark fill. */
 ._240i58XQ0w78YFrd_p-9UY {
-    outline: 2px solid rgb(var(--st-color-5)) !important;
-    border: none !important;
+    outline: none !important;
+    border: 2px solid rgb(69, 71, 90) !important;
     border-radius: var(--st-border-radius);
-    background-color: rgb(var(--st-color-1));
+    background: rgb(24, 24, 37) !important;
     box-shadow: 0px 0px 16px 0px rgb(0, 0, 0);
 }
 ._240i58XQ0w78YFrd_p-9UY:hover {
-    background-color: rgb(var(--st-color-3));
+    border-color: transparent !important;
+    background:
+        linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
+        linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
 }
 
 
@@ -38,12 +42,13 @@
 /* Base */
 ._1KsYSVzmvIfRivBTcx-_GE {
     margin: 16px auto;
-    outline: 3px solid rgb(var(--st-color-5));
+    /* 2px edge (was 3px) and a solid Mocha fill: the page blur let the library show through. */
+    outline: 2px solid rgb(69, 71, 90);
     border-radius: var(--st-border-radius);
     background-image: none;
-    background-color: var(--st-glass, rgba(24, 24, 37, 0.72)) !important;
-    -webkit-backdrop-filter: var(--st-glass-blur, blur(20px) saturate(1.35)) !important;
-    backdrop-filter: var(--st-glass-blur, blur(20px) saturate(1.35)) !important;
+    background-color: rgb(24, 24, 37) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
     box-shadow: 0px 0px 16px 0px rgb(0, 0, 0);
 }
 .stsss-bTNuazY8FYtvTOX {
@@ -67,7 +72,7 @@
     padding: 16px;
     border-radius: var(--st-border-radius);
     background: none;
-    background-color: rgb(var(--st-color-2));
+    background-color: rgb(30, 30, 46);
 }
 
 
@@ -77,7 +82,7 @@
     padding: 16px;
     border-radius: var(--st-border-radius);
     background-image: none;
-    background-color: rgb(var(--st-color-2));
+    background-color: rgb(30, 30, 46);
 }
 
 /* Footer Buttons */

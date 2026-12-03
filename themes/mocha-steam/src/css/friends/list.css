@@ -982,16 +982,57 @@
     opacity: 1;
 }
 
-/* Unread glow: follows the row's round corner, Mocha yellow */
+/* Resting edge on every friend row and the search field (2026-12-03): rows
+   only had the hover ring, so they had no edge at rest. Inline position from
+   Steam's list still wins over the relative above. */
+.friendlist .friendlistListContainer .friendGroup .friend {
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+.friendlist .socialListTab .TabSearchButton .inputContainer {
+    position: relative;
+    border-radius: 10px !important;
+}
+.friendlist .socialListTab .TabSearchButton .inputContainer input {
+    border-radius: 10px !important;
+    background-color: #181825 !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    color: #cdd6f4 !important;
+    caret-color: #89b4fa;
+}
+.friendlist .socialListTab .TabSearchButton .inputContainer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+    pointer-events: none;
+}
+.friendlist .socialListTab .TabSearchButton .inputContainer:hover::after,
+.friendlist .socialListTab .TabSearchButton .inputContainer:focus-within::after {
+    opacity: 1;
+}
+
+/* Unread glow: follows the row's round corner, Mocha yellow. 2026-12-03: the
+   old ellipse still had colour at the box's right edge (a straight cut line);
+   farthest-side reaches zero exactly at the edges. The dot's own halo is off,
+   it was clipped by the same box. */
 .friendlist .ChatUnreadMessageIndicator {
     left: 0 !important;
     border-radius: 16px 0 0 16px !important;
-    background: radial-gradient(at 0% 50%, rgba(249, 226, 175, 0.55) 0%, rgba(249, 226, 175, 0.12) 45%, transparent 75%) !important;
+    background: radial-gradient(farthest-side at 0% 50%, rgba(249, 226, 175, 0.55) 0%, rgba(249, 226, 175, 0.14) 45%, rgba(249, 226, 175, 0) 100%) !important;
 }
 .friendlist .ChatUnreadMessageIndicator .chatUnreadCircle {
     width: 6px !important;
     height: 6px !important;
     background: #f9e2af !important;
+    box-shadow: none !important;
 }
 
 /*

@@ -170,34 +170,62 @@ body .MillenniumDesktopSidebar {
 /*
 ! Custom icons
 */
-/*^ General */
-body ._2kwFFHckg8jvnwJfg9-la8 ._1-vlriAtKYDViAEunue4VO[id*="/millennium/settings/general"] ._1rD8X96FdnksZLvRRlEiCR svg{
-    display: block;
+/* The icon font glyphs never drew here, so every tab kept an empty gap left of
+   its title. Each tab now draws one line icon (2px stroke on a 24 grid, the
+   same set for every tab) as a mask filled with the tab's own text colour, so
+   it follows rest, hover and the selected tab. Millennium's own svg is hidden
+   so General matches the rest. Tabs carry no stable id (React gives them
+   "«r280»undefined"), so each icon is picked by the tab's place in the list:
+   General, Themes, Quick CSS, Plugins, Updates, Logs (fixed 2026-12-03: the
+   id match never hit, so every tab showed the sliders icon). */
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO:not(#a) {
+    --st-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 7h-9'/%3E%3Cpath d='M14 17H5'/%3E%3Ccircle cx='17' cy='17' r='3'/%3E%3Ccircle cx='7' cy='7' r='3'/%3E%3C/svg%3E");
+}
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO:nth-child(2 of .PagedSettingsDialog_PageListItem):not(#a) {
+    --st-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z'/%3E%3Ccircle cx='13.5' cy='6.5' r='1' fill='black'/%3E%3Ccircle cx='17.5' cy='10.5' r='1' fill='black'/%3E%3Ccircle cx='8.5' cy='7.5' r='1' fill='black'/%3E%3Ccircle cx='6.5' cy='12.5' r='1' fill='black'/%3E%3C/svg%3E");
+}
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO:nth-child(3 of .PagedSettingsDialog_PageListItem):not(#a) {
+    --st-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='16 18 22 12 16 6'/%3E%3Cpolyline points='8 6 2 12 8 18'/%3E%3C/svg%3E");
+}
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO:nth-child(4 of .PagedSettingsDialog_PageListItem):not(#a) {
+    --st-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22v-5'/%3E%3Cpath d='M9 8V2'/%3E%3Cpath d='M15 8V2'/%3E%3Cpath d='M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z'/%3E%3C/svg%3E");
+}
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO:nth-child(5 of .PagedSettingsDialog_PageListItem):not(#a) {
+    --st-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8'/%3E%3Cpath d='M21 3v5h-5'/%3E%3Cpath d='M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16'/%3E%3Cpath d='M8 16H3v5'/%3E%3C/svg%3E");
+}
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO:nth-child(6 of .PagedSettingsDialog_PageListItem):not(#a) {
+    --st-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3Cpath d='M10 9H8'/%3E%3C/svg%3E");
 }
 
-/*^ Themes */
-body ._2kwFFHckg8jvnwJfg9-la8 ._1-vlriAtKYDViAEunue4VO[id*="/settings/themes"] ._1rD8X96FdnksZLvRRlEiCR::before {
-    content: "\f2f6";
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO ._1rD8X96FdnksZLvRRlEiCR:not(#a) {
+    display: flex !important;
+    flex: none !important;
+    align-items: center;
+    justify-content: center;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    color: inherit !important;
 }
-
-/*^ Quickcss */
-body ._2kwFFHckg8jvnwJfg9-la8 ._1-vlriAtKYDViAEunue4VO[id*="/settings/quickcss"] ._1rD8X96FdnksZLvRRlEiCR::before {
-    content: "\f2cd";
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO ._1rD8X96FdnksZLvRRlEiCR:not(#a) svg {
+    display: none !important;
 }
-
-/*^ Plugins */
-body ._2kwFFHckg8jvnwJfg9-la8 ._1-vlriAtKYDViAEunue4VO[id*="/settings/plugins"] ._1rD8X96FdnksZLvRRlEiCR::before {
-    content: "\f614";
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO ._1rD8X96FdnksZLvRRlEiCR:not(#a)::before {
+    content: "" !important;
+    display: block !important;
+    position: static !important;
+    width: 16px !important;
+    height: 16px !important;
+    font-size: 0 !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    background-color: currentColor !important;
+    -webkit-mask: var(--st-tab-icon) center / 16px 16px no-repeat;
+    mask: var(--st-tab-icon) center / 16px 16px no-repeat;
 }
-
-/*^ Updates */
-body ._2kwFFHckg8jvnwJfg9-la8 ._1-vlriAtKYDViAEunue4VO[id*="/settings/updates"] ._1rD8X96FdnksZLvRRlEiCR::before {
-    content: "\f191";
-}
-
-/*^ Logs */
-body ._2kwFFHckg8jvnwJfg9-la8 ._1-vlriAtKYDViAEunue4VO[id*="/settings/logs"] ._1rD8X96FdnksZLvRRlEiCR::before {
-    content: "\e4f8";
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO:not(._2DpXjzK3WWsOtUWUrcuOG7):not(#a):hover,
+body .MillenniumSettings ._1-vlriAtKYDViAEunue4VO:not(._2DpXjzK3WWsOtUWUrcuOG7):not(#a):hover ._1rD8X96FdnksZLvRRlEiCR {
+    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
 }
 
 
@@ -222,12 +250,28 @@ body .MillenniumSettings .DialogControlsSection {
     margin: 0 0 16px;
     padding: 8px 0 12px;
     border-radius: var(--st-border-radius, 16px);
-    background-color: rgba(var(--st-surface-0, 49, 50, 68), 0.3);
-    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(88, 91, 112, 0.7));
+    /* Mantle, not a grey surface0 wash (2026-12-03). */
+    background-color: rgba(var(--st-mantle, 24, 24, 37), 0.62);
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9);
 }
 
-body .MillenniumSettings .DialogControlsSection .Field {
+/* The panels inside a section kept the dialog's own dark fill with square
+   middles and rounded ends that started 8px down, so the fill covered the
+   section's side edges and poked out past its rounded top and bottom corners.
+   Everything inside a section is clear now and the section clips to its own
+   rounded shape, so nothing can spill outside the edge. */
+body .MillenniumSettings .DialogControlsSection:not(.MillenniumButtonsSection):not(#a) {
+    overflow: hidden;
+}
+body .MillenniumSettings .DialogControlsSection:not(#a) > .Panel:not(.MillenniumPlugins_PluginField):not(.MillenniumThemes_ThemeItem),
+body .MillenniumSettings .DialogControlsSection:not(#a) .Field:not(.MillenniumPlugins_PluginField):not(.MillenniumThemes_ThemeItem),
+body .MillenniumSettings .DialogControlsSection:not(#a) ._2VcTlXFC64Jtg9gvtT6cmY,
+body .MillenniumSettings .DialogControlsSection:not(#a) ._1W1to_azoBRG95oNAFpf9Q {
     background-color: transparent !important;
+}
+body .MillenniumSettings .DialogControlsSection:not(#a) > .Panel {
+    margin-left: 2px !important;
+    margin-right: 2px !important;
 }
 
 /* The Plugins page action row (Save Changes, Install a plugin, Browse local
@@ -260,12 +304,19 @@ body .MillenniumSettings .PagedSettingsDialog_PageListItem {
     transition: background-color 0.15s ease-out;
 }
 
+/* Rest and selected tabs sit on the dark base fill; the grey surface0 shows only
+   under the pointer. The selected tab is marked by its held ring and bright text. */
+body .MillenniumSettings .PagedSettingsDialog_PageListItem {
+    background-color: rgb(var(--st-base, 30, 30, 46)) !important;
+}
+
 body .MillenniumSettings .PagedSettingsDialog_PageListItem:hover {
-    background-color: rgba(var(--st-surface-0, 49, 50, 68), 0.35) !important;
+    background-color: rgba(var(--st-surface-0, 49, 50, 68), 0.6) !important;
 }
 
 body .MillenniumSettings .PagedSettingsDialog_PageListItem.Active {
-    background-color: rgba(var(--st-surface-0, 49, 50, 68), 0.55) !important;
+    background-color: rgb(var(--st-base, 30, 30, 46)) !important;
+    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
     /* Active keeps its ring on via hover-rings.css (mocha-settings.css
        sets ::after opacity to 1); the rest edge drops away under it. */
     box-shadow: none !important;
@@ -281,13 +332,18 @@ body .MillenniumSettings .MillenniumThemes_ThemeItem {
     margin: 0 0 8px !important;
     padding: 8px 12px 10px !important;
     border-radius: var(--st-border-radius, 16px) !important;
-    background-color: rgba(var(--st-surface-0, 49, 50, 68), 0.28) !important;
-    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(88, 91, 112, 0.7)) !important;
+    background-color: rgb(var(--st-base, 30, 30, 46)) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
 }
 
 body .MillenniumSettings .MillenniumPlugins_PluginField:hover,
 body .MillenniumSettings .MillenniumThemes_ThemeItem:hover {
-    background-color: rgba(var(--st-surface-0, 49, 50, 68), 0.42) !important;
+    background-color: rgba(var(--st-surface-0, 49, 50, 68), 0.45) !important;
+}
+/* The row's own ring stays off while the pointer is on a control inside it,
+   so only one ring shows at a time. */
+body .MillenniumSettings :is(.MillenniumPlugins_PluginField, .MillenniumThemes_ThemeItem):has(:is(button, input, .DialogDropDown, .Toggle):hover)::after {
+    opacity: 0 !important;
 }
 
 
@@ -336,16 +392,172 @@ body .MillenniumSettings .FieldDescription {
 /* Sidebar title bar buttons (back, close) */
 body .MillenniumDesktopSidebar .MillenniumIconButton {
     color: rgb(var(--st-text-strong, 205, 214, 244));
-    background: rgb(var(--st-surface-0, 49, 50, 68));
-    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(88, 91, 112, 0.7));
+    background: rgb(var(--st-base, 30, 30, 46));
 }
 
-/* Dropdowns and menu buttons left in Steam grey */
-body .MillenniumDesktopSidebar .DialogDropDown,
-body .MillenniumSettings .DialogDropDown {
+/* Dropdowns: dark base at rest with one 2px edge, surface0 only on hover; the
+   gradient ring comes from hover-rings.css on the same 2px line. */
+body .MillenniumDesktopSidebar .DialogDropDown:not(#a),
+body .MillenniumSettings .DialogDropDown:not(#a),
+body .PagedSettingsDialog .DialogDropDown:not(#a),
+body .DialogBody .DialogDropDown:not(#a) {
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
-    background: rgb(var(--st-surface-0, 49, 50, 68)) !important;
-    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(88, 91, 112, 0.7)) !important;
+    background: rgb(var(--st-base, 30, 30, 46)) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    border: 0 !important;
+    transition: background-color 0.15s ease-out;
+}
+body .MillenniumDesktopSidebar .DialogDropDown:not(#a):hover,
+body .MillenniumSettings .DialogDropDown:not(#a):hover,
+body .PagedSettingsDialog .DialogDropDown:not(#a):hover,
+body .DialogBody .DialogDropDown:not(#a):hover {
+    background: rgba(var(--st-surface-0, 49, 50, 68), 0.6) !important;
+}
+
+/*
+& Millennium buttons, 2026-12-03. Every button in the Millennium window (Save
+& Changes, Install a plugin, Browse local files, Reset, Use, the down-arrow menu
+& buttons on each theme and plugin row, the log tools) is one Steam
+& DialogButton. It carried a real 2px border plus a second 2px inset edge on
+& top of a solid grey surface0 fill: a fat, pale double frame. Now one 2px edge
+& on the dark base fill at rest; on hover the edge turns into the blue-to-mauve
+& ring on the same 2px line and the fill lifts to surface0, so nothing moves.
+*/
+body .MillenniumSettings button.DialogButton:not(.Primary):not(#a):not(#b),
+body .MillenniumDesktopSidebar .MillenniumIconButton.DialogButton:not(#a):not(#b) {
+    box-sizing: border-box !important;
+    border: 2px solid rgba(69, 71, 90, 0.9) !important;
+    border-radius: var(--st-border-radius, 16px) !important;
+    background: rgb(var(--st-base, 30, 30, 46)) !important;
+    box-shadow: none !important;
+    color: rgb(var(--st-text-soft, 186, 194, 222)) !important;
+    transition: color 0.15s ease-out;
+}
+body .MillenniumSettings button.DialogButton:not(.Primary):not(:disabled):not(#a):not(#b):is(:hover, :focus-visible, .gpfocus),
+body .MillenniumDesktopSidebar .MillenniumIconButton.DialogButton:not(:disabled):not(#a):not(#b):is(:hover, :focus-visible, .gpfocus) {
+    border-color: transparent !important;
+    background: linear-gradient(rgb(var(--st-surface-0, 49, 50, 68)), rgb(var(--st-surface-0, 49, 50, 68))) padding-box,
+        var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) border-box !important;
+    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
+}
+body .MillenniumSettings button.DialogButton:not(.Primary):disabled:not(#a):not(#b) {
+    color: rgb(108, 112, 134) !important;
+    background: rgba(var(--st-base, 30, 30, 46), 0.6) !important;
+}
+/* Steam's own hover glow layers would paint a second frame inside ours. */
+body .MillenniumSettings button.DialogButton:not(.Primary):not(#a):not(#b)::before,
+body .MillenniumSettings button.DialogButton:not(.Primary):not(#a):not(#b)::after {
+    display: none !important;
+}
+
+/* Square icon buttons (the row menu arrow, ko-fi, log tools): a 32px round
+   button with a 16px icon in the text colour. Millennium draws the arrow at
+   24px, which crowded the edge and read as a thick frame. */
+body .MillenniumSettings .MillenniumIconButton:not(.MillenniumIconButtonWithText):not(#a):not(#b) {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 999px !important;
+}
+body .MillenniumSettings .MillenniumIconButton:not(#a):not(#b) svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex: none;
+    color: inherit !important;
+}
+/* Buttons with an icon and a label: label kept clear of the rounded ends. */
+body .MillenniumSettings .MillenniumButton.MillenniumIconButtonWithText:not(#a):not(#b),
+body .MillenniumSettings .MillenniumButtonsSection button.DialogButton:not(#a):not(#b),
+body .MillenniumSettings .MillenniumPlaceholder_Button:not(#a):not(#b) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    min-height: 32px;
+    padding: 0 16px !important;
+    white-space: nowrap;
+}
+body .MillenniumSettings :is(.MillenniumIconButtonWithText, .MillenniumButtonsSection button, .MillenniumPlaceholder_Button):not(#a):not(#b) svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex: none;
+}
+
+/* Version, memory and CPU chips on the plugin and theme rows. Millennium paints
+   them a white 5% wash with 4px corners and no edge, and flashes them brighter
+   grey on each update. Now dark base pills with one 2px edge and the ring on
+   hover; the grey flash is off. */
+body .MillenniumSettings :is(.MillenniumItem_Version, .MillenniumPlugins_Metrics):not(#a) {
+    gap: 6px !important;
+    align-items: center;
+}
+body .MillenniumSettings :is(.MillenniumItem_Version, .MillenniumPlugins_Metrics):not(#a) > span {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 10px !important;
+    border-radius: 999px !important;
+    background: rgb(var(--st-base, 30, 30, 46)) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    color: rgb(var(--st-text-dim, 166, 173, 200)) !important;
+    line-height: 16px;
+    animation: none !important;
+    transition: background-color 0.15s ease-out;
+}
+body .MillenniumSettings :is(.MillenniumItem_Version, .MillenniumPlugins_Metrics):not(#a) > span:hover {
+    background: rgba(var(--st-surface-0, 49, 50, 68), 0.6) !important;
+    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
+}
+body .MillenniumSettings :is(.MillenniumItem_Version, .MillenniumPlugins_Metrics):not(#a) > span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+body .MillenniumSettings :is(.MillenniumItem_Version, .MillenniumPlugins_Metrics):not(#a) > span:hover::after {
+    opacity: 1;
+}
+body .MillenniumSettings :is(.MillenniumItem_Version, .MillenniumPlugins_Metrics):not(#a) > span svg {
+    width: 12px;
+    height: 12px;
+    flex: none;
+}
+
+/* Quick CSS editor and the log viewer: dark boxes with one edge, text kept off it. */
+body .MillenniumSettings .MillenniumQuickCss_CodeEditor:not(#a),
+body .MillenniumSettings .MillenniumLogs_Text:not(#a) {
+    border: 0 !important;
+    border-radius: var(--st-border-radius, 16px) !important;
+    background: rgb(var(--st-crust, 17, 17, 27)) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+    overflow: hidden;
+}
+body .MillenniumSettings .MillenniumLogs_Text:not(#a) {
+    overflow-y: auto;
+    padding: 12px 14px !important;
+    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .MillenniumSettings :is(.MillenniumItem_Version, .MillenniumPlugins_Metrics) > span,
+    body .MillenniumSettings :is(.MillenniumItem_Version, .MillenniumPlugins_Metrics) > span::after {
+        transition: none !important;
+    }
 }
 
 /*
@@ -363,19 +575,82 @@ body .FieldDescription {
 body .DialogControlsSectionHeader {
     color: rgb(var(--st-text-soft, 186, 194, 222)) !important;
 }
-body button.DialogButton.MillenniumIconButton,
+/* The icon button already has a 2px border from button.css; no second inset
+   edge, and the grey surface0 fill is for hover only. */
+body button.DialogButton.MillenniumIconButton {
+    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
+    background: rgb(var(--st-base, 30, 30, 46)) !important;
+    box-shadow: none !important;
+}
 body [class*="AccessibilityOptionsButton"],
 body .DialogDropDown {
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
-    background: rgb(var(--st-surface-0, 49, 50, 68)) !important;
-    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(88, 91, 112, 0.7)) !important;
+    background: rgba(var(--st-mantle, 24, 24, 37), 0.55) !important;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
 }
-body button.DialogButton.MillenniumIconButton:hover,
 body [class*="AccessibilityOptionsButton"]:hover,
 body .DialogDropDown:hover {
-    background: rgb(var(--st-surface-0, 49, 50, 68)) !important;
+    background: rgba(var(--st-surface-0, 49, 50, 68), 0.6) !important;
 }
 body button[class*="SaveButton"] {
     color: #11111b !important;
     background: #89b4fa !important;
+}
+
+/*
+& Millennium settings inside the main window (audit 2026-12-03). Steam gives the
+& settings dialog a fixed 720px height. In a shorter main window that pushed the
+& whole content frame taller than the window, so the library game list ran on
+& behind the Downloads box, the profile row and the footer buttons. The frame
+& now keeps to the window and the dialog fills it, scrolling inside its body.
+& The section cards were also squeezed by that column (flex shrink plus their
+& clipped corners), which cut "On Startup" and "Updates" off mid-row and left
+& "Notifications" empty. Sections keep their full height now.
+*/
+._1rDh5rXSFZJOqCa4UpnI4z:has(> .MillenniumSettings) {
+    min-height: 0 !important;
+}
+._1rDh5rXSFZJOqCa4UpnI4z > .MillenniumSettings.PagedSettingsDialog {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+body .MillenniumSettings .DialogControlsSection:not(#a) {
+    flex-shrink: 0 !important;
+}
+
+/* Colour picker: Chromium's stock grey swatch frame with square corners. Now a
+   dark pill with the one 2px rest edge, the colour inside it, and the blue to
+   mauve ring on hover on the same 2px line. */
+body .MillenniumSettings input.MillenniumColorPicker:not(#a) {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    height: 28px;
+    padding: 3px;
+    border: 2px solid rgba(69, 71, 90, 0.9);
+    border-radius: 999px;
+    background: rgb(var(--st-mantle, 24, 24, 37));
+    cursor: pointer;
+}
+body .MillenniumSettings input.MillenniumColorPicker:not(#a):hover,
+body .MillenniumSettings input.MillenniumColorPicker:not(#a):focus-visible {
+    border-color: transparent;
+    background: linear-gradient(rgb(var(--st-surface-0, 49, 50, 68)), rgb(var(--st-surface-0, 49, 50, 68))) padding-box,
+        var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) border-box;
+}
+body .MillenniumSettings input.MillenniumColorPicker:not(#a)::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+body .MillenniumSettings input.MillenniumColorPicker:not(#a)::-webkit-color-swatch {
+    border: 0;
+    border-radius: 999px;
+}
+
+/* Logs page: the plugin name pills ran edge to edge, so the first and last
+   pill in each row sat on the section's own edge. The grid now keeps the same
+   12px side padding as every other section. */
+body .MillenniumSettings .DialogControlsSection:not(#a) > .MillenniumLogsSection {
+    padding: 4px 12px 4px !important;
+    box-sizing: border-box;
 }

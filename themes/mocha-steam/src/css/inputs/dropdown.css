@@ -38,7 +38,10 @@
 ._DialogInputContainer .DialogDropDown_Arrow::before {
     content: "\f2a4" !important;
     font-size: 16px !important;
-    color: #9c9c9c !important;
+    color: rgb(var(--st-text-dim, 166, 173, 200)) !important;
+}
+.DialogDropDown:hover .DialogDropDown_Arrow::before {
+    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
 }
 ._DialogInputContainer .DialogDropDown_Arrow svg {
     display: none !important;
@@ -69,7 +72,7 @@
     margin: 0 !important;
     padding: 6px 12px !important;
     font-weight: 500 !important;
-    color: #9c9c9c !important;
+    color: rgb(var(--st-text-soft, 186, 194, 222)) !important;
     background: unset !important;
 }
 .DesktopUI .DialogMenuPosition.visible ._DialogInputContainer ._2oAiZidGyUxL-hfupFDQ2m:hover {

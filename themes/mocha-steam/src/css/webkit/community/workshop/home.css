@@ -1,0 +1,234 @@
+/* Workshop hub (app/<id>/workshop) and browse (workshop/browse) pages.
+   These are Steam's newer React pages; the short hashed class names below come from
+   that build and are the only hooks it offers. Everything is scoped to #CommunityTemplate
+   so store pages are untouched. Mocha recipe: dark fills, 2px rest edge, 2px
+   blue-to-mauve ring on hover, rounded corners, no see-through blur. */
+
+/* ---- Item cards (big carousel tiles, list rows, grid tiles) ---- */
+html body #CommunityTemplate :is(.UNowfeldbNg-, .hIuyWTKvAow-, .tYCWuqm2E-A-, ._4ExMYuP4ajQ-):not(#a):not(#b) {
+    position: relative;
+    background: rgb(24, 24, 37) !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+/* rest edge sits above the cover art, so it is drawn on ::before */
+html body #CommunityTemplate :is(.UNowfeldbNg-, .hIuyWTKvAow-, .tYCWuqm2E-A-, ._4ExMYuP4ajQ-):not(#a):not(#b)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    box-sizing: border-box;
+    border: 2px solid rgb(69, 71, 90);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+html body #CommunityTemplate :is(.UNowfeldbNg-, .hIuyWTKvAow-, .tYCWuqm2E-A-, ._4ExMYuP4ajQ-):not(#a):not(#b):hover {
+    background: rgb(30, 30, 46) !important;
+}
+
+/* ---- Panels: carousel band, browse filter column, sort button ---- */
+html body #CommunityTemplate .OCw7CSOMK40-:not(#a):not(#b),
+html body #CommunityTemplate .gFSdAS--WPM-:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 0 0 2px rgb(69, 71, 90) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+html body #CommunityTemplate ._2koaVKcU7Tc-:not(#a):not(#b),
+html body #CommunityTemplate .OTIPmkyPaFs-:not(#a):not(#b) {
+    position: relative;
+    background: rgb(24, 24, 37) !important;
+    color: rgb(205, 214, 244) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 2px rgb(69, 71, 90) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transition: background-color .15s ease-out;
+}
+
+html body #CommunityTemplate ._2koaVKcU7Tc-:not(#a):not(#b):hover,
+html body #CommunityTemplate .OTIPmkyPaFs-:not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+
+/* ---- Hero banner and its Home / Browse / Your Items tab bar ---- */
+html body #CommunityTemplate .Cq7FQuRHhs0-:has(> ._0rX4KuKZ9dM-):not(#a):not(#b) {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+html body #CommunityTemplate .Cq7FQuRHhs0-:has(> ._0rX4KuKZ9dM-):not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    box-sizing: border-box;
+    border: 2px solid rgb(69, 71, 90);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+html body #CommunityTemplate .bt37JYoalu8-:not(#a):not(#b) {
+    background: rgb(17, 17, 27) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+html body #CommunityTemplate .bt37JYoalu8- .WXrKel0QHX8-:not(#a):not(#b) {
+    color: rgb(205, 214, 244) !important;
+}
+
+html body #CommunityTemplate .bt37JYoalu8- .WXrKel0QHX8-:not(#a):not(#b):hover {
+    background: rgb(30, 30, 46) !important;
+}
+
+html body #CommunityTemplate .bt37JYoalu8- .WXrKel0QHX8-.PaiSGO8eD8Y-:not(#a):not(#b) {
+    box-shadow: inset 0 -2px rgb(137, 180, 250) !important;
+}
+
+/* Most Popular / Most Subscribed / Last Updated / New */
+html body #CommunityTemplate .XjBGa3VUFr8- .xGjiYBznm-U-.GL-WxjUbwGc-:not(#a):not(#b) {
+    border-bottom-color: rgb(137, 180, 250) !important;
+}
+
+/* ---- Buttons: Store Page, View All, tag chips, Filter by Date, page arrows ---- */
+html body #CommunityTemplate .D8IENuW8Q7w-:not(.sFeQogRji0A-):not(#a):not(#b) {
+    position: relative;
+    background: rgb(30, 30, 46) !important;
+    color: rgb(205, 214, 244) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 2px rgb(69, 71, 90) !important;
+    transition: background-color .15s ease-out;
+}
+
+html body #CommunityTemplate .D8IENuW8Q7w-.YAnzAmuUUnI-:not(.sFeQogRji0A-):not(#a):not(#b) {
+    border-radius: 6px !important;
+    padding-inline: 8px !important;
+}
+
+html body #CommunityTemplate .D8IENuW8Q7w-:not(.sFeQogRji0A-):not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+
+/* tag chips inside cards: stock fades them to half, which dims the edge too */
+html body #CommunityTemplate .HP0gIdHVPOI- button.D8IENuW8Q7w-:not(#a):not(#b) {
+    opacity: 1 !important;
+    height: 18px !important;
+    color: rgb(166, 173, 200) !important;
+}
+
+/* quick-look magnifier on cards */
+html body #CommunityTemplate .JsnqHsmDlfQ- svg:not(#a):not(#b) {
+    background: rgb(30, 30, 46) !important;
+    color: rgb(205, 214, 244);
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 2px rgb(69, 71, 90);
+    padding: 3px !important;
+    box-sizing: border-box;
+}
+
+html body #CommunityTemplate .JsnqHsmDlfQ-:hover svg:not(#a):not(#b) {
+    background: rgb(49, 50, 68) !important;
+    box-shadow: inset 0 0 0 2px rgb(137, 180, 250);
+}
+
+/* author links inside cards */
+html body #CommunityTemplate .MF-NOtRcYFc- .o14JIlvi52E- a:hover:not(#a):not(#b) {
+    color: rgb(137, 180, 250) !important;
+}
+
+/* carousel arrows stay ghost buttons, rounded */
+html body #CommunityTemplate .D8IENuW8Q7w-.sFeQogRji0A-:not(#a):not(#b) {
+    border-radius: 10px !important;
+    color: rgb(205, 214, 244) !important;
+}
+
+html body #CommunityTemplate .D8IENuW8Q7w-.sFeQogRji0A-:not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+
+/* gear button beside the search box */
+html body #CommunityTemplate .zsG6BJvEtlU-:not(#a):not(#b) {
+    position: relative;
+    background: rgb(24, 24, 37) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 2px rgb(69, 71, 90) !important;
+    margin-inline-start: 6px;
+    color: rgb(205, 214, 244) !important;
+    fill: rgb(205, 214, 244);
+    transition: background-color .15s ease-out;
+}
+
+html body #CommunityTemplate .zsG6BJvEtlU-:not(#a):not(#b) svg {
+    fill: currentColor;
+    color: inherit;
+}
+
+html body #CommunityTemplate .zsG6BJvEtlU-:not(#a):not(#b):hover {
+    background: rgb(49, 50, 68) !important;
+}
+
+/* search boxes and drop-down pickers: same edge as everything else here */
+html body #CommunityTemplate .PwGZnF9BFA8-._0Yp9qPJ4rvQ-:not(#a):not(#b) {
+    background: rgb(24, 24, 37) !important;
+    box-shadow: inset 0 0 0 2px rgb(69, 71, 90) !important;
+}
+
+/* include / exclude squares in the browse filter list */
+html body #CommunityTemplate :is(._2z6k50vGJ-A-, .kx3XQJqkhPg-):not(#a):not(#b) {
+    --button-fill: rgb(30, 30, 46);
+    --button-stroke: rgb(69, 71, 90);
+    --button-symbol: rgb(205, 214, 244);
+    border-radius: 4px;
+}
+
+html body #CommunityTemplate :is(._2z6k50vGJ-A-, .kx3XQJqkhPg-):not(#a):not(#b):hover {
+    --button-fill: rgb(49, 50, 68);
+    --button-stroke: rgb(137, 180, 250);
+}
+
+/* page numbers */
+html body #CommunityTemplate .raCyHuynzKo-:not(#a):not(#b) {
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: rgb(205, 214, 244) !important;
+}
+
+html body #CommunityTemplate .raCyHuynzKo-:not(#a):not(#b):hover {
+    background: rgb(49, 50, 68);
+}
+
+html body #CommunityTemplate .raCyHuynzKo-.EJXx0Du9tCY-:not(#a):not(#b) {
+    background: rgb(30, 30, 46);
+    box-shadow: inset 0 0 0 2px rgb(137, 180, 250);
+}
+
+/* ---- Shared hover ring ---- */
+html body #CommunityTemplate :is(.UNowfeldbNg-, .hIuyWTKvAow-, .tYCWuqm2E-A-, ._4ExMYuP4ajQ-, ._2koaVKcU7Tc-, .OTIPmkyPaFs-, .zsG6BJvEtlU-, .D8IENuW8Q7w-:not(.sFeQogRji0A-)):not(#a):not(#b)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    box-sizing: border-box;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity .15s ease-out;
+    pointer-events: none;
+}
+
+html body #CommunityTemplate :is(.UNowfeldbNg-, .hIuyWTKvAow-, .tYCWuqm2E-A-, ._4ExMYuP4ajQ-, ._2koaVKcU7Tc-, .OTIPmkyPaFs-, .zsG6BJvEtlU-, .D8IENuW8Q7w-:not(.sFeQogRji0A-)):not(#a):not(#b):hover::after {
+    opacity: 1;
+}

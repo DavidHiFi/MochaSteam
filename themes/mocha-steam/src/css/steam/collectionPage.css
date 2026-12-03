@@ -73,7 +73,40 @@
 ._2Dd4T78PcCTUVgOtDGFY5j ._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t {
     margin-left: auto;
     padding: 6px;
-    background-color: rgb(var(--st-color-6)) !important;
+    position: relative;
+    border-radius: 8px !important;
+    background-color: #181825 !important;
+    box-shadow: inset 0 0 0 2px #45475a !important;
+}
+/* 2026-12-03 edge sweep: one 2px rest edge, gradient ring on hover. */
+._2Dd4T78PcCTUVgOtDGFY5j ._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease;
+}
+._2Dd4T78PcCTUVgOtDGFY5j ._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t:hover::after,
+._2Dd4T78PcCTUVgOtDGFY5j ._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t:focus-visible::after {
+    opacity: 1;
+}
+
+/* Search filter chips: Mocha chip instead of stock blue; removed-app chip stays red text. */
+._2Dd4T78PcCTUVgOtDGFY5j ._3gzh_NvTKey56JeHY7Q1WW.FilterTag {
+    border-radius: 8px !important;
+    background: #181825 !important;
+    color: #89b4fa !important;
+    box-shadow: inset 0 0 0 2px #45475a !important;
+}
+._2Dd4T78PcCTUVgOtDGFY5j ._3gzh_NvTKey56JeHY7Q1WW.FilterTag.RemovedAppTag {
+    color: #f38ba8 !important;
 }
 
 
@@ -104,10 +137,10 @@
     line-height: 14px;
     letter-spacing: .4px;
     text-transform: none;
-    color: #8e8e8e !important;
+    color: #a6adc8 !important;
 }
 ._2Dd4T78PcCTUVgOtDGFY5j ._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t:hover ._2cTiGDjpUyBonh9hRHHcwz {
-    color: #fff !important;
+    color: #cdd6f4 !important;
 }
 
 
@@ -131,7 +164,7 @@
     -webkit-font-smoothing: antialiased;
 }
 ._2Dd4T78PcCTUVgOtDGFY5j ._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t:hover ._12pDikfkuNH_o3MHKU1skz::before {
-    color: #fff;
+    color: #cdd6f4;
 }
 
 ._2Dd4T78PcCTUVgOtDGFY5j ._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t ._12pDikfkuNH_o3MHKU1skz svg {
@@ -149,6 +182,7 @@
     padding: 12px;
     border-radius: var(--st-border-radius);
     background-color: rgb(var(--st-color-2));
+    box-shadow: inset 0 0 0 2px #45475a;
 }
 
 

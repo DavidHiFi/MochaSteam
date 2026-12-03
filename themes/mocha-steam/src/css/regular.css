@@ -53,16 +53,21 @@
 & read as "lowered opacity" instead of glass.
 */
 
-/* Tooltips */
-body .TextToolTip {
+/* Tooltips: in-page surfaces stay opaque Mocha (rice rule, 2026-12-03). The old
+   frost needed the grid behind them painted solid, which flashed the whole
+   library dark on every hover. Covers every variant: plain, custom, title. */
+body .TextToolTip,
+body ._3vg1vYU7iTWqONciv9cuJN [class*="ToolTipCustom"],
+body ._3vg1vYU7iTWqONciv9cuJN > [class*="ToolTip"] {
     overflow: hidden;
-    border-radius: var(--st-border-radius) !important;
+    border-radius: 10px !important;
     background-image: none !important;
-    background-color: var(--st-glass-thick) !important;
-    -webkit-backdrop-filter: var(--st-glass-blur-thick) !important;
-    backdrop-filter: var(--st-glass-blur-thick) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 2px var(--st-edge) !important;
-    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
+    background-color: #181825 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 2px #45475a !important;
+    color: #cdd6f4 !important;
 }
 
 /* Combobox chips: one dark pill, the same mantle fill as the filter chips
@@ -109,10 +114,10 @@ body .DialogDropDownMenu {
     overflow-x: hidden;
     overflow-y: auto;
     border-radius: var(--st-border-radius) !important;
-    background-color: var(--st-glass-thick) !important;
-    -webkit-backdrop-filter: var(--st-glass-blur-thick) !important;
-    backdrop-filter: var(--st-glass-blur-thick) !important;
-    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 0 0 2px var(--st-edge) !important;
+    background-color: #181825 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 0 0 2px #45475a !important;
 }
 body .DialogDropDownMenu_Item {
     border-radius: var(--st-border-radius) !important;
@@ -125,15 +130,15 @@ body ._2ohOQgahhMYnIEfAQmv9B8 {
     backdrop-filter: var(--st-glass-blur) !important;
 }
 
-/* Hover popup over a game cover (playtime / screenshot card): it painted the
-   cover art straight through at 55%, so it is a frosted panel now. */
+/* Hover popup over a game cover (playtime / screenshot card): opaque Mocha with
+   the house edge. No frost, so nothing behind it has to be painted dark. */
 body ._2sGn0cBsD44TjnUIh-lx9d {
     overflow: hidden;
     border-radius: var(--st-border-radius) !important;
-    background-color: var(--st-glass-thick) !important;
-    -webkit-backdrop-filter: var(--st-glass-blur-thick) !important;
-    backdrop-filter: var(--st-glass-blur-thick) !important;
-    box-shadow: inset 0 0 0 2px var(--st-edge) !important;
+    background-color: #181825 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 0 0 2px #45475a !important;
 }
 /* Glass audit 2026-11-22: Steam paints its own fake blur inside this card, a copy
    of the game's cover under filter: blur(18px) opacity(50%). It sat over the real
@@ -142,29 +147,11 @@ body ._2sGn0cBsD44TjnUIh-lx9d {
 body ._2sGn0cBsD44TjnUIh-lx9d .Yts2cS2BIbHJoh5UorpDq {
     display: none !important;
 }
-/* The card's wrapper faded its own opacity in. An ancestor below opacity 1 cuts
-   off what backdrop-filter can see, so for the whole fade the card was a flat
-   tint over sharp covers. The wrapper stays at 1 and the card fades itself. */
-body ._3vg1vYU7iTWqONciv9cuJN {
-    opacity: 1 !important;
-    transition: none !important;
-}
-body ._3vg1vYU7iTWqONciv9cuJN ._2sGn0cBsD44TjnUIh-lx9d {
-    opacity: 0;
-    transition: opacity 0.25s ease;
-}
-body ._3vg1vYU7iTWqONciv9cuJN._1Ye_0niF2UqB8uQTbm8B6B ._2sGn0cBsD44TjnUIh-lx9d {
-    opacity: 1;
-}
-/* 2026-11-24, same leak as the filters pane: the game grid is see-through to the
-   window glass, and backdrop-filter over it let a sharp copy of the covers through
-   any pop-up (sharp ratio 0.046 -> 0.013 with this). While a tooltip, the hover card
-   or an in-page list is up, the grid gets a solid Mocha base. */
-body:has(.TextToolTip) ._3lDczhulqraStjCitLYJ1K.Body:not(#a):not(#b),
-body:has(._3vg1vYU7iTWqONciv9cuJN._1Ye_0niF2UqB8uQTbm8B6B) ._3lDczhulqraStjCitLYJ1K.Body:not(#a):not(#b),
-body:has(.DialogDropDownMenu) ._3lDczhulqraStjCitLYJ1K.Body:not(#a):not(#b) {
-    background-color: #1e1e2e !important;
-}
+/* 2026-12-03: the hover wrapper (HoverPosition) is left to Steam. Steam hides a
+   hover that is still mounted but no longer "Ready" only by this wrapper's
+   opacity; pinning it to 1 left tooltips and hover cards stuck on screen.
+   The old "solid grid while a pop-up is up" rules are gone too: they turned the
+   whole game grid dark every time the hover card appeared. */
 
 
 

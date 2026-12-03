@@ -1,7 +1,18 @@
-body .DialogContent_InnerWidth svg.Tz7ae7SsFpdVaMYJhMCpc {
-    display: none;
+/* About Steam: keep the Steam logo visible (it was hidden), small and in line with the heading
+   so it never runs into the version lines below. */
+body .AboutSteamDialog .DialogHeader {
+    align-items: center;
+    gap: 8px;
 }
 
+body .AboutSteamDialog svg.SteamLogoIcon {
+    display: block;
+    flex: none;
+    width: 22px !important;
+    height: 22px !important;
+    padding: 0 !important;
+    fill: rgb(205, 214, 244);
+}
 
 body .DialogContent_InnerWidth ._32eeZuly3nnz3cMXdSgyj9 {
     margin: 0;

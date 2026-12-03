@@ -319,3 +319,15 @@
     background: linear-gradient(#181825, #181825) padding-box,
         var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box !important;
 }
+
+/*
+! Audit 2026-12-03: with nothing downloading, the empty banner showed the blue
+! sweep dimmed to a stock-looking navy block, and the graph panel had no edge.
+! Empty banner is now a plain dark base tile; the panel gets the 2px rest edge.
+*/
+._3Mbhnlk1Go2j8yCdjthzc7.Empty ._3mZ2rKd2RECK4q4ufmsDYX.pHDI1ddoKXceD5KL7W-4z:not(#a) {
+    background: rgb(var(--st-base, 30, 30, 46)) !important;
+}
+._3Mbhnlk1Go2j8yCdjthzc7.IbePLaw-vSvhG1GTenYFg._2KB3yVOsiRCK9qK6mwKl9c:not(#a) {
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}

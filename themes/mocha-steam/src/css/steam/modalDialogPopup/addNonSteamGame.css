@@ -1,0 +1,28 @@
+/* Add a Non-Steam Game: replace Steam's grey list header and list body with dark Mocha,
+   one 2px edge around the whole list. */
+body .AddNonSteamGameDialog .Header {
+    background: rgb(17, 17, 27) !important;
+    border: 2px solid rgb(69, 71, 90) !important;
+    border-bottom: none !important;
+    border-radius: 12px 12px 0 0;
+    color: rgb(166, 173, 200);
+}
+
+body .AddNonSteamGameDialog .GameList {
+    background: rgb(24, 24, 37) !important;
+    border: 2px solid rgb(69, 71, 90) !important;
+    border-radius: 0 0 12px 12px;
+}
+
+body .AddNonSteamGameDialog .GameRow {
+    background: transparent;
+    color: rgb(205, 214, 244);
+}
+
+body .AddNonSteamGameDialog .GameRow:hover {
+    background: rgb(49, 50, 68) !important;
+}
+
+body .AddNonSteamGameDialog .ThrobberText {
+    color: rgb(137, 180, 250);
+}

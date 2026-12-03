@@ -192,9 +192,32 @@ body .DialogCheckbox:not(#a) {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
     transition: background-color 0.15s ease-out, box-shadow 0.15s ease-out !important;
 }
+/* Hover was a solid blue edge (Add a game list, filters). Now the same
+   blue-to-mauve ring as every other control, drawn on the rest edge's line. */
+body .DialogCheckbox:not(#a) {
+    position: relative;
+}
+body .DialogCheckbox:not(#a)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
 body .DialogCheckbox:not(#a):hover {
     background-color: rgba(49, 50, 68, 0.75) !important;
-    box-shadow: inset 0 0 0 2px rgb(137, 180, 250) !important;
+}
+body .DialogCheckbox:not(#a):is(:hover, .gpfocus, :focus-visible)::after,
+body .DialogCheckbox_Container:hover .DialogCheckbox:not(#a)::after {
+    opacity: 1;
 }
 body .DialogCheckbox.Active:not(#a) {
     background-color: rgba(137, 180, 250, 0.16) !important;

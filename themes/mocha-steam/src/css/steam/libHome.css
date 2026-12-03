@@ -779,6 +779,19 @@
     background: rgb(var(--st-color-4));
     box-shadow: none;
 }
+/* Rest edge drawn over the cover art so it always shows; hover ring sits above it. */
+._3IWn-2rn7x98o5fDd0rAxb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9);
+    pointer-events: none;
+    z-index: 3;
+}
+._3IWn-2rn7x98o5fDd0rAxb::after {
+    z-index: 4;
+}
 
 ._3IWn-2rn7x98o5fDd0rAxb ._2ERAQD94mxjbyV0G5P9ic5 {
     position: unset;

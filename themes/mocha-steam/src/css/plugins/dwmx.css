@@ -267,10 +267,32 @@ html.ModalDialogPopup.mocha-glass-caption body:not(.ContextMenuPopupBody) {
    grey edge and second tint showed as an inner frame under the title bar (Steam Settings).
    The window is the frame here: the dialog layer goes flat and clear. */
 html.ModalDialogPopup.mocha-glass-caption body:not(.ContextMenuPopupBody) .ModalPosition_Content,
-html.ModalDialogPopup.mocha-glass-caption body:not(.ContextMenuPopupBody) .ModalPosition_Content .PagedSettingsDialog {
+html.ModalDialogPopup.mocha-glass-caption body:not(.ContextMenuPopupBody) .PagedSettingsDialog {
     border-radius: 0 !important;
     background-color: transparent !important;
     background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+}
+/* 2026-12-03: when the plugin has not cleared the caption (class missing or late), the
+   dialog layer still filled the window with rounded top corners, a grey edge and its own
+   tint under the solid caption. The window is the frame either way: flat, no edge, and the
+   Mocha base the title bar mod paints, so caption and body read as one sheet. */
+html.ModalDialogPopup:not(.mocha-glass-caption) body:not(.ContextMenuPopupBody),
+html.ModalDialogPopup:not(.mocha-glass-caption) body:not(.ContextMenuPopupBody) .ModalPosition_Content {
+    border-radius: 0 !important;
+    background-color: rgb(30, 30, 46) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+}
+/* Game Properties mounts its PagedSettingsDialog straight in the body (no ModalPosition
+   wrapper), so it kept a rounded, edged inner card; the paths above now match it too. */
+html.ModalDialogPopup:not(.mocha-glass-caption) body:not(.ContextMenuPopupBody) .PagedSettingsDialog {
+    border-radius: 0 !important;
+    background-color: transparent !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     box-shadow: none !important;

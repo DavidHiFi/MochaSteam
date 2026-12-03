@@ -784,12 +784,32 @@
 .UVeN0kaD3zv1feMj_mMw5 .UVeN0kaD3zv1feMj_mMw5:hover {
     background-color: rgb(var(--st-color-3));
 }
+/* Featured update card (2026-12-03): was stock Steam blue with no edge. Now a
+   faint Mocha blue over mantle, the house edge, and the blue to mauve ring. */
 .UVeN0kaD3zv1feMj_mMw5._39Zk32AvV5cr6g-83IVRVS {
-    background-color: #199fff33;
+    position: relative;
+    background-color: #181825;
+    background-image: linear-gradient(rgba(137, 180, 250, 0.1), rgba(137, 180, 250, 0.1));
+    box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
+}
+.UVeN0kaD3zv1feMj_mMw5._39Zk32AvV5cr6g-83IVRVS::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+    pointer-events: none;
 }
 .UVeN0kaD3zv1feMj_mMw5._39Zk32AvV5cr6g-83IVRVS:hover {
-    background-color: #199fff40;
+    background-image: linear-gradient(rgba(137, 180, 250, 0.16), rgba(137, 180, 250, 0.16));
 }
+.UVeN0kaD3zv1feMj_mMw5._39Zk32AvV5cr6g-83IVRVS:hover::after { opacity: 1; }
 
 ._3oMUSjOFNB0E9LWcL2sE7 {
     display: none;
@@ -1983,3 +2003,23 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     width: 26px;
     height: 26px;
 }
+
+/* Audit 2026-12-03: since the left column became its own block beside the
+   floated right column, the old 67% cap shrank it a second time. Activity and
+   the other left docks stopped at about two thirds of the column and left a
+   wide empty gap before the right column; news headlines broke one word per
+   line. The column already stops at the right column, so the cap goes. */
+._27RcNu8aXKBpYkHcNNrt-X .OhSdLYuggDtBcWjYP0j_9 > ._1sZgBDTw5NH-yuVDZK1SUU ._3yTl3RiWfo-Itg-xp967wP:not(#a):not(#b) {
+    max-width: none !important;
+}
+/* Achievements bar: Steam now paints the unlocked part as its own child
+   (.Unlocked), stock blue rgb(26,159,255) over our gradient. Same ring
+   gradient as the rest of the theme. */
+._2YzOLNBx6TonKU0Zmp20l4.ProgressBar ._2YzOLNBx6TonKU0Zmp20l4.Unlocked:not(#a):not(#b) {
+    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+    border-radius: 8px !important;
+}
+/* News labels: "Major update" was Steam blue rgb(40,156,255) and the other
+   labels Steam grey. Mocha blue and Mocha subtext. */
+.PartnerEventType.PartnerEventTypeUpdate:not(#a):not(#b) { color: rgb(137, 180, 250) !important; }
+.PartnerEventType:not(.PartnerEventTypeUpdate):not(#a):not(#b) { color: rgb(166, 173, 200) !important; }

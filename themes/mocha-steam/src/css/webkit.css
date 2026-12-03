@@ -100,7 +100,7 @@ body .maincontent,
 body ._22xtsolKcQit92o-LBeRWD {
     position: relative !important;
     width: 100% !important;
-    max-width: var(--st-store-max-width) !important;
+    max-width: min(var(--st-store-max-width), calc(100% - 32px)) !important;
     margin: 0 auto !important;
     padding: 0 !important;
     background: unset !important;
