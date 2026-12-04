@@ -48,6 +48,9 @@
     text-transform: none;
     line-height: 1;
     -webkit-font-smoothing: antialiased;
+    /* The Fluent info glyph draws its ink 0.27em below its box, so it sat
+       5px low in the round slot (2026-12-04). */
+    transform: translateY(-0.27em);
 }
 #hltb-for-millennium .hltb-info ul li .hltb-details-btn:hover::after {
     color: rgb(var(--st-blue));
