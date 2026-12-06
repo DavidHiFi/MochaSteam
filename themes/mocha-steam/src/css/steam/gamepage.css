@@ -75,6 +75,9 @@
     overflow: visible;
     gap: 6px;
     max-width: 50%;
+    /* Steam leaves the tags 2.5px outside the banner's left edge. Same 16px
+       gap as the top (2026-12-06). */
+    left: 16px !important;
 }
 
 ._1HS4twEHtDJ_8MWgJT4VBd {

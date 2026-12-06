@@ -2,6 +2,9 @@
     z-index: 999999;
     bottom: 16px !important;
     right: 16px !important;
+    /* The plugin pins the bar at left:0, flush with the banner's edge.
+       Same 16px gap as the bottom (2026-12-06). */
+    left: 16px !important;
 }
 
 #hltb-for-millennium .hltb-info {

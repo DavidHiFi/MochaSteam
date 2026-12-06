@@ -243,13 +243,42 @@ body :is(._1vO6BoiVslZgs1kqDGdUs8, .GameListEntryContainer) span {
     text-overflow: ellipsis !important;
 }
 
+/* Banner pills (collection tags, HLTB chips). The edge was a see-through
+   border over a padding-box fill: the banner showed through the edge and
+   leaked into the seam where the two curves meet, so bright banners made
+   the corners look jagged (2026-12-06). Now the fill and an opaque edge are
+   two backgrounds cut from the same outer curve, nothing shows through. */
 :is(._1HS4twEHtDJ_8MWgJT4VBd, #hltb-for-millennium .hltb-info ul li) {
+    position: relative;
+    isolation: isolate;
     box-sizing: border-box;
-    border: 2px solid var(--st-edge, rgba(69, 71, 90, .9)) !important;
+    border: 2px solid transparent !important;
     border-radius: var(--st-border-radius, 16px) !important;
-    background: #181825 !important;
-    background-clip: padding-box !important;
+    background: linear-gradient(#181825, #181825) padding-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
     box-shadow: none !important;
+}
+/* Hover ring: its own layer that fades in and out over the rest edge. */
+:is(._1HS4twEHtDJ_8MWgJT4VBd, #hltb-for-millennium .hltb-info ul li)::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border: 2px solid transparent;
+    border-radius: inherit;
+    background: linear-gradient(#181825, #181825) padding-box,
+        var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box;
+    opacity: 0;
+    transition: opacity 0.18s ease-out;
+    pointer-events: none;
+}
+:is(._1HS4twEHtDJ_8MWgJT4VBd, #hltb-for-millennium .hltb-info ul li):is(:hover, :focus-visible, :focus-within)::before {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(._1HS4twEHtDJ_8MWgJT4VBd, #hltb-for-millennium .hltb-info ul li)::before {
+        transition: none;
+    }
 }
 
 /* The HLTB row reads as one pill: chips touch (ul gap 0), each chip keeps
@@ -283,8 +312,3 @@ body :is(._1vO6BoiVslZgs1kqDGdUs8, .GameListEntryContainer) span {
     padding: 0;
 }
 
-:is(._1HS4twEHtDJ_8MWgJT4VBd, #hltb-for-millennium .hltb-info ul li):is(:hover, :focus-visible, :focus-within) {
-    border-color: transparent !important;
-    background: linear-gradient(#1e1e2e, #1e1e2e) padding-box,
-        var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box !important;
-}
