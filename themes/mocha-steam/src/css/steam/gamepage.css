@@ -2026,3 +2026,6 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
    labels Steam grey. Mocha blue and Mocha subtext. */
 .PartnerEventType.PartnerEventTypeUpdate:not(#a):not(#b) { color: rgb(137, 180, 250) !important; }
 .PartnerEventType:not(.PartnerEventTypeUpdate):not(#a):not(#b) { color: rgb(166, 173, 200) !important; }
+
+/* pass 3: the theme draws the gifted medal as a glyph; hide the stock picture that poked out below it */
+._1tIg-QIrwMNtCm7NcYADyi.k-QNT9kzOEOvG0U_kGmwr > svg[viewBox="0 0 512 512"] { display: none !important; }

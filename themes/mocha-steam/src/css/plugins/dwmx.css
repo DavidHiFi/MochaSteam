@@ -122,13 +122,16 @@ body.st-has-library ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu:hover {
 /* SGDB (easygrid) sits beside the sort dropdowns: same chip and resting edge.
    Its stock border matched its own fill, so it looked borderless. */
 body .ShowcaseHeader .easygrid-button {
-    background-color: rgba(49, 50, 68, 0.45) !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+body .ShowcaseHeader .easygrid-button .DialogButton {
+    background: rgba(24, 24, 37, 0.55) !important;
     border: 0 !important;
     border-radius: 999px !important;
-    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(49, 50, 68, 0.9)) !important;
-}
-body .ShowcaseHeader .easygrid-button:hover {
-    background-color: rgba(49, 50, 68, 0.7) !important;
+    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(69, 71, 90, 0.9)) !important;
+    box-sizing: border-box !important;
 }
 
 /* One SGDB button only. easygrid checks for its button before React has drawn
@@ -409,4 +412,13 @@ body .PagedSettingsDialog_PageListItem.Active {
     /* Active keeps its ring on via hover-rings.css (mocha-settings.css
        sets ::after opacity to 1); the rest edge drops away under it. */
     box-shadow: none !important;
+}
+
+/* SGDB sits right after the sort dropdown, same height as the dropdown chip. */
+body .ShowcaseHeader > .easygrid-button { order: 1; margin-inline-start: 8px; display: flex; align-items: center; }
+body .ShowcaseHeader > .Rule,
+body .ShowcaseHeader > .Collapser { order: 2; }
+body .ShowcaseHeader > .easygrid-button .DialogButton {
+    height: 25px !important; min-height: 0 !important; line-height: 25px !important;
+    padding: 0 12px !important; font-size: 12px !important;
 }

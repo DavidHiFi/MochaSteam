@@ -736,3 +736,49 @@ const saveSidebarWidth = (body, width) => {
     setTimeout(fit, 600);
     setTimeout(fit, 1500);
 })();
+
+// SGDB (easygrid) drops its button into the "add shelf" strip above the first
+// shelf and adds it again whenever that strip has none. Move the real button
+// beside the first shelf's sort dropdown and leave a hidden stand-in in the
+// strip, so the plugin sees its button and stops adding copies.
+(() => {
+    let queued = false;
+    const place = () => {
+        queued = false;
+        const header = document.querySelector('.ShowcaseHeader');
+        const row = document.querySelector('.AddShowcaseRow');
+        if (!header || !row) return;
+        const fresh = row.querySelector(':scope > .easygrid-button:not(.mocha-sgdb-stub)');
+        if (!fresh) return;
+        header.querySelectorAll(':scope > .easygrid-button').forEach(b => b.remove());
+        fresh.removeAttribute('style');
+        header.appendChild(fresh);
+        if (!row.querySelector(':scope > .mocha-sgdb-stub')) {
+            const stub = document.createElement('div');
+            stub.className = 'easygrid-button mocha-sgdb-stub';
+            stub.hidden = true;
+            row.insertBefore(stub, row.firstChild);
+        }
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+    queue();
+})();
+
+// Extendium's Extensions button carries a stock title, which Steam shows as an
+// unstyled grey tooltip. Keep the words for screen readers and show them in a
+// Mocha tooltip drawn by extendium-manager.css instead.
+(() => {
+    const swap = () => {
+        for (const b of document.querySelectorAll('.extensions-bar-container .extension-button[title]')) {
+            const tip = b.getAttribute('title');
+            b.setAttribute('data-mocha-tip', tip);
+            if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', tip);
+            b.removeAttribute('title');
+        }
+    };
+    let queued = false;
+    new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; swap(); }); } })
+        .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['title'] });
+    swap();
+})();

@@ -253,3 +253,63 @@ html:has(.extension-manager-popup) .ext-links-empty {
     color: #a6adc8;
     opacity: 1 !important;
 }
+
+/*
+& Extensions button in the browser bar (pass 3). Stock hover painted a white
+& fill that stayed lit when the manager window took the mouse, and the bar
+& grew a 1px grey ring. Now: 2px surface1 edge at rest, blue to mauve edge on
+& hover, the fill never changes. The tooltip is drawn in the page in Mocha
+& (libraryroot.custom.js moves the stock title to data-mocha-tip).
+*/
+@property --mr {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+body .extensions-bar-container .extensions-bar,
+body .extensions-bar-container .extensions-bar:hover {
+    border: 0 !important;
+}
+body .extensions-bar-container .extension-button,
+body .extensions-bar-container .extension-button:hover {
+    box-sizing: border-box !important;
+    border: 2px solid transparent !important;
+    border-radius: 999px !important;
+    padding: 5px !important;
+    background:
+        linear-gradient(#1e1e2e, #1e1e2e) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
+    transition: --mr .18s ease-out !important;
+}
+body .extensions-bar-container .extension-button:hover,
+body .extensions-bar-container .extension-button:focus-visible {
+    --mr: 1;
+    outline: none !important;
+}
+body .extensions-bar-container .extension-button svg {
+    color: #cdd6f4 !important;
+}
+body .extensions-bar-container .extension-button[data-mocha-tip]::after {
+    content: attr(data-mocha-tip);
+    position: absolute;
+    top: calc(100% + 22px);
+    right: 0;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 2px solid #45475a;
+    background: #1e1e2e;
+    color: #cdd6f4;
+    font: 12px/16px "FiraCode Nerd Font", "Fira Code", monospace;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity .15s ease-out, transform .15s ease-out;
+    z-index: 1000;
+}
+body .extensions-bar-container .extension-button[data-mocha-tip]:hover::after {
+    opacity: 1;
+    transform: none;
+    transition-delay: .4s;
+}

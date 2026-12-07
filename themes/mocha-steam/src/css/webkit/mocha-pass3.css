@@ -1,0 +1,473 @@
+/*
+   Pass 3 (2026-12-07): owner's screenshot round on workshop, item pages and the store.
+
+   Edges here are drawn the one way that stays smooth over bright art: a real
+   2px transparent border with two opaque backgrounds cut from the same curve
+   (fill on padding-box, edge on border-box). The hover ring is a third layer
+   whose alpha is a registered property, so it fades in and out without a
+   pseudo element and still works on boxes that clip their content.
+   Hover never changes the fill; only the edge shows the state.
+*/
+
+@property --mr {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+/* ===== Workshop browse and hub ===== */
+
+/* Item cards: one opaque edge, art clipped inside it, ring fades on hover */
+html body #CommunityTemplate :is(.UNowfeldbNg-, .hIuyWTKvAow-, .tYCWuqm2E-A-, ._4ExMYuP4ajQ-):not(#a):not(#b),
+html body #CommunityTemplate :is(.UNowfeldbNg-, .hIuyWTKvAow-, .tYCWuqm2E-A-, ._4ExMYuP4ajQ-):not(#a):not(#b):hover {
+    box-sizing: border-box;
+    border: 2px solid transparent !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    background:
+        linear-gradient(#181825, #181825) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
+    transition: --mr .18s ease-out, transform .2s ease-in-out !important;
+}
+
+/* Buttons, pickers and the gear on these pages: same edge, base or mantle fill */
+html body #CommunityTemplate :is(._2koaVKcU7Tc-, .OTIPmkyPaFs-, .zsG6BJvEtlU-):not(#a):not(#b),
+html body #CommunityTemplate :is(._2koaVKcU7Tc-, .OTIPmkyPaFs-, .zsG6BJvEtlU-):not(#a):not(#b):hover {
+    box-sizing: border-box;
+    border: 2px solid transparent !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    background:
+        linear-gradient(#181825, #181825) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
+    transition: --mr .18s ease-out !important;
+}
+
+html body #CommunityTemplate .D8IENuW8Q7w-:not(.sFeQogRji0A-):not(#a):not(#b),
+html body #CommunityTemplate .D8IENuW8Q7w-:not(.sFeQogRji0A-):not(#a):not(#b):hover {
+    box-sizing: border-box;
+    border: 2px solid transparent !important;
+    box-shadow: none !important;
+    background:
+        linear-gradient(#1e1e2e, #1e1e2e) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
+    transition: --mr .18s ease-out !important;
+}
+
+html body #CommunityTemplate :is(.UNowfeldbNg-, .hIuyWTKvAow-, .tYCWuqm2E-A-, ._4ExMYuP4ajQ-, ._2koaVKcU7Tc-, .OTIPmkyPaFs-, .zsG6BJvEtlU-, .D8IENuW8Q7w-:not(.sFeQogRji0A-)):not(#a):not(#b):is(:hover, :focus-visible, :focus-within) {
+    --mr: 1;
+}
+
+/* the old stacked edge and masked ring are replaced by the layers above */
+html body #CommunityTemplate :is(.UNowfeldbNg-, .hIuyWTKvAow-, .tYCWuqm2E-A-, ._4ExMYuP4ajQ-, ._2koaVKcU7Tc-, .OTIPmkyPaFs-, .zsG6BJvEtlU-, .D8IENuW8Q7w-:not(.sFeQogRji0A-)):not(#a):not(#b)::before,
+html body #CommunityTemplate :is(.UNowfeldbNg-, .hIuyWTKvAow-, .tYCWuqm2E-A-, ._4ExMYuP4ajQ-, ._2koaVKcU7Tc-, .OTIPmkyPaFs-, .zsG6BJvEtlU-, .D8IENuW8Q7w-:not(.sFeQogRji0A-)):not(#a):not(#b)::after {
+    content: none !important;
+}
+
+/* Search field: one edge, no black box behind the typed text */
+html body #CommunityTemplate .PwGZnF9BFA8-._0Yp9qPJ4rvQ-:not(#a):not(#b) {
+    box-sizing: border-box;
+    border: 2px solid transparent !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    background:
+        linear-gradient(#181825, #181825) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
+    transition: --mr .18s ease-out !important;
+}
+
+html body #CommunityTemplate .PwGZnF9BFA8-._0Yp9qPJ4rvQ-:not(#a):not(#b):is(:hover, :focus-within) {
+    --mr: 1;
+}
+
+html body #CommunityTemplate .PwGZnF9BFA8-._0Yp9qPJ4rvQ- :is(input, .PwGZnF9BFA8-, ._1WHxiF6PoO0-):not(#a):not(#b) {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    color: rgb(205, 214, 244) !important;
+}
+
+/* Home / Browse / Your Items / Discussions / About: pills, not a curved underline */
+html body #CommunityTemplate .bt37JYoalu8-:not(#a):not(#b) {
+    align-items: center;
+    gap: 8px;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 8px 12px 10px !important;
+    background: rgb(24, 24, 37) !important;
+}
+
+html body #CommunityTemplate .bt37JYoalu8- .WXrKel0QHX8-:not(#a):not(#b),
+html body #CommunityTemplate .bt37JYoalu8- .WXrKel0QHX8-:not(#a):not(#b):hover {
+    box-sizing: border-box;
+    height: 32px !important;
+    padding: 0 14px !important;
+    gap: 8px;
+    align-items: center;
+    border: 2px solid transparent !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    background:
+        linear-gradient(#1e1e2e, #1e1e2e) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
+    transition: --mr .18s ease-out !important;
+}
+
+html body #CommunityTemplate .bt37JYoalu8- .WXrKel0QHX8-:not(#a):not(#b):is(:hover, :focus-visible, .PaiSGO8eD8Y-) {
+    --mr: 1;
+}
+
+html body #CommunityTemplate .bt37JYoalu8- .WXrKel0QHX8-:not(#a):not(#b)::before,
+html body #CommunityTemplate .bt37JYoalu8- .WXrKel0QHX8-:not(#a):not(#b)::after {
+    display: none !important;
+}
+
+/* Sort and time frame picker: a solid Mocha pop-up with readable choices */
+html body #CommunityTemplate .za-N5FU3llE-:not(#a):not(#b) {
+    background: #1e1e2e !important;
+    border: 2px solid #45475a;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgb(0 0 0 / .45) !important;
+    animation: mocha-pop-in .16s cubic-bezier(.22, 1, .36, 1);
+}
+
+html body #CommunityTemplate .za-N5FU3llE- ._5CceBD1-9Kg-:not(#a):not(#b) {
+    color: rgb(166, 173, 200) !important;
+    margin-bottom: 6px;
+}
+
+html body #CommunityTemplate .za-N5FU3llE- div[role="radiogroup"]:not(#a):not(#b) {
+    padding: 0 !important;
+    gap: 6px;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Hover pop-up on item cards (title, dates, tags) */
+html body #CommunityTemplate .oQJ4ZJN3E6g-:not(#a):not(#b) {
+    box-sizing: border-box;
+    padding: 10px 12px !important;
+    background: #1e1e2e !important;
+    color: rgb(205, 214, 244) !important;
+    border: 2px solid #45475a;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 28px rgb(0 0 0 / .45) !important;
+    animation: mocha-pop-in .16s cubic-bezier(.22, 1, .36, 1);
+}
+
+html body #CommunityTemplate .oQJ4ZJN3E6g- .aP4Gy0iCXGk-:not(#a):not(#b) {
+    color: rgb(205, 214, 244) !important;
+}
+
+html body #CommunityTemplate .oQJ4ZJN3E6g- .Hwk2iwzQzLk-:not(#a):not(#b) {
+    color: rgb(166, 173, 200) !important;
+}
+
+html body #CommunityTemplate .oQJ4ZJN3E6g- .o-1nl4PVk5c-:not(#a):not(#b) {
+    padding: 2px 8px !important;
+    background: #181825 !important;
+    color: rgb(166, 173, 200) !important;
+    border: 2px solid #45475a;
+    border-radius: 8px !important;
+}
+
+@keyframes mocha-pop-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body #CommunityTemplate :is(.za-N5FU3llE-, .oQJ4ZJN3E6g-):not(#a):not(#b) {
+        animation: none;
+    }
+}
+
+/* ===== Workshop item pages ===== */
+
+/* Header glow fades out on every side instead of stopping at a hard line */
+html body .apphub_HeaderBottomBG {
+    background: radial-gradient(ellipse 60% 100% at 50% 0%, rgb(137 180 250 / .14), rgb(137 180 250 / 0) 75%) !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+    mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+
+/* "Added to your Subscriptions" and its sister notices */
+html body .just_added_to_list {
+    box-sizing: border-box;
+    position: relative;
+    margin: 12px 0 16px !important;
+    padding: 12px 44px 12px 14px !important;
+    background: #1e1e2e !important;
+    color: rgb(205, 214, 244) !important;
+    border: 2px solid #45475a;
+    border-radius: 12px;
+    animation: mocha-pop-in .16s cubic-bezier(.22, 1, .36, 1);
+}
+html body .just_added_to_list .just_added_text {
+    width: auto !important;
+    max-width: 100%;
+    line-height: 1.45;
+}
+html body .just_added_to_list > div[style*="float"] {
+    float: none !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+html body .just_added_to_list .close_notification {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    float: none !important;
+}
+html body .just_added_to_list .close_notification a {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background:
+        linear-gradient(#181825, #181825) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box;
+    transition: --mr .18s ease-out;
+}
+html body .just_added_to_list .close_notification a:hover { --mr: 1; }
+html body .just_added_to_list .close_notification img { opacity: .75; }
+
+/* Comments: avatar frames no longer cover the picture */
+html body .playerAvatar .profile_avatar_frame:not(#a):not(#b) img,
+html body .profile_avatar_frame:not(#a):not(#b) img {
+    background: none !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* "13 Comments / Subscribe to thread": one whole pill with its edge */
+html body .commentthread_header {
+    box-sizing: border-box;
+    align-items: center;
+    min-height: 36px;
+    margin: 0 0 8px !important;
+    padding: 4px 10px !important;
+    background: #181825 !important;
+    border: 2px solid #45475a;
+    border-radius: 10px !important;
+}
+html body .commentthread_header .commentthread_header_and_count,
+html body .commentthread_header .commentthread_count,
+html body .commentthread_header .commentthread_subscribe_checkbox_ctn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+html body .commentthread_subscribe_hint {
+    vertical-align: middle;
+    line-height: 1;
+}
+
+/* "Add a comment": avatar and box on one line, text lined up */
+html body .commentthread_entry {
+    box-sizing: border-box;
+    display: flex !important;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px !important;
+    background: #1e1e2e !important;
+    border: 2px solid #45475a;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+html body .commentthread_entry .commentthread_user_avatar {
+    position: relative !important;
+    float: none !important;
+    top: auto !important;
+    left: auto !important;
+    flex: 0 0 auto;
+    margin: 0 !important;
+}
+html body .commentthread_entry .commentthread_entry_quotebox {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #181825 !important;
+    border: 2px solid #45475a;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+html body .commentthread_entry .commentthread_entry_quotebox:focus-within {
+    border-color: rgb(137, 180, 250);
+}
+html body .commentthread_entry textarea.commentthread_textarea {
+    box-sizing: border-box;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 9px 12px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: rgb(205, 214, 244) !important;
+    line-height: 1.4;
+}
+html body .commentthread_entry .commentthread_entry_submitlink,
+html body .commentthread_entry .commentthread_entry_error {
+    flex: 1 0 100%;
+}
+
+/* Change notes: rounded paging bar, notes in rounded wells, no empty band on top */
+html body .workshopBrowsePaging.withBG {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 4px 12px !important;
+    background: #181825 !important;
+    border: 2px solid #45475a;
+    border-radius: 10px;
+}
+html body .workshopAnnouncement .changelog.headline {
+    margin-top: 0 !important;
+}
+html body .detailBox.workshopAnnouncement {
+    padding-top: 16px !important;
+}
+html body .detailBox.workshopAnnouncement > p {
+    border-radius: 10px !important;
+    overflow: hidden;
+}
+
+/* ===== Store top bar ===== */
+
+/* The bar gets a real edge, and More sits as far from Hardware as the others */
+html body .WCG-2-OYepA-.Panel {
+    box-sizing: border-box;
+    border: 2px solid #45475a !important;
+    box-shadow: 0 8px 24px rgb(17 17 27 / .45) !important;
+}
+html body .fqnYTxNXL9w- {
+    display: flex !important;
+    align-items: center;
+    gap: 6px !important;
+}
+
+/* ===== Store Charts ===== */
+
+/* side menu: a docked card, not a square strip glued to the page edge */
+html body .SteamChartsShell ~ * .-IN79XL9SlI-,
+html body .-IN79XL9SlI-.Panel {
+    box-sizing: border-box;
+    margin: 0 0 16px 12px !important;
+    padding: 8px !important;
+    background: #181825 !important;
+    border: 2px solid #45475a;
+    border-radius: 12px;
+}
+html body .-IN79XL9SlI- .VGRHH1W2CEA- {
+    padding: 8px 10px 4px !important;
+    color: rgb(166, 173, 200) !important;
+}
+html body .-IN79XL9SlI- .Tn4B4CyfYls- {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+html body .-IN79XL9SlI- a.Focusable,
+html body .-IN79XL9SlI- a.Focusable:hover,
+html body .-IN79XL9SlI- a.yY5kIMMmcbU- {
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 9px 10px !important;
+    color: rgb(205, 214, 244) !important;
+    border: 2px solid transparent !important;
+    border-radius: 10px !important;
+    background:
+        linear-gradient(#1e1e2e, #1e1e2e) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
+    transition: --mr .18s ease-out;
+}
+html body .-IN79XL9SlI- a.Focusable:is(:hover, :focus-visible, .yY5kIMMmcbU-) { --mr: 1; }
+
+/* players online panel and the two top-five lists */
+html body .SteamChartsShell :is(.eyc4VnVmsCc-, .NBN-f1mBrso-) {
+    box-sizing: border-box;
+    background: #181825 !important;
+    border: 2px solid #45475a;
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+html body .SteamChartsShell .eyc4VnVmsCc- { padding: 16px 16px 8px 0 !important; }
+html body .SteamChartsShell .NBN-f1mBrso- { padding: 8px !important; }
+html body .SteamChartsShell .xjiY68vUbWQ- {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* rows: no fill change, the edge shows hover */
+html body .SteamChartsShell a.S0OGjWAy4Co- {
+    box-sizing: border-box;
+    border: 2px solid transparent !important;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box !important;
+    -webkit-mask: none;
+    transition: --mr .18s ease-out;
+}
+html body .SteamChartsShell a.S0OGjWAy4Co- { background-clip: border-box; }
+html body .SteamChartsShell a.S0OGjWAy4Co-:hover { --mr: 1; }
+html body .SteamChartsShell a.S0OGjWAy4Co-::before { content: none !important; }
+
+/* buttons and the weekly, monthly and yearly tiles */
+html body .SteamChartsShell :is(._4IVE0bUT9m8-, .RSXs4rVtOK8-, ._5qMqVivZRIU-) {
+    box-sizing: border-box;
+    border: 2px solid transparent !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: none !important;
+    transition: --mr .18s ease-out;
+}
+html body .SteamChartsShell ._4IVE0bUT9m8- {
+    border-radius: 10px !important;
+    background:
+        linear-gradient(#1e1e2e, #1e1e2e) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
+}
+html body .SteamChartsShell .RSXs4rVtOK8- {
+    background:
+        linear-gradient(#181825, #181825) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
+}
+html body .SteamChartsShell ._5qMqVivZRIU- {
+    background:
+        linear-gradient(90deg, #181825, #1e1e2e 50%, #313244) padding-box,
+        linear-gradient(135deg, rgb(137 180 250 / var(--mr)), rgb(203 166 247 / var(--mr))) border-box,
+        linear-gradient(#45475a, #45475a) border-box !important;
+}
+html body .SteamChartsShell :is(._4IVE0bUT9m8-, .RSXs4rVtOK8-, ._5qMqVivZRIU-):is(:hover, :focus-within) { --mr: 1; }
+html body .SteamChartsShell .ztCS0xyYYr0- { border-radius: 10px; }
+
+/* Add a comment: no empty strip under the box, avatar centred on the field */
+html body .commentthread_entry:not(#a) { align-items: center !important; }
+html body .commentthread_entry_error:not(#a) { padding: 0 !important; flex-basis: 100% !important; }
+html body .commentthread_entry .commentthread_textarea:not(#a) { display: block !important; }
+html body .commentthread_entry_submitlink:not(#a) { flex-basis: 100% !important; padding: 0 !important; line-height: 0 !important; text-align: right !important; }
+html body .commentthread_entry_submitlink:not(#a) > * { vertical-align: middle !important; line-height: normal !important; }
+html body .commentthread_entry_submitlink:not(#a) > .btn_grey_black { margin: 0 8px 0 0 !important; }
+html body .commentthread_entry:not(#a) { position: relative !important; }
+html body .commentthread_entry_error:not(#a) { position: absolute !important; top: 100% !important; left: 12px !important; margin: 4px 0 0 !important; }
+
+/* Item page vote/favourite row: even inset inside its edge */
+html body #ItemControls.workshopItemControls:not(#a):not(#b) { padding: 12px !important; row-gap: 8px !important; column-gap: 8px !important; flex-wrap: wrap !important; align-items: center !important; }

@@ -848,3 +848,115 @@ body .DialogBody ._3lj3-GDYOlcoIFB3fFo1ko:not(#a):hover::after {
         transition: none !important;
     }
 }
+
+/* pass 3 (2026-12-07): Game Properties > Workshop load-order list.
+   The list no longer wears one tall ring (its bottom ran off the scroll box);
+   each mod row is its own card with the grey edge, blue to mauve on hover.
+   Filter and Sort get the same edge, sizes stay on one line, the name stops
+   before the drag handle, and the handle is visible. */
+body .DialogBody .WorkshopItemRowsScroll:not(#a) {
+    background-color: transparent !important;
+    overflow: visible !important;
+}
+body .DialogBody .WorkshopItemRowsScroll:not(#a)::before,
+body .DialogBody .WorkshopItemRowsScroll:not(#a)::after {
+    content: none !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a) {
+    background: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a)::before,
+body .DialogBody .WorkshopItemRow:not(#a)::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 3px 0 !important;
+    border-radius: 14px !important;
+    border: 2px solid transparent !important;
+    pointer-events: none !important;
+    box-sizing: border-box !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a)::before {
+    z-index: -1 !important;
+    background: linear-gradient(rgb(30, 30, 46), rgb(30, 30, 46)) padding-box, linear-gradient(rgb(69, 71, 90), rgb(69, 71, 90)) border-box !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a)::after {
+    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0) border-box !important;
+    -webkit-mask-composite: xor !important;
+    mask-composite: exclude !important;
+    opacity: 0 !important;
+    transition: opacity 0.15s ease-out !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a):is(:hover, :focus-within)::after {
+    opacity: 1 !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a) { isolation: isolate !important; }
+body .DialogBody .WorkshopItemRow:not(#a) > a {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a) .Details {
+    position: relative !important;
+    min-width: 0 !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a) .TextDetails {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding-right: 36px !important;
+    overflow: hidden !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a) .NameText,
+body .DialogBody .WorkshopItemRow:not(#a) .NameText > div {
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    color: rgb(205, 214, 244) !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a) .DragHandle {
+    left: auto !important;
+    right: 4px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    opacity: 0.45 !important;
+    color: rgb(166, 173, 200) !important;
+    fill: currentColor !important;
+    transition: opacity 0.15s ease-out !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a):hover .DragHandle {
+    opacity: 0.9 !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a) .SortedColumn {
+    flex: 0 0 auto !important;
+    min-width: 76px !important;
+    justify-content: flex-end !important;
+    white-space: nowrap !important;
+    color: rgb(166, 173, 200) !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a) .PreviewArt {
+    border-radius: 8px !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a) .DialogCheckbox {
+    background-color: rgb(24, 24, 37) !important;
+    border-radius: 6px !important;
+}
+body .DialogBody .WorkshopItemRow:not(#a) .DialogCheckbox:not(.Active) {
+    box-shadow: inset 0 0 0 2px rgb(69, 71, 90) !important;
+}
+body .DialogBody .WorkshopTopRow:not(#a) :is(.DialogInput, .SortBy) {
+    box-sizing: border-box !important;
+    height: 38px !important;
+    border: 2px solid transparent !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    background: linear-gradient(rgb(24, 24, 37), rgb(24, 24, 37)) padding-box, linear-gradient(rgb(69, 71, 90), rgb(69, 71, 90)) border-box !important;
+}
+body .DialogBody .WorkshopTopRow:not(#a) :is(.DialogInput, .SortBy):is(:hover, :focus, :focus-visible) {
+    background: linear-gradient(rgb(24, 24, 37), rgb(24, 24, 37)) padding-box, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    body .DialogBody .WorkshopItemRow:not(#a)::after,
+    body .DialogBody .WorkshopItemRow:not(#a) .DragHandle { transition: none !important; }
+}
