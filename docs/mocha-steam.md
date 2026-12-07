@@ -23,6 +23,8 @@ Steam sometimes recreates its main window after an update. The see-through setti
 
 Integrated through `ce67165b14dc933bc21f84a51d87f9e020a1ba8d`, with Mocha colours and rounded clipping kept. On 2026-11-21 two later fixes were ported by hand: the Size on Disk icon, and the game sidebar on the Downloads page with its width saved. `configs/mocha-steam-upstream.json` records the checkpoint.
 
+When merging a future upstream `menu.custom.css`, re-apply the edge-only hover after the merge: menu items keep their rest fill and show hover and selection only with the 2px blue to mauve ring, never a fill change (2026-12-07).
+
 ## Verification limits
 
 The narrow top bar was measured at seven window widths from 1400 to 700px with no overlap. The hover sidebar, Downloads sidebar and glass were checked on the live client on 2026-11-21 and 22. These checks cover one PC and one Steam build, not every future Steam version or graphics card.

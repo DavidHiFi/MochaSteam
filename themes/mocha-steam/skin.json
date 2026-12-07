@@ -826,8 +826,7 @@
         },
         {
             "MatchRegexString": ".friendsui-container",
-            "TargetCss": "src/css/friends.custom.css",
-            "TargetJs": "src/js/friends.custom.js"
+            "TargetCss": "src/css/friends.custom.css"
         },
         {
             "MatchRegexString": "Supernav$",
@@ -846,8 +845,7 @@
         },
         {
 			"MatchRegexString": "^notificationtoasts_",
-			"TargetCss": "src/css/notifications.custom.css",
-			"TargetJs": "src/css/notifications.custom.js"
+			"TargetCss": "src/css/notifications.custom.css"
 		},
         {
             "MatchRegexString": ".Rp8QOGJ2DypeDniMnRBhr",
