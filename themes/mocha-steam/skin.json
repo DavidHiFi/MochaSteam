@@ -6,7 +6,13 @@
         "owner": "DavidHiFi",
         "repo_name": "MochaSteam"
     },
-    "tags": [ "WIP", "Modular", "Dark", "Customizable", "Catppuccin Mocha" ],
+    "tags": [
+        "WIP",
+        "Modular",
+        "Dark",
+        "Customizable",
+        "Catppuccin Mocha"
+    ],
     "header_image": "https://raw.githubusercontent.com/DavidHiFi/MochaSteam/main/.github/assets/preview.png",
     "splash_image": "https://raw.githubusercontent.com/DavidHiFi/MochaSteam/main/.github/assets/preview.png",
     "Conditions": {
@@ -18,10 +24,20 @@
             "values": {
                 "Show": {},
                 "Show only on hover": {
-                    "TargetCss": { "affects": [".*"], "src": "options/general/windowControls/showOnHover.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/general/windowControls/showOnHover.css"
+                    }
                 },
                 "Hide": {
-                    "TargetCss": { "affects": [".*"], "src": "options/general/windowControls/hide.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/general/windowControls/hide.css"
+                    }
                 }
             }
         },
@@ -33,7 +49,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/menuAutoHide.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/menuAutoHide.css"
+                    }
                 }
             }
         },
@@ -45,11 +66,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/navigationButtons.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/navigationButtons.css"
+                    }
                 }
             }
         },
-
         "Always show sidebar": {
             "description": "Always show the sidebar don't matter on which page \n[i]If you have this option disabled, the userpanel and download bar only show when you in library. I recommend to enable then the \"Sidebar only on hover\" option, to still have access to the userpanel and download bar in the store and community[/i]",
             "default": "yes",
@@ -58,7 +83,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/alwaysShowSidebar.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/alwaysShowSidebar.css"
+                    }
                 }
             }
         },
@@ -70,7 +100,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/sidebarOnRight.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/sidebarOnRight.css"
+                    }
                 }
             }
         },
@@ -82,7 +117,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/showSidebarOnHover.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/showSidebarOnHover.css"
+                    }
                 }
             }
         },
@@ -94,7 +134,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/fixedSidebar.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/fixedSidebar.css"
+                    }
                 }
             }
         },
@@ -119,7 +164,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/friendIcon.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/friendIcon.css"
+                    }
                 }
             }
         },
@@ -131,11 +181,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/alwaysShowDownloadbar.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/alwaysShowDownloadbar.css"
+                    }
                 }
             }
         },
-
         "Wallet balance": {
             "description": "Hide wallet balance",
             "default": "no",
@@ -144,7 +198,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/walletBalance.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/walletBalance.css"
+                    }
                 }
             }
         },
@@ -156,7 +215,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/userpanel/buttons/steamVr.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/userpanel/buttons/steamVr.css"
+                    }
                 }
             }
         },
@@ -168,7 +232,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/userpanel/buttons/bpm.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/userpanel/buttons/bpm.css"
+                    }
                 }
             }
         },
@@ -180,7 +249,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/userpanel/buttons/news.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/userpanel/buttons/news.css"
+                    }
                 }
             }
         },
@@ -192,7 +266,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/userpanel/buttons/notification.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/userpanel/buttons/notification.css"
+                    }
                 }
             }
         },
@@ -204,11 +283,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/general/userpanel/buttons/friendList.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/general/userpanel/buttons/friendList.css"
+                    }
                 }
             }
         },
-
         "Font": {
             "description": "Use a different font for the SteamUI",
             "default": "Be Vietnam Pro (default)",
@@ -216,44 +299,104 @@
             "section": "Other",
             "values": {
                 "Be Vietnam Pro (default)": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/beVietnamPro.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/beVietnamPro.css"
+                    }
                 },
                 "Arial": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/arial.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/arial.css"
+                    }
                 },
                 "Gluten": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/gluten.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/gluten.css"
+                    }
                 },
                 "Montserrat": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/montserrat.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/montserrat.css"
+                    }
                 },
                 "Google Sans": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/googleSans.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/googleSans.css"
+                    }
                 },
                 "Quicksand": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/quicksand.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/quicksand.css"
+                    }
                 },
                 "Roboto": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/roboto.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/roboto.css"
+                    }
                 },
                 "Source Code Pro": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/sourceCodePro.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/sourceCodePro.css"
+                    }
                 },
                 "FiraCode Nerd Font": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/firaCodeNerdFont.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/firaCodeNerdFont.css"
+                    }
                 },
                 "Ubuntu": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/ubuntu.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/ubuntu.css"
+                    }
                 },
                 "Custom": {
-                    "TargetCss": { "affects": [".*"], "src": "options/fonts/custom.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/custom.css"
+                    }
                 }
             }
         },
         "Custom font name": {
             "description": "Hidden. Holds the font typed in the Custom font box (set by src/js/settings-helper.js).",
             "default": "\"Be Vietnam Pro\"",
-            "slider": { "cssVariable": "--st-custom-font", "min": 0, "max": 0, "step": 1 }
+            "slider": {
+                "cssVariable": "--st-custom-font",
+                "min": 0,
+                "max": 0,
+                "step": 1
+            }
         },
         "Font weight": {
             "description": "Thickness of all text. Regular keeps Steam's own mix of weights.",
@@ -261,12 +404,47 @@
             "tab": "General",
             "section": "Other",
             "values": {
-                "Light": { "TargetCss": { "affects": [".*"], "src": "options/fonts/weight/light.css" } },
+                "Light": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/weight/light.css"
+                    }
+                },
                 "Regular (default)": {},
-                "Medium": { "TargetCss": { "affects": [".*"], "src": "options/fonts/weight/medium.css" } },
-                "Semi-bold": { "TargetCss": { "affects": [".*"], "src": "options/fonts/weight/semibold.css" } },
-                "Bold": { "TargetCss": { "affects": [".*"], "src": "options/fonts/weight/bold.css" } },
-                "Heavy": { "TargetCss": { "affects": [".*"], "src": "options/fonts/weight/heavy.css" } }
+                "Medium": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/weight/medium.css"
+                    }
+                },
+                "Semi-bold": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/weight/semibold.css"
+                    }
+                },
+                "Bold": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/weight/bold.css"
+                    }
+                },
+                "Heavy": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/weight/heavy.css"
+                    }
+                }
             }
         },
         "Italic": {
@@ -276,7 +454,14 @@
             "section": "Other",
             "values": {
                 "no": {},
-                "yes": { "TargetCss": { "affects": [".*"], "src": "options/fonts/italic.css" } }
+                "yes": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/italic.css"
+                    }
+                }
             }
         },
         "Letter spacing": {
@@ -285,34 +470,174 @@
             "tab": "General",
             "section": "Other",
             "values": {
-                "Tight": { "TargetCss": { "affects": [".*"], "src": "options/fonts/spacing/tight.css" } },
+                "Tight": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/spacing/tight.css"
+                    }
+                },
                 "Normal (default)": {},
-                "Wide": { "TargetCss": { "affects": [".*"], "src": "options/fonts/spacing/wide.css" } },
-                "Wider": { "TargetCss": { "affects": [".*"], "src": "options/fonts/spacing/wider.css" } }
+                "Wide": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/spacing/wide.css"
+                    }
+                },
+                "Wider": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/fonts/spacing/wider.css"
+                    }
+                }
             }
         },
         "Border radius": {
-            "description": "This changes the border radius of all elements. \n[i]Default: 8px[/i]",
-            "default": 8,
+            "description": "Roundness of every corner in the Steam window. \n[i]Default: 16px[/i]",
+            "default": 16,
             "tab": "General",
             "section": "Other",
             "slider": {
                 "cssVariable": "--st-border-radius",
                 "min": 0,
-                "max": 16,
+                "max": 24,
                 "step": 1,
                 "unit": "px"
             }
         },
+        "Edge width": {
+            "description": "Thickness of the blue to mauve edge that shows on hover and on the selected item. \n[i]Default: 2px[/i]",
+            "default": 2,
+            "tab": "General",
+            "section": "Other",
+            "slider": {
+                "cssVariable": "--mocha-edge-w",
+                "min": 1,
+                "max": 4,
+                "step": 1,
+                "unit": "px"
+            }
+        },
+        "Hover speed": {
+            "description": "How fast the hover edge fades in and out. 0 shows it at once. \n[i]Default: 150ms[/i]",
+            "default": 150,
+            "tab": "General",
+            "section": "Other",
+            "slider": {
+                "cssVariable": "--mocha-hover-ms",
+                "min": 0,
+                "max": 400,
+                "step": 10,
+                "unit": "ms"
+            }
+        },
+        "Title bar blend": {
+            "description": "How strongly the window is tinted under the title bar, so the title bar and the page read as one sheet. Raise it if a light band shows under the title bar, lower it for more see-through glass. \n[i]Default: 72%[/i]",
+            "default": 72,
+            "tab": "General",
+            "section": "Other",
+            "slider": {
+                "cssVariable": "--mocha-caption-match-alpha",
+                "min": 40,
+                "max": 95,
+                "step": 1,
+                "unit": "%"
+            }
+        },
+        "Hover style": {
+            "description": "Keep fill shows only the coloured edge on hover. Lift on hover also lightens the control, the older look.",
+            "default": "Keep fill (default)",
+            "tab": "General",
+            "section": "Other",
+            "values": {
+                "Keep fill (default)": {},
+                "Lift on hover": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/general/hoverLift.css"
+                    }
+                }
+            }
+        },
+        "Menu open animation": {
+            "description": "Plays when a menu (View, Games, right-click) opens. Steam keeps its menu windows alive between uses, so a menu can briefly show its last picture first; that is why this starts off. \n[i]Default: Off[/i]",
+            "default": "Off (default)",
+            "tab": "General",
+            "section": "Other",
+            "values": {
+                "Off (default)": {},
+                "Fade + slide": {
+                    "TargetCss": {
+                        "affects": [
+                            "Menu$",
+                            "Supernav$"
+                        ],
+                        "src": "options/general/menuOpen/fadeSlide.css"
+                    }
+                },
+                "Pure fade": {
+                    "TargetCss": {
+                        "affects": [
+                            "Menu$",
+                            "Supernav$"
+                        ],
+                        "src": "options/general/menuOpen/fade.css"
+                    }
+                },
+                "Pop": {
+                    "TargetCss": {
+                        "affects": [
+                            "Menu$",
+                            "Supernav$"
+                        ],
+                        "src": "options/general/menuOpen/pop.css"
+                    }
+                },
+                "Slide only": {
+                    "TargetCss": {
+                        "affects": [
+                            "Menu$",
+                            "Supernav$"
+                        ],
+                        "src": "options/general/menuOpen/slide.css"
+                    }
+                }
+            }
+        },
+        "Menu open speed": {
+            "description": "Length of the menu open animation. \n[i]Default: 160ms[/i]",
+            "default": 160,
+            "tab": "General",
+            "section": "Other",
+            "slider": {
+                "cssVariable": "--mocha-open-ms",
+                "min": 60,
+                "max": 400,
+                "step": 10,
+                "unit": "ms"
+            }
+        },
         "System accent colors": {
-            "description": "Replaces the SpaceTheme accent colors with your system accent colors \n[i]Only works on Windows[/i]",
+            "description": "Swaps the theme's blue and mauve for your Windows accent colour. \n[i]Only works on Windows[/i]",
             "default": "no",
             "tab": "General",
             "section": "Other",
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": [".*"], "src": "options/general/systemAccent.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/general/systemAccent.css"
+                    }
                 }
             }
         },
@@ -324,7 +649,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": [".*"], "src": "options/general/hideScrollbars.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/general/hideScrollbars.css"
+                    }
                 }
             }
         },
@@ -336,7 +666,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": [".*"], "src": "src/css/plugins/dwmx.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "src/css/plugins/dwmx.css"
+                    }
                 }
             }
         },
@@ -361,11 +696,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": [".*"], "src": "src/css/plugins/luatools.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "src/css/plugins/luatools.css"
+                    }
                 }
             }
         },
-
         "Game Overlay": {
             "description": "Game Overlay from the concept",
             "default": "no",
@@ -374,12 +713,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^SP Overlay:"], "src": "src/css/overlay.custom.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^SP Overlay:"
+                        ],
+                        "src": "src/css/overlay.custom.css"
+                    }
                 }
             }
         },
-
-
         "Max Width": {
             "description": "This changes the width of the store. \n[i]Please note that if your lower the width too much, some elements might look weird or be misplaced, the theme is designed for the default width of 1200px.[/i]",
             "default": 1200,
@@ -393,7 +735,6 @@
                 "unit": "px"
             }
         },
-
         "Tabs Section": {
             "description": "Show more games in the \"Popular New Releases/Top Sellers/Popular Upcoming/...\" tabs section",
             "default": "no",
@@ -402,7 +743,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "options/store/home/tabsSection.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://.*\\.steampowered\\.com(/.*)?"
+                        ],
+                        "src": "options/store/home/tabsSection.css"
+                    }
                 }
             }
         },
@@ -414,11 +760,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "options/store/home/giftCardButton.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://.*\\.steampowered\\.com(/.*)?"
+                        ],
+                        "src": "options/store/home/giftCardButton.css"
+                    }
                 }
             }
         },
-
         "Broadcast": {
             "description": "Hide broadcasts on the store gamepage",
             "default": "no",
@@ -427,19 +777,29 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "options/store/gamepage/broadcast.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://.*\\.steampowered\\.com(/.*)?"
+                        ],
+                        "src": "options/store/gamepage/broadcast.css"
+                    }
                 }
             }
         },
-        "Info sidebar on right": {
-            "description": "Changes the info sidebar from right to left",
+        "Info sidebar on left": {
+            "description": "Moves the info column on store game pages (reviews, tags, details) from the right to the left",
             "default": "no",
             "tab": "Store",
             "section": "Gamepage",
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "options/store/gamepage/broadcast.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://.*\\.steampowered\\.com(/.*)?"
+                        ],
+                        "src": "options/store/gamepage/infoSidebarLeft.css"
+                    }
                 }
             }
         },
@@ -451,11 +811,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "options/store/gamepage/writeReview.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://.*\\.steampowered\\.com(/.*)?"
+                        ],
+                        "src": "options/store/gamepage/writeReview.css"
+                    }
                 }
             }
         },
-
         "Recommendations": {
             "description": "Hide recommendations in the cart",
             "default": "no",
@@ -464,7 +828,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "options/store/cart/recommendations.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://.*\\.steampowered\\.com(/.*)?"
+                        ],
+                        "src": "options/store/cart/recommendations.css"
+                    }
                 }
             }
         },
@@ -476,7 +845,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "options/store/cart/digidalProductInfo.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://.*\\.steampowered\\.com(/.*)?"
+                        ],
+                        "src": "options/store/cart/digidalProductInfo.css"
+                    }
                 }
             }
         },
@@ -488,11 +862,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "options/store/cart/followCreators.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://.*\\.steampowered\\.com(/.*)?"
+                        ],
+                        "src": "options/store/cart/followCreators.css"
+                    }
                 }
             }
         },
-
         "Landing Header": {
             "description": "Hide the landing header (this with the big coin)",
             "default": "no",
@@ -501,11 +879,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["https://.*\\.steampowered\\.com(/.*)?"], "src": "options/store/pointshop/header.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://.*\\.steampowered\\.com(/.*)?"
+                        ],
+                        "src": "options/store/pointshop/header.css"
+                    }
                 }
             }
         },
-
         "URL bar": {
             "description": "Hide URL bar",
             "default": "no",
@@ -514,7 +896,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/store/urlBar.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/store/urlBar.css"
+                    }
                 }
             }
         },
@@ -526,12 +913,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": [".*"], "src": "options/store/footer.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/store/footer.css"
+                    }
                 }
             }
         },
-
-
         "Steam-Custom-Artworks Support": {
             "description": "The best support for [url=https://spacetheme.net/#steam-custom-artworks]https://spacetheme.net/#steam-custom-artworks[/url]",
             "default": "no",
@@ -540,11 +930,15 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/customArtwork.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/customArtwork.css"
+                    }
                 }
             }
         },
-
         "What's New": {
             "description": "Customize the What's New section",
             "default": "Compact",
@@ -553,10 +947,20 @@
             "values": {
                 "Show": {},
                 "Compact": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/home/whatsNew/compact.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/home/whatsNew/compact.css"
+                    }
                 },
                 "Hide": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/home/whatsNew/hide.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/home/whatsNew/hide.css"
+                    }
                 }
             }
         },
@@ -568,7 +972,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/home/addShelf.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/home/addShelf.css"
+                    }
                 }
             }
         },
@@ -580,7 +989,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/home/shinyEffect.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/home/shinyEffect.css"
+                    }
                 }
             }
         },
@@ -591,12 +1005,16 @@
             "section": "Home",
             "values": {
                 "no": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/home/undarkUninstalled.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/home/undarkUninstalled.css"
+                    }
                 },
                 "yes": {}
             }
         },
-
         "Banner position": {
             "description": "Change the position of the banner (applies to all banners)",
             "default": "Middle (default)",
@@ -604,11 +1022,21 @@
             "section": "Gamepage",
             "values": {
                 "Left": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/bannerPosition/left.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/bannerPosition/left.css"
+                    }
                 },
                 "Middle (default)": {},
                 "Right": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/bannerPosition/right.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/bannerPosition/right.css"
+                    }
                 }
             }
         },
@@ -620,7 +1048,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/biggerBanner.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/biggerBanner.css"
+                    }
                 }
             }
         },
@@ -632,7 +1065,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/dynamicBannerHeight.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/dynamicBannerHeight.css"
+                    }
                 }
             }
         },
@@ -644,7 +1082,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/showBannerInfosOnHover.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/showBannerInfosOnHover.css"
+                    }
                 }
             }
         },
@@ -656,7 +1099,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/playbarInBanner.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/playbarInBanner.css"
+                    }
                 }
             }
         },
@@ -668,7 +1116,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/playbarOnlyIconPlayButton.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/playbarOnlyIconPlayButton.css"
+                    }
                 }
             }
         },
@@ -680,7 +1133,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/playbarCenterPlayButton.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/playbarCenterPlayButton.css"
+                    }
                 }
             }
         },
@@ -692,7 +1150,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/alwaysShowGameInfo.css"}
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/alwaysShowGameInfo.css"
+                    }
                 }
             }
         },
@@ -704,7 +1167,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/gameInfoArtwork.css"}
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/gameInfoArtwork.css"
+                    }
                 }
             }
         },
@@ -716,21 +1184,29 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["^Steam$"], "src": "options/library/gamepage/sidebarLeft.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "^Steam$"
+                        ],
+                        "src": "options/library/gamepage/sidebarLeft.css"
+                    }
                 }
             }
         },
-
-
         "Favorite friends status background": {
             "description": "When the \"Compact favorite friends area\" is on then the cards will show a status background so you know if the user is online/offline/ingame",
             "default": "yes",
             "tab": "Friends & Chat",
-            "section": "Firends list",
+            "section": "Friends list",
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": [".friendsui-container"], "src": "options/friendsAndChat/list/compactFavFriendsStatusBackground.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".friendsui-container"
+                        ],
+                        "src": "options/friendsAndChat/list/compactFavFriendsStatusBackground.css"
+                    }
                 }
             }
         },
@@ -738,16 +1214,19 @@
             "description": "Hides the group chat section in the friends list",
             "default": "no",
             "tab": "Friends & Chat",
-            "section": "Firends list",
+            "section": "Friends list",
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": [".friendsui-container"], "src": "options/friendsAndChat/list/hideGroupChats.css" }
+                    "TargetCss": {
+                        "affects": [
+                            ".friendsui-container"
+                        ],
+                        "src": "options/friendsAndChat/list/hideGroupChats.css"
+                    }
                 }
             }
         },
-
-
         "VAC-Ban visibility": {
             "description": "Hide the VAC ban from your profile or on all profiles",
             "default": "Show",
@@ -756,14 +1235,23 @@
             "values": {
                 "Show": {},
                 "For me": {
-                    "TargetCss": { "affects": ["https://steamcommunity\\.com(/.*)?"], "src": "options/community/vacBan/me.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://steamcommunity\\.com(/.*)?"
+                        ],
+                        "src": "options/community/vacBan/me.css"
+                    }
                 },
                 "For all": {
-                    "TargetCss": { "affects": ["https://steamcommunity\\.com(/.*)?"], "src": "options/community/vacBan/all.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://steamcommunity\\.com(/.*)?"
+                        ],
+                        "src": "options/community/vacBan/all.css"
+                    }
                 }
             }
         },
-
         "Profile pages header": {
             "description": "Hide the profile pages header",
             "default": "no",
@@ -772,7 +1260,12 @@
             "values": {
                 "no": {},
                 "yes": {
-                    "TargetCss": { "affects": ["https://steamcommunity\\.com(/.*)?"], "src": "options/community/profilePagesHeader.css" }
+                    "TargetCss": {
+                        "affects": [
+                            "https://steamcommunity\\.com(/.*)?"
+                        ],
+                        "src": "options/community/profilePagesHeader.css"
+                    }
                 }
             }
         },
@@ -781,11 +1274,46 @@
             "default": "Custom",
             "values": {
                 "Custom": {},
-                "Steam default": { "TargetCss": { "affects": [".*"], "src": "options/colors/steam.css" } },
-                "Catppuccin Mocha": { "TargetCss": { "affects": [".*"], "src": "options/colors/mocha.css" } },
-                "Catppuccin Frappe": { "TargetCss": { "affects": [".*"], "src": "options/colors/frappe.css" } },
-                "Catppuccin Latte": { "TargetCss": { "affects": [".*"], "src": "options/colors/latte.css" } },
-                "Catppuccin Macchiato": { "TargetCss": { "affects": [".*"], "src": "options/colors/macchiato.css" } }
+                "Steam default": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/colors/steam.css"
+                    }
+                },
+                "Catppuccin Mocha": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/colors/mocha.css"
+                    }
+                },
+                "Catppuccin Frappe": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/colors/frappe.css"
+                    }
+                },
+                "Catppuccin Latte": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/colors/latte.css"
+                    }
+                },
+                "Catppuccin Macchiato": {
+                    "TargetCss": {
+                        "affects": [
+                            ".*"
+                        ],
+                        "src": "options/colors/macchiato.css"
+                    }
+                }
             }
         }
     },
@@ -826,7 +1354,8 @@
         },
         {
             "MatchRegexString": ".friendsui-container",
-            "TargetCss": "src/css/friends.custom.css"
+            "TargetCss": "src/css/friends.custom.css",
+            "TargetJs": "src/js/friends.custom.js"
         },
         {
             "MatchRegexString": "Supernav$",
@@ -844,9 +1373,10 @@
             "TargetJs": "src/js/menu.custom.js"
         },
         {
-			"MatchRegexString": "^notificationtoasts_",
-			"TargetCss": "src/css/notifications.custom.css"
-		},
+            "MatchRegexString": "^notificationtoasts_",
+            "TargetCss": "src/css/notifications.custom.css",
+            "TargetJs": "src/css/notifications.custom.js"
+        },
         {
             "MatchRegexString": ".Rp8QOGJ2DypeDniMnRBhr",
             "TargetCss": "src/css/startupLogin.custom.css"

@@ -97,7 +97,7 @@ body.st-has-library .TitleBarControls {
 
 .AddShowcase:hover,
 [class*="AddGameButton"]:hover {
-    background-color: rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important;
+    background-color: rgba(var(--st-panel), var(--st-panel-opacity)) !important; /* fill-lock: rest fill, was rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important */
     color: rgb(var(--st-text-strong)) !important;
 }
 
@@ -107,7 +107,7 @@ body.st-has-library .TitleBarControls {
    radius turned them into pill shapes whose rounded ends, plus overflow
    hidden, clipped the first letter of the downloading label. */
 body.st-has-library ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu:hover {
-    background-color: rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important;
+    background-color: transparent !important; /* fill-lock: rest fill, was rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important */
 }
 ._1_yS5UP7el0aN4vntx3dx [class*="DownloadStat"] {
     background-color: transparent !important;
@@ -155,11 +155,10 @@ body .ShowcaseHeader .Rule {
     background-color: var(--st-edge, rgba(49, 50, 68, 0.9)) !important;
 }
 body .ShowcaseHeader:hover .Rule {
-    background-color: rgba(var(--st-panel), var(--st-panel-opacity)) !important;
-    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(49, 50, 68, 0.9));
+    background-color: var(--st-edge, rgba(49, 50, 68, 0.9)) !important; /* fill-lock: rest fill, was rgba(var(--st-panel), var(--st-panel-opacity)) !important */
 }
 body .ShowcaseHeader .Rule:hover {
-    background-color: rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important;
+    background-color: var(--st-edge, rgba(49, 50, 68, 0.9)) !important; /* fill-lock: rest fill, was rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important */
 }
 body .ShowcaseHeader .DragHandle {
     stroke: rgba(166, 173, 200, 0.7);
@@ -172,7 +171,7 @@ body .ShowcaseHeader .Collapser {
     box-shadow: inset 0 0 0 2px var(--st-edge, rgba(49, 50, 68, 0.9));
 }
 body .ShowcaseHeader .Collapser:hover {
-    background-color: rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important;
+    background-color: rgba(var(--st-panel), var(--st-panel-opacity)) !important; /* fill-lock: rest fill, was rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important */
 }
 body .ShowcaseHeader .Collapser polyline {
     stroke: rgb(166, 173, 200) !important;
@@ -186,7 +185,7 @@ body .ShowcaseHeader .Collapser:hover polyline {
    the mica tokens, so nothing changed before. */
 body.st-has-library ._3cykd-VfN_xBxf3Qxriccm ._2Lu3d-5qLmW4i19ysTt2jT ._3yD46y5pd3zOGR7CzKs0mC:hover,
 body.st-has-library ._3cykd-VfN_xBxf3Qxriccm :is(._2Szzh5sKyGgnLUR870zbDE, ._1TdaAqMFadi0UTqilrkelR):hover {
-    background-color: rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important;
+    background-color: #181825 !important; /* fill-lock: rest fill, was rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important */
 }
 
 
@@ -238,7 +237,7 @@ body .DialogBody .eKmEXJCm_lgme24Fp_HWt ._2tALpM7z8naXJ35Pp5fNAG ._1W1to_azoBRG9
 }
 
 [class*="MillenniumThemes_ThemeItem"]:hover {
-    background-color: rgba(var(--st-panel-hover), 0.5) !important;
+    background-color: transparent !important; /* fill-lock: rest fill, was rgba(var(--st-panel-hover), 0.5) !important */
     border-radius: var(--st-border-radius);
 }
 
@@ -253,18 +252,21 @@ html.MillenniumWindow_SteamBrowser .dm2SGcwBwj4- .WCG-2-OYepA- {
     backdrop-filter: none !important;
 }
 
+/* The title bar mod tints every caption, so the page under it carries the same tint from
+   the very top. A fade from clear left a light band right under the title bar.
+   --mocha-caption-match (r, g, b) and --mocha-caption-match-alpha (the "Title bar blend" setting) tune it. */
 html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
-    background-color: transparent !important;
-    background-image: linear-gradient(to bottom, transparent, rgba(var(--st-mantle, 24, 24, 37), 0.55) 56px) !important;
+    background-image: none !important;
+    background-color: rgba(var(--mocha-caption-match, 26, 26, 32), var(--mocha-caption-match-alpha, 72%)) !important;
 }
 /* Small windows (game properties, settings, dialogs): the plugin clears their native
-   caption to glass (html.mocha-glass-caption), so the page fades in from clear the same
-   way the main window does and the title bar runs straight into the body. Without the
+   caption to glass (html.mocha-glass-caption), and the page takes the same tint as the
+   main window so the title bar runs straight into the body. Without the
    class the caption stays solid and the solid body fill stays too. */
 html.ModalDialogPopup.mocha-glass-caption body:not(.ContextMenuPopupBody) {
     border-radius: 0 !important;
-    background-color: transparent !important;
-    background-image: linear-gradient(to bottom, transparent, rgba(var(--st-mantle, 24, 24, 37), 0.55) 56px) !important;
+    background-image: none !important;
+    background-color: rgba(var(--mocha-caption-match, 26, 26, 32), var(--mocha-caption-match-alpha, 72%)) !important;
 }
 /* In its own window the dialog frame fills the whole window, so its rounded top corners,
    grey edge and second tint showed as an inner frame under the title bar (Steam Settings).
@@ -350,7 +352,7 @@ body .SettingsDialogButton {
 body .SettingsDialogButton:hover,
 body .SettingsDialogButton:focus,
 body .SettingsDialogButton.gpfocus {
-    background-color: rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important;
+    background-color: rgba(var(--st-panel), var(--st-panel-opacity)) !important; /* fill-lock: rest fill, was rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important */
     color: rgb(var(--st-text-strong)) !important;
 }
 
@@ -366,7 +368,7 @@ body .BackupAppsBrowse {
 
 body .BackupAppsBrowse:hover,
 body .BackupAppsBrowse:focus {
-    background-color: rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important;
+    background-color: rgba(var(--st-panel), var(--st-panel-opacity)) !important; /* fill-lock: rest fill, was rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important */
     color: rgb(var(--st-text-strong)) !important;
 }
 
@@ -403,7 +405,7 @@ body .PagedSettingsDialog_PageListItem {
 }
 
 body .PagedSettingsDialog_PageListItem:hover {
-    background-color: rgba(var(--st-panel-hover), 0.35) !important;
+    background-color: transparent !important; /* fill-lock: rest fill, was rgba(var(--st-panel-hover), 0.35) !important */
 }
 
 body .PagedSettingsDialog_PageListItem.Active {
