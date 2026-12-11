@@ -254,10 +254,17 @@ html.MillenniumWindow_SteamBrowser .dm2SGcwBwj4- .WCG-2-OYepA- {
 
 /* The title bar mod tints every caption, so the page under it carries the same tint from
    the very top. A fade from clear left a light band right under the title bar.
-   --mocha-caption-match (r, g, b) and --mocha-caption-match-alpha (the "Title bar blend" setting) tune it. */
+   --mocha-caption-match (r, g, b) and --mocha-caption-match-alpha and --mocha-caption-match-alpha-active (the two
+   "Title bar blend" settings, behind other windows and in front) tune it. */
 html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image: none !important;
     background-color: rgba(var(--mocha-caption-match, 26, 26, 32), var(--mocha-caption-match-alpha, 72%)) !important;
+}
+/* In front the title bar frost is lighter, so the page tint drops to match it
+   (html.mocha-win-active comes from the mochasteam-material plugin on focus and blur). */
+html.MillenniumWindow_MainSteamWindow.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL,
+html.ModalDialogPopup.mocha-glass-caption.mocha-win-active body:not(.ContextMenuPopupBody) {
+    background-color: rgba(var(--mocha-caption-match, 26, 26, 32), var(--mocha-caption-match-alpha-active, 60%)) !important;
 }
 /* Small windows (game properties, settings, dialogs): the plugin clears their native
    caption to glass (html.mocha-glass-caption), and the page takes the same tint as the

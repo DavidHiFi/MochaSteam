@@ -47,6 +47,11 @@ async function initialize() {
         return () => timers.forEach(clearTimeout);
     };
     const watched = new WeakSet();
+    // The title bar is lighter while the window is in front and darker behind other
+    // windows, so the page tint follows (html.mocha-win-active, dwmx.css).
+    const markActive = win => {
+        try { win.document.documentElement.classList.toggle('mocha-win-active', win.document.hasFocus()); } catch (e) {}
+    };
     // Main window: the title bar mod repaints the caption flat on every focus change,
     // so put the glass caption back right after each one.
     let cancelMain = () => {};
@@ -57,12 +62,13 @@ async function initialize() {
     const onMainWindow = win => {
         if (!win || watched.has(win)) return;
         watched.add(win);
-        for (const type of ['focus', 'blur']) win.addEventListener(type, scheduleMain);
+        for (const type of ['focus', 'blur']) win.addEventListener(type, () => { markActive(win); scheduleMain(); });
+        markActive(win);
         win.document.addEventListener('visibilitychange', scheduleMain);
         scheduleMain();
     };
     // Small windows (game properties, settings, dialogs): the same glass caption as the
-    // main window. The page fades in from clear (html.mocha-glass-caption) only once the
+    // main window. The page takes the caption's tint (html.mocha-glass-caption) only once the
     // caption is confirmed, so a failed call keeps the solid look.
     const dialogCancels = new WeakMap();
     const scheduleDialog = win => {
@@ -78,7 +84,8 @@ async function initialize() {
     const onDialog = win => {
         if (!win || watched.has(win)) return;
         watched.add(win);
-        for (const type of ['focus', 'blur', 'load']) win.addEventListener(type, () => scheduleDialog(win));
+        for (const type of ['focus', 'blur', 'load']) win.addEventListener(type, () => { markActive(win); scheduleDialog(win); });
+        markActive(win);
         win.document.addEventListener('visibilitychange', () => scheduleDialog(win));
         scheduleDialog(win);
     };
