@@ -262,6 +262,11 @@ html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image: none !important;
     background-color: rgba(var(--mocha-main-blend, 24, 25, 31), var(--mocha-main-blend-alpha, 75%)) !important;
 }
+/* In front the title bar frost turns bluer (owner's grab: 35 37 50 against 34 36 47), so the
+   page tint follows it there. --mocha-main-blend-active tunes it. */
+html.MillenniumWindow_MainSteamWindow.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL {
+    background-color: rgba(var(--mocha-main-blend-active, 25, 26, 35), var(--mocha-main-blend-alpha, 75%)) !important;
+}
 /* Small windows in front: their title bar frost is lighter, so the tint drops to match
    (html.mocha-win-active comes from the mochasteam-material plugin on focus and blur). */
 html.ModalDialogPopup.mocha-glass-caption.mocha-win-active body:not(.ContextMenuPopupBody) {
