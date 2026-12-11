@@ -128,7 +128,7 @@ end
 -- caption colour none. The theme leaves the page clear (dwmx.css), so nothing can differ.
 -- The frontend calls this after every focus change; the off-then-on runs once per window
 -- and again after it was hidden, so focus changes never flash.
-local MAIN_ACCENT_TINT = 0x8C1B1111 -- 0xAABBGGRR: #11111B at 55%
+local MAIN_ACCENT_TINT = 0xD9251818 -- 0xAABBGGRR: mantle #181825 at 85%, dark frost
 local main_sheet_set = {}
 function apply_main_window_material()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
