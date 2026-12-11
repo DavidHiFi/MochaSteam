@@ -154,7 +154,7 @@ html body #CommunityTemplate .D8IENuW8Q7w-.sFeQogRji0A-:not(#a):not(#b) {
 }
 
 html body #CommunityTemplate .D8IENuW8Q7w-.sFeQogRji0A-:not(#a):not(#b):hover {
-    --hover-background: var(--background); /* fill-lock: keep Steam's own rest fill, was rgb(49, 50, 68) !important */
+    --hover-background: var(--background, transparent); /* fill-lock: keep Steam's own rest fill, was rgb(49, 50, 68) !important */
 }
 
 /* gear button beside the search box */
