@@ -1,0 +1,1002 @@
+._3x1HklzyDs4TEjACrRO2tB {
+    background-image: none;
+}
+
+
+/*
+& Downloads page
+*/
+.RGNMWtyj73_-WdhflrmuY:has(> .st-downloads-sidebar) {
+    flex-direction: row;
+}
+.RGNMWtyj73_-WdhflrmuY:has(> .st-downloads-sidebar) > ._3BFcmjAaMyP6GTPwc0VyWi {
+    min-width: 0;
+}
+
+/** Store page opened from the downloads page */
+.RGNMWtyj73_-WdhflrmuY[style*="display: none;"] > .st-downloads-sidebar {
+    flex-shrink: 1;
+}
+
+
+
+/*
+& Home and Collections
+*/
+._3x1HklzyDs4TEjACrRO2tB ._2TKEazUUS3TlniZfpc8OOe {
+    gap: 6px;
+    height: unset;
+    margin-bottom: 16px;
+    padding: 6px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+    box-shadow: none;
+}
+
+
+/*
+! Home Button
+*/
+._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR {
+    height: 42px;
+    padding: 6px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-1)) !important;
+    transition: all 0.2s ease-in-out;
+}
+._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR:hover {
+    background-color: rgb(var(--st-color-3)) !important;
+}
+
+
+/** Text */
+._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR ._3O48LaKWcabKx07xdrt1TH {
+    font-weight: 600;
+}
+
+
+/** Logo in home button */
+._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR ._1ooROmAgkhoBH_o65yl9dJ {
+    top: 0;
+    right: 0;
+    width: 42px;
+    height: 42px;
+    background-image: url("../../icons/logo.svg");
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: contain;
+    mask-image: none;
+    -webkit-mask-image: none;
+    transform: rotate(35deg) scale(1.2);
+}
+
+/*^ Hide steam logo*/
+._3x1HklzyDs4TEjACrRO2tB ._1ooROmAgkhoBH_o65yl9dJ svg {
+    display: none;
+}
+
+
+/*
+! Collection button
+*/
+._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR._30KGSfPjPskFlnrSxBfkiK {
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-1));
+    transition: all 0.2s ease-in-out;
+}
+._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR._30KGSfPjPskFlnrSxBfkiK:hover {
+    background-color: rgb(var(--st-color-3));
+}
+
+
+/** Icon grid */
+._3x1HklzyDs4TEjACrRO2tB .nC-pL16iUnIRcaj1UVnwq {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    grid-column-gap: 4px;
+    grid-row-gap: 4px;
+    width: 42px;
+    height: auto;
+    margin: 4px;
+    padding: 4px;
+    /* One edge per control (2026-11-09): the button keeps its resting edge
+       and hover ring; the grid inside has no second rounded border. */
+    border: 2px solid transparent;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+}
+
+/*^ Squares */
+._3x1HklzyDs4TEjACrRO2tB .nC-pL16iUnIRcaj1UVnwq ._2tyaVs9BpqcW068aaOrO56 {
+    border-radius: 2px;
+    background-color: rgb(var(--st-color-2)) !important;
+    transition: all 0.2s ease-in-out;
+}
+._3x1HklzyDs4TEjACrRO2tB .xeuK3OqQYpIbPs1mCIS0k:hover .nC-pL16iUnIRcaj1UVnwq ._2tyaVs9BpqcW068aaOrO56 {
+    background-color: rgb(var(--st-color-5)) !important;
+}
+
+
+
+/*
+& Filters
+*/
+._3x1HklzyDs4TEjACrRO2tB ._1ZS_xta5HMXzR8JgxDH6n7 {
+    display: block;
+    padding: 6px 6px 0;
+    border-radius: var(--st-border-radius) var(--st-border-radius) 0 0;
+    background-color: rgb(var(--st-color-2));
+}
+
+
+/*
+! Dropdown
+*/
+._3x1HklzyDs4TEjACrRO2tB ._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC {
+    padding: 6px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-3));
+    transition: all 0.2s ease-in-out;
+}
+._3x1HklzyDs4TEjACrRO2tB ._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC:hover {
+    background-color: rgb(var(--st-color-1));
+}
+
+
+/*
+! Go up button
+*/
+._3x1HklzyDs4TEjACrRO2tB .uE7Pj4tb2n3_Bx4vjEX0a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-3));
+    transition: all 0.2s ease-in-out;
+}
+._3x1HklzyDs4TEjACrRO2tB .uE7Pj4tb2n3_Bx4vjEX0a.rkfSfuCLRt8sqpkXJqxYo {
+    margin-left: 6px;
+}
+._3x1HklzyDs4TEjACrRO2tB .uE7Pj4tb2n3_Bx4vjEX0a.rkfSfuCLRt8sqpkXJqxYo:hover {
+    background-color: rgb(var(--st-color-1));
+}
+
+
+/*
+! Linux/Recent/Ready
+*/
+._3x1HklzyDs4TEjACrRO2tB ._1ZS_xta5HMXzR8JgxDH6n7 ._36r2az6roul_Oej7D4BMI6 {
+    display: block;
+    margin: 6px 0;
+}
+._3x1HklzyDs4TEjACrRO2tB ._1ZS_xta5HMXzR8JgxDH6n7 ._36r2az6roul_Oej7D4BMI6 ._1PgAonvorr0o_NMxNKiDFU {
+    gap: 6px;
+    margin-left: 0;
+}
+
+
+/** Buttons */
+._3x1HklzyDs4TEjACrRO2tB ._1ZS_xta5HMXzR8JgxDH6n7 ._36r2az6roul_Oej7D4BMI6 ._1PgAonvorr0o_NMxNKiDFU ._3mzKdQXht__YHo6PX1LmB6 {
+    width: 100%;
+    margin: 0;
+    padding: 6px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-3));
+    transition: all 0.2s ease-in-out;
+}
+._3x1HklzyDs4TEjACrRO2tB ._1ZS_xta5HMXzR8JgxDH6n7 ._36r2az6roul_Oej7D4BMI6 ._1PgAonvorr0o_NMxNKiDFU ._3mzKdQXht__YHo6PX1LmB6:hover {
+    background-color: rgb(var(--st-color-1));
+}
+
+
+/*
+! Searchbar
+*/
+._20QAC4WMXm8qFE8waUT5oo,
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo._3qwXPrhpZYqVbJxrZDrvjy {
+    margin: 0;
+    padding: 0 6px 4px;
+    border-radius: 0;
+    background-color: rgb(var(--st-color-2));
+}
+
+
+/** Search input */
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS {
+    border-radius: var(--st-border-radius) 0 0 var(--st-border-radius);
+    background-color: rgb(var(--st-color-3));
+}
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS .DialogTextInputBase {
+    border: none;
+    box-shadow: none;
+}
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS .DialogTextInputBase:hover {
+    background-color: unset;
+}
+
+
+/** Filter */
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU {
+    border-radius: 0 var(--st-border-radius) var(--st-border-radius) 0;
+    background-color: rgb(var(--st-color-3)) !important;
+}
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU:hover {
+    background-color: rgb(var(--st-color-1)) !important;
+}
+
+/*
+! Search + filter as one joined control (2026-11-22).
+! The wrapper owns the edge: the global input rule (mocha-full.css) drew a second
+! 12px ring inside it, so the corners looked thin and the right end looked round.
+! The button tucks 2px under so the two 2px edges share one line at the joint,
+! and whichever half is hovered or focused sits on top so its ring shows whole.
+*/
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS .DialogTextInputBase:not(#a):not(#b) {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: var(--st-border-radius) 0 0 var(--st-border-radius) !important;
+}
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS:not(#a) {
+    position: relative;
+    border-radius: var(--st-border-radius) 0 0 var(--st-border-radius) !important;
+}
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU:not(#a) {
+    position: relative;
+    margin-left: -2px !important;
+    border-radius: 0 var(--st-border-radius) var(--st-border-radius) 0 !important;
+}
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS:is(:hover, :focus-within),
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU:is(:hover, :focus-visible) {
+    z-index: 1;
+}
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo ._12vo5L1hsNGdao6_ssuirS:focus-within:not(#a) {
+    box-shadow: inset 0 0 0 2px rgba(137, 180, 250, 0.85) !important;
+}
+
+
+/*
+! Divider
+*/
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    margin: 0 12px 6px;
+    width: calc(100% - 36px);
+    height: 4px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-1));
+}
+
+
+
+/*
+& Game list
+*/
+._3x1HklzyDs4TEjACrRO2tB ._1ijTaXJJA5YWl_fW2IxcaT {
+    margin-bottom: 90px;
+    border-radius: 0 0 var(--st-border-radius) var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+body.QsvsRVwbsApgKt1MhM0fz.st-has-3e5i ._1ijTaXJJA5YWl_fW2IxcaT {
+    margin-bottom: calc(90px + 6px + 44px);
+}
+body.QsvsRVwbsApgKt1MhM0fz.st-has-download-active.st-has-3e5i ._1ijTaXJJA5YWl_fW2IxcaT {
+    margin-bottom: calc(90px + 6px + 49px + 44px + 6px);
+}
+body.QsvsRVwbsApgKt1MhM0fz.st-has-download-active ._1ijTaXJJA5YWl_fW2IxcaT {
+    margin-bottom: calc(90px + 6px + 49px);
+}
+
+/*
+& Game item text overflow popup
+*/
+
+._3x1HklzyDs4TEjACrRO2tB ._3vg1vYU7iTWqONciv9cuJN {
+    display: flex;
+}
+
+/*
+! Collection header
+*/
+._3x1HklzyDs4TEjACrRO2tB ._2sYIghGVXJr6tsQVvcryy8 {
+    box-sizing: border-box;
+    height: calc(100% - 4px) !important;
+    align-items: center;
+    margin: 2px 6px;
+    border: none;
+    border-radius: var(--st-border-radius);
+    background: none;
+    background-color: rgb(var(--st-color-1));
+    box-shadow: inset 0 0 0 2px var(--st-edge);
+}
+._3x1HklzyDs4TEjACrRO2tB ._2sYIghGVXJr6tsQVvcryy8:hover {
+    background-color: rgb(var(--st-color-3));
+}
+
+
+/** Close/Open icon */
+._3x1HklzyDs4TEjACrRO2tB ._2sYIghGVXJr6tsQVvcryy8 ._3SFRZYIb9Y2q7YsVtB3YKb {
+    height: unset;
+    display: flex;
+    align-items: center;
+    padding: 0 2px;
+}
+/* The 20px svg overflowed the 16px box and painted white (Steam default);
+   theme it to the header's subtext1 and let the 16px box centre it. */
+._3x1HklzyDs4TEjACrRO2tB ._2sYIghGVXJr6tsQVvcryy8 .SVGIcon_PlusCircle {
+    fill: rgb(var(--st-text-soft, 186, 194, 222)) !important;
+    stroke: rgba(186, 194, 222, 0.55) !important;
+}
+
+
+/** Title and count */
+._3x1HklzyDs4TEjACrRO2tB ._2sYIghGVXJr6tsQVvcryy8 ._2mZ8LlvoUiyeEUtIWuTri {
+    height: unset;
+}
+/* Baseline-align the count "(58)" with the title and drop the old 1px shift:
+   the count's 12px box put its ink 4px above the title's ink (measured live
+   2026-11-07). Baselines put both inks on one line; the -1.5px then centres
+   that ink on the 22px pill centre, level with the Â± icon bar (pixel-measured
+   on the 4x capture: ink centre 82 vs pill centre 75.5 at 4x = 1.6px). */
+._3x1HklzyDs4TEjACrRO2tB ._2sYIghGVXJr6tsQVvcryy8 ._3cV3O8FnPQqpJO5kIMUlLX {
+    align-items: baseline;
+}
+._3x1HklzyDs4TEjACrRO2tB ._2sYIghGVXJr6tsQVvcryy8 ._2mZ8LlvoUiyeEUtIWuTri,
+._3x1HklzyDs4TEjACrRO2tB ._2sYIghGVXJr6tsQVvcryy8 ._29uten9Yy8q-n7woDEOXVF {
+    position: relative;
+    top: -1.5px;
+}
+
+
+/*
+! Game item
+*/
+._3x1HklzyDs4TEjACrRO2tB .ReactVirtualized__Grid .Panel[role="gridcell"] {
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+}
+
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ {
+    margin: 0 0 0 6px;
+    border: none;
+    border-radius: var(--st-border-radius);
+}
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ:hover,
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ :hover {
+    background-color: rgb(var(--st-color-3)) !important;
+}
+
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 {
+    font-weight: 600;
+    color: rgb(var(--st-accent-1)) !important;
+    background-color: rgb(var(--st-accent-1), .3);
+    box-shadow: unset;
+}
+
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 {
+    align-items: center;
+    /* Long titles run past the row and scroll on hover; fade the edge so they
+       do not end on a hard cut through a letter. */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+}
+
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ span:not(.pdb-dot) {
+    width: max-content;
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    min-width: 0;
+    color: rgb(var(--st-text-dim, 166, 173, 200));
+    position: relative;
+}
+
+/* The title moves into ::before only once the theme script has copied it into
+   data-st-hover-text. That runs on an animation frame, which never fires while
+   Steam is minimised, so until then the row keeps its own visible text. */
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ span:not(.pdb-dot)[data-st-hover-text] {
+    color: transparent;
+}
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 span:not(.pdb-dot):not([data-st-hover-text]) {
+    color: rgb(var(--st-accent-1));
+}
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ._2ws8DONH9fxQjPXEmRpujE span:not(.pdb-dot):not([data-st-hover-text]) {
+    color: rgb(var(--st-text-strong, 205, 214, 244));
+}
+
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ span:not(.pdb-dot)::before {
+    content: attr(data-st-hover-text);
+    display: block;
+    color: rgb(var(--st-text-dim, 166, 173, 200));
+    will-change: transform;
+    transform: translate3d(0, -50%, 0);
+    backface-visibility: hidden;
+    position: absolute;
+    top: 50%;
+    left: 0;
+}
+
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 span:not(.pdb-dot)::before {
+    color: rgb(var(--st-accent-1));
+}
+
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ._2ws8DONH9fxQjPXEmRpujE span:not(.pdb-dot)::before {
+    color: rgb(var(--st-text-strong, 205, 214, 244));
+}
+
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ:hover span:not(.pdb-dot)::before {
+    animation: text-bounce var(--st-game-hover-duration) cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes text-bounce {
+    0%, 12% { transform: translate3d(0, -50%, 0); }
+    88%, 100% { transform: translate3d(calc(-1 * var(--st-game-overflow)), -50%, 0); }
+}
+
+
+/** Update logo circle */
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8 svg:not(.SVGIcon_FriendIcon) circle {
+    fill: none;
+    stroke: rgb(var(--st-blue));
+}
+
+
+/** Update icon */
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ ._3uk3F1BmAJQR6rl1TPcaif {
+    margin: 0;
+    font-size: 0;
+}
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ ._3uk3F1BmAJQR6rl1TPcaif::after {
+    content: "\f13e";
+    font-size: 16px;
+    color: rgb(var(--st-blue));
+    font-family: FluentSystemIcons-Filled !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/*
+! Game item title separator
+Must repeat the theme scope from the title rules above. This selector ties their
+specificity and, being later in the file, wins the position override. Without it
+the separator keeps position: relative and adds a second line box to the title
+span. A running game's row then grows to 36px inside its 26px grid cell, and the
+cell's overflow: hidden clips the bottom rounded corners of the selection
+highlight (square bottom edge, 2026-10-05).
+*/
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ span._2RggXvVkWMDvvxFegjtKso {
+    position: absolute;
+    visibility: hidden;
+}
+
+/** Icon */
+._2-O4ZG0KrnSrzISHBKctFQ .ga1hyw11cdBVodrCAidPF ._3d_bT685lnWotXxgzKW6am.yDr03475kalWBTwAE-Rnw {
+    border-radius: calc(var(--st-border-radius) / 2) !important;
+}
+
+
+
+/*
+& Download bar
+*/
+body:not(.st-has-game-list) ._1_yS5UP7el0aN4vntx3dx,
+._1_yS5UP7el0aN4vntx3dx:not(:has(.wi0pDywRgOCxhG7OqQNaA)) {
+    height: 0 !important;
+}
+
+._1_yS5UP7el0aN4vntx3dx {
+    position: absolute;
+    bottom: 90px;
+    left: 16px;
+    height: 49px;
+}
+body.st-has-3e5i ._1_yS5UP7el0aN4vntx3dx {
+    bottom: calc(90px + 44px + 6px);
+}
+
+
+body:not(.st-has-game-list) ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
+._1_yS5UP7el0aN4vntx3dx:not(:has(.wi0pDywRgOCxhG7OqQNaA)) ._3vCzSrrXZzZjVJFZNg9SGu {
+    visibility: hidden !important;
+    height: 0 !important;
+}
+._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu {
+    visibility: visible;
+    flex: unset;
+    height: 100%;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+    box-shadow: unset;
+}
+
+
+/*
+! Hide Add Game
+*/
+._1_yS5UP7el0aN4vntx3dx ._2foCkpRXhqq0UGVE50BWqj {
+    display: none;
+}
+
+
+/*
+! Progress
+*/
+._1_yS5UP7el0aN4vntx3dx .ip-YZhijAMZcuRoXBGiye {
+    justify-content: center;
+    width: 100%;
+    max-width: unset;
+    padding: 0;
+}
+
+._1_yS5UP7el0aN4vntx3dx ._2VtAqT03BpBsVdmxwptn9D {
+    flex-direction: column;
+    align-items: unset;
+    gap: 0px;
+    width: 100%;
+}
+
+
+/** Game & Download icon */
+._1_yS5UP7el0aN4vntx3dx ._2VtAqT03BpBsVdmxwptn9D ._1KrJ3sFAqPBN9mfpaNTU5F,
+._1_yS5UP7el0aN4vntx3dx ._1KrJ3sFAqPBN9mfpaNTU5F {
+    display: none;
+}
+
+
+/** Progressbar */
+._1_yS5UP7el0aN4vntx3dx ._2_FomluqqgQ2Hx8ON3AVep ._1xCcFYWIrJ7W8WRDmGvR3y {
+    justify-content: flex-end;
+}
+
+._1_yS5UP7el0aN4vntx3dx ._2_FomluqqgQ2Hx8ON3AVep .wi0pDywRgOCxhG7OqQNaA {
+    height: 4px;
+    margin-top: 4px;
+    --color-progress-bar-foreground: rgb(var(--st-accent-1));
+    --color-progress-bar-background: rgb(var(--st-background));
+}
+._1_yS5UP7el0aN4vntx3dx ._2_FomluqqgQ2Hx8ON3AVep .wi0pDywRgOCxhG7OqQNaA::after {
+    border-radius: var(--st-border-radius);
+}
+
+
+/*
+! Steam Client Notice
+*/
+div:has(> ._2iJsgdTIX9Tj23rWnB7Q-c) {
+    position: fixed !important;
+    top: 40px;
+    right: 50%;
+    overflow: visible !important;
+    transform: translateX(50%);
+}
+/* Steam keeps an invisible measurement copy and animates the live notice.
+   Preserve its inline opacity so closing the notice can hide it. */
+div[style*="opacity: 0;"]:has(> ._2iJsgdTIX9Tj23rWnB7Q-c) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+div[style*="height: 0px;"]:has(> ._2iJsgdTIX9Tj23rWnB7Q-c) {
+    overflow: hidden !important;
+    pointer-events: none !important;
+}
+
+._1_yS5UP7el0aN4vntx3dx ._2iJsgdTIX9Tj23rWnB7Q-c {
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-blue));
+    box-shadow: 0px 4px 8px 0px rgba(var(--st-background-rgb), 0.5);
+}
+
+._1_yS5UP7el0aN4vntx3dx ._2iJsgdTIX9Tj23rWnB7Q-c ._1sMxtPKaL0DcIZgJCQRduV {
+    min-height: unset;
+}
+
+._1_yS5UP7el0aN4vntx3dx ._2iJsgdTIX9Tj23rWnB7Q-c ._2ohOQgahhMYnIEfAQmv9B8 {
+    padding: 6px 16px;
+    border-radius: var(--st-border-radius);
+}
+
+
+
+/*
+& Userpanel
+*/
+body:not(.st-has-game-list) ._3cykd-VfN_xBxf3Qxriccm {
+    visibility: hidden;
+}
+._3cykd-VfN_xBxf3Qxriccm {
+    z-index: 1;
+    box-sizing: border-box;
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 6px;
+    border-radius: var(--st-border-radius);
+    background-color: rgb(var(--st-color-2));
+}
+._3x1HklzyDs4TEjACrRO2tB:has(.yZ55NhARZGx1Awk2qs8pS) ._3cykd-VfN_xBxf3Qxriccm {
+    margin: 6px 0 0;
+}
+
+/*
+! Account Alert
+*/
+._3cykd-VfN_xBxf3Qxriccm ._3E5iVG630BkOHTaJJaMEMw {
+    box-sizing: border-box;
+    height: unset;
+    padding: 12px;
+    font-weight: 900;
+    border: 2px solid rgb(var(--st-red));
+    color: rgb(var(--st-red));
+    background-color: rgb(var(--st-red), .2) !important;
+}
+
+
+/* Button order */
+._3cykd-VfN_xBxf3Qxriccm .userpanel-buttoncontainer {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+}
+
+/* User buttons */
+._3cykd-VfN_xBxf3Qxriccm ._2Lu3d-5qLmW4i19ysTt2jT:not(._3mGEzzp18imtSzGPkduedi) ._3yD46y5pd3zOGR7CzKs0mC {
+    position: relative;
+    gap: 0;
+    max-height: unset;
+    padding: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--st-border-radius) !important;
+    background-color: rgb(var(--st-color-3)) !important;
+    transition: background-color 0.15s ease-in-out;
+}
+._3cykd-VfN_xBxf3Qxriccm ._2Lu3d-5qLmW4i19ysTt2jT:not(._3mGEzzp18imtSzGPkduedi) ._3yD46y5pd3zOGR7CzKs0mC:hover {
+    background-color: rgb(var(--st-color-1)) !important;
+}
+._3cykd-VfN_xBxf3Qxriccm ._2Lu3d-5qLmW4i19ysTt2jT:not(._3mGEzzp18imtSzGPkduedi) ._3yD46y5pd3zOGR7CzKs0mC:has(._2jphjrSifC6orDT4g_7Wd) {
+    align-items: flex-start;
+}
+
+/* Avatar */
+._3cykd-VfN_xBxf3Qxriccm ._3yD46y5pd3zOGR7CzKs0mC .avatarHolder {
+    margin-right: 6px;
+}
+
+/* Name */
+._3yD46y5pd3zOGR7CzKs0mC.online {
+    color: rgb(var(--st-blue));
+}
+._3yD46y5pd3zOGR7CzKs0mC.awayOrSnooze {
+    color: rgb(var(--st-yellow));
+}
+._3yD46y5pd3zOGR7CzKs0mC.ingame {
+    color: rgb(var(--st-green));
+}
+._3yD46y5pd3zOGR7CzKs0mC.offline {
+    color: #515151;
+}
+
+/* Wallet */
+._3yD46y5pd3zOGR7CzKs0mC ._2jphjrSifC6orDT4g_7Wd {
+    position: absolute;
+    left: calc(6px + 32px + 6px);
+    bottom: 6px;
+    font-size: 11px;
+}
+
+
+._3yD46y5pd3zOGR7CzKs0mC ._1p_QrI3ixF-RAwnxad9pEm {
+    box-shadow: none;
+}
+
+
+._3yD46y5pd3zOGR7CzKs0mC ._3x51wbt5DYyWC8JKwQ51ir {
+    display: none;
+}
+
+/* Buttons */
+._3cykd-VfN_xBxf3Qxriccm>div,
+._3cykd-VfN_xBxf3Qxriccm ._2Lu3d-5qLmW4i19ysTt2jT:not(._3mGEzzp18imtSzGPkduedi) {
+    width: 100%;
+}
+
+
+._3cykd-VfN_xBxf3Qxriccm .userpanel-buttoncontainer>div,
+._3cykd-VfN_xBxf3Qxriccm .userpanel-buttoncontainer ._2Szzh5sKyGgnLUR870zbDE,
+._3cykd-VfN_xBxf3Qxriccm .userpanel-buttoncontainer ._2Lu3d-5qLmW4i19ysTt2jT>div {
+    width: 100%;
+    height: 28px;
+}
+
+._3cykd-VfN_xBxf3Qxriccm ._1TdaAqMFadi0UTqilrkelR {
+    order: 6;
+    flex-shrink: unset;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+._3cykd-VfN_xBxf3Qxriccm ._13vrqU6oOqmmxrsZSW5O39 {
+    order: 7;
+    min-width: unset;
+}
+._3cykd-VfN_xBxf3Qxriccm ._13vrqU6oOqmmxrsZSW5O39>div {
+    cursor: pointer;
+}
+
+._2Szzh5sKyGgnLUR870zbDE,
+._1TdaAqMFadi0UTqilrkelR {
+    padding: 0;
+    border-radius: var(--st-border-radius) !important;
+    background-color: rgb(var(--st-color-3)) !important;
+    transition: background-color 0.15s ease-in-out;
+}
+._2Szzh5sKyGgnLUR870zbDE:hover,
+._1TdaAqMFadi0UTqilrkelR:hover {
+    background-color: rgb(var(--st-color-1)) !important;
+}
+
+._3cykd-VfN_xBxf3Qxriccm ._1n8t0vHFud57AoJ_IDgA9C,
+._3cykd-VfN_xBxf3Qxriccm ._32TmRVFkc8HMIUZ-KnnKby,
+._3cykd-VfN_xBxf3Qxriccm ._1AcQ7PwcnBGsbAmuKOZHvd,
+._3cykd-VfN_xBxf3Qxriccm ._13vrqU6oOqmmxrsZSW5O39,
+._3cykd-VfN_xBxf3Qxriccm ._3arz-hc3FJ0QKXLPRUSaah,
+._3cykd-VfN_xBxf3Qxriccm ._5wILZhsLODVwGfcJ0hKmJ,
+._3cykd-VfN_xBxf3Qxriccm .EdtW0igyTLSSiXq1Mcc8F,
+._3cykd-VfN_xBxf3Qxriccm ._3mGEzzp18imtSzGPkduedi,
+._3cykd-VfN_xBxf3Qxriccm ._3yD46y5pd3zOGR7CzKs0mC,
+._3cykd-VfN_xBxf3Qxriccm .Utdt7JrpIm5JlpQmqyj1v {
+    margin: 0;
+}
+
+._3cykd-VfN_xBxf3Qxriccm ._3OhUxFVlQYr9W5ThxstR8k {
+    display: none;
+}
+
+._2Szzh5sKyGgnLUR870zbDE svg,
+._1TdaAqMFadi0UTqilrkelR ._1KrJ3sFAqPBN9mfpaNTU5F {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+
+
+/*
+& Resize Divider
+*/
+/* Library sidebar resize handle: nothing is drawn. The grab strip is the sidebar's own right edge
+   (the 12px divider keeps its 16px footprint; ::before reaches 4px into the sidebar and 4px past it).
+   It shows ew-resize, and the sidebar's own edge lights up blue to mauve on hover and while dragging. */
+._276E6ijBpjMA2_iTxNhhjc {
+    position: relative;
+    z-index: 4;
+    flex: none;
+    align-self: stretch;
+    width: 12px;
+    height: auto;
+    margin: 0 2px;
+    border-radius: 0;
+    background: none;
+    cursor: ew-resize;
+    transition: none;
+}
+._276E6ijBpjMA2_iTxNhhjc::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -6px;
+    right: -2px;
+    width: auto;
+    background: none;
+}
+._276E6ijBpjMA2_iTxNhhjc::after {
+    content: none;
+}
+._276E6ijBpjMA2_iTxNhhjc:hover,
+._276E6ijBpjMA2_iTxNhhjc:focus,
+._276E6ijBpjMA2_iTxNhhjc:active {
+    height: auto;
+    background: none !important;
+}
+._9sPoVBFyE_vE87mnZJ5aB.LeftListSizableContainer:has(+ ._276E6ijBpjMA2_iTxNhhjc:is(:hover, :active))::after {
+    opacity: 1;
+}
+
+
+
+/*
+& One continuous Mocha panel behind the whole sidebar.
+& Before, only the top block (Home / Games and Software / search) and the
+& bottom chrome were tinted, so the tint stopped dead above the game list and
+& read as a line that got darker and cut off. The panel now spans the full
+& column and the inner surfaces are flattened so nothing double-stacks.
+*/
+._3x1HklzyDs4TEjACrRO2tB {
+    background-color: var(--st-sidebar-bg, rgba(24, 24, 37, 0.8)) !important;
+    border-radius: var(--st-border-radius);
+    box-shadow: inset 0 0 0 2px var(--st-edge-strong, rgb(108, 112, 134));
+    /* Frost filter, same value as the top strip and the content pane. The fill
+       stays at 0.9 on purpose (0.8 is what let a bright app behind the window
+       through as a lighter block), so most of the panel is fill and only the
+       top 10% shows backdrop. */
+    -webkit-backdrop-filter: var(--st-glass-blur, blur(20px) saturate(1.35)) !important;
+    backdrop-filter: var(--st-glass-blur, blur(20px) saturate(1.35)) !important;
+}
+
+/* Inner surfaces stay transparent so they never stack a second alpha layer */
+._3x1HklzyDs4TEjACrRO2tB ._2TKEazUUS3TlniZfpc8OOe,
+._3x1HklzyDs4TEjACrRO2tB ._1ZS_xta5HMXzR8JgxDH6n7,
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo,
+._3x1HklzyDs4TEjACrRO2tB ._1ijTaXJJA5YWl_fW2IxcaT {
+    background-color: transparent !important;
+}
+
+/* The Home row and the filter block share one panel now, so no dead gap
+   between them: the same 6px rhythm as the rows inside. */
+._3x1HklzyDs4TEjACrRO2tB ._2TKEazUUS3TlniZfpc8OOe {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* The hard divider that used to cut the search block off the game list */
+._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo::after {
+    display: none !important;
+}
+
+/*
+& Differentiated Mocha edge on the sidebar's pills, so each control reads as
+& its own surface instead of floating flat on the panel.
+*/
+._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR,
+._3x1HklzyDs4TEjACrRO2tB ._2PF_m-I5yte3WnQhpcz8RC,
+._3x1HklzyDs4TEjACrRO2tB ._3mzKdQXht__YHo6PX1LmB6,
+._3x1HklzyDs4TEjACrRO2tB ._12vo5L1hsNGdao6_ssuirS,
+._3x1HklzyDs4TEjACrRO2tB .vCCmYvn9yQ_V8CpKupllU,
+._3x1HklzyDs4TEjACrRO2tB .uE7Pj4tb2n3_Bx4vjEX0a,
+._3cykd-VfN_xBxf3Qxriccm ._2Szzh5sKyGgnLUR870zbDE,
+._3cykd-VfN_xBxf3Qxriccm ._1TdaAqMFadi0UTqilrkelR,
+._3cykd-VfN_xBxf3Qxriccm ._3yD46y5pd3zOGR7CzKs0mC {
+    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(88, 91, 112, 0.7)) !important;
+}
+
+/*
+& SpaceTheme's logo badge next to the HOME label - not ours, drop it.
+*/
+._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR ._1ooROmAgkhoBH_o65yl9dJ {
+    display: none !important;
+}
+
+/*
+& Downloads chip: same inset and width as the account chip below it, stacked
+& on top with the same 6px gap, so the two read as one stack instead of the
+& download bar floating wider than the user panel.
+*/
+body.st-has-library ._1_yS5UP7el0aN4vntx3dx {
+    left: calc(16px + 6px) !important;
+    width: calc(var(--st-live-sidebar-width, var(--st-fixed-sidebar-width, 400px)) - 12px) !important;
+    bottom: 106px !important;
+}
+@container style(--st-option-sidebarOnRight: on) {
+    body.st-has-library ._1_yS5UP7el0aN4vntx3dx {
+        left: unset !important;
+        right: calc(16px + 6px) !important;
+    }
+}
+body.st-has-library:not(.st-has-download-active) ._1_yS5UP7el0aN4vntx3dx {
+    height: 44px !important;
+}
+body.st-has-library.st-has-3e5i ._1_yS5UP7el0aN4vntx3dx {
+    bottom: 156px !important;
+}
+
+/*
+& The collections grid icon used the same Mocha fill as the button behind it,
+& so it disappeared into a flat blob. Lift the squares onto surface1/2.
+*/
+._3x1HklzyDs4TEjACrRO2tB .nC-pL16iUnIRcaj1UVnwq,
+._3x1HklzyDs4TEjACrRO2tB .xeuK3OqQYpIbPs1mCIS0k:hover .nC-pL16iUnIRcaj1UVnwq {
+    border-color: transparent !important;
+}
+._3x1HklzyDs4TEjACrRO2tB .nC-pL16iUnIRcaj1UVnwq ._2tyaVs9BpqcW068aaOrO56 {
+    background-color: rgb(var(--st-surface-1, 69, 71, 90)) !important;
+}
+._3x1HklzyDs4TEjACrRO2tB .xeuK3OqQYpIbPs1mCIS0k:hover .nC-pL16iUnIRcaj1UVnwq ._2tyaVs9BpqcW068aaOrO56 {
+    background-color: rgb(var(--st-surface-2, 88, 91, 112)) !important;
+}
+
+/* Keep ProtonDB indicators separate from the scrolling game titles. */
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ .pdb-dot {
+    display: inline-block;
+    width: 8px;
+    min-width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+}
+
+/* ProtonDB uses different dot margins when Steam shows a status icon.
+   Keep its slot at the tool-row spacing, including blank indicators. */
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ ._1vO6BoiVslZgs1kqDGdUs8::before {
+    content: "";
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    margin-left: 0 !important;
+    margin-right: 3px !important;
+}
+
+/*
+& The content frame cannot be scrolled by code. It had been scrolled 30px, which
+& pushed the library up under the 46px Steam top bar. overflow: clip stops that.
+& The bottom stack sits flush with the sidebar card bottom (the panel's own 6px padding matches the 6px side inset): user panel, Downloads touching its box so the visible gap is the panel's 6px padding
+& above it, and the list 6px above that (list margins in alwaysShowDownloadbar.css).
+*/
+._1rDh5rXSFZJOqCa4UpnI4z {
+    overflow: clip !important;
+}
+._3cykd-VfN_xBxf3Qxriccm {
+    bottom: 16px !important;
+}
+body.st-has-library ._1_yS5UP7el0aN4vntx3dx {
+    bottom: 106px !important;
+}
+body.st-has-library.st-has-3e5i ._1_yS5UP7el0aN4vntx3dx {
+    bottom: 156px !important;
+}
+
+/*
+& Palette audit 2026-10-31: Steam greys and blues that survived the Mocha
+& rework, mapped onto the palette.
+*/
+/* Collection headers (Lua Tools, Soundtracks...): #cae4fb to subtext1 */
+._3x1HklzyDs4TEjACrRO2tB ._3cV3O8FnPQqpJO5kIMUlLX,
+._3x1HklzyDs4TEjACrRO2tB ._3cV3O8FnPQqpJO5kIMUlLX .SectionName {
+    color: rgb(var(--st-text-soft, 186, 194, 222));
+}
+/* View picker label and the Downloads line: #aeaeaf and #8b929a to subtext0 */
+._3x1HklzyDs4TEjACrRO2tB .ViewName,
+._1_yS5UP7el0aN4vntx3dx .ip-YZhijAMZcuRoXBGiye ._3wJnTtcTLEp0R7eQj_mK8Y {
+    color: rgb(var(--st-text-dim, 166, 173, 200));
+}
+/* Signed-out account name: Steam's #515151 read at 2.2:1; overlay1 keeps the
+   "offline grey" meaning at about 4.7:1 */
+._3yD46y5pd3zOGR7CzKs0mC.offline {
+    color: rgb(127, 132, 156);
+}
+
+
+/*
+& URL bar above store pages: same hairline as every other card
+*/
+.URLBar {
+    box-shadow: inset 0 0 0 2px var(--st-edge) !important;
+}
+
+/* ProtonDB "unknown" dot (tools, workshop rows): the plugin draws a 4px gradient dot with no
+   ring. Give it the same 6px fill and 1px ring as every other tier dot. */
+._3x1HklzyDs4TEjACrRO2tB ._1vO6BoiVslZgs1kqDGdUs8[data-pdb-tier="unknown"]::before {
+    background: rgb(17, 17, 27) !important;
+    box-shadow: rgba(0, 0, 0, 0.45) 0 0 0 1px !important;
+}

@@ -17,16 +17,10 @@ long DwmExtendFrameIntoClientArea(void*, const MochaMargins*);
 typedef struct { long left; long top; long right; long bottom; } MochaRect;
 int GetWindowRect(void*, MochaRect*);
 int GetWindowTextLengthA(void*);
-int IsWindowVisible(void*);
-typedef struct { unsigned long flags; int enable; void* region; int transition; } MochaBlurBehind;
-long DwmEnableBlurBehindWindow(void*, const MochaBlurBehind*);
-void* CreateRectRgn(int, int, int, int);
-int DeleteObject(void*);
 ]]
 local user32 = ffi.load('user32')
 local kernel32 = ffi.load('kernel32')
 local dwmapi = ffi.load('dwmapi')
-local gdi32 = ffi.load('gdi32')
 
 -- Steam names each toast window notificationtoasts_<notificationID>_desktop, so the
 -- frontend passes the real name. Only that window family is accepted.
@@ -122,36 +116,23 @@ function apply_menu_material_at(rect)
     return applied
 end
 
--- The title bar and the page are one sheet of the house glass (rice style.md, house glass
--- sheet): backdrop off, accent off then on, acrylic with the tint inside the glass (crust
--- #11111B at 55%, measured rule for a native title bar), frame over the whole window,
--- caption colour none. The theme leaves the page clear (dwmx.css), so nothing can differ.
--- The frontend calls this after every focus change; the off-then-on runs once per window
--- and again after it was hidden, so focus changes never flash.
-local MAIN_ACCENT_TINT = 0xD9251818 -- 0xAABBGGRR: mantle #181825 at 85%, dark frost
-local main_sheet_set = {}
+-- The title bar and the page share one solid sheet, like every other app: no frost, the
+-- caption painted exactly MAIN_CAPTION_COLOUR, and the theme fills the page with the same
+-- colour (dwmx.css, --mocha-main-fill). Frost under a see-through page never matched,
+-- because Windows shades the caption differently with focus.
+-- The frontend calls this after every focus change, so nothing can repaint it.
+local MAIN_CAPTION_COLOUR = 0x002E1E1E -- COLORREF (0x00BBGGRR) for #1E1E2E
 function apply_main_window_material()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
     if hwnd == nil or not is_steam_helper(hwnd) then return false end
-    local key = tostring(ffi.cast('uintptr_t', hwnd))
-    if user32.IsWindowVisible(hwnd) == 0 then main_sheet_set[key] = nil return false end
     local backdrop = ffi.new('int[1]', 1)
     dwmapi.DwmSetWindowAttribute(hwnd, 38, backdrop, 4)
-    if not main_sheet_set[key] then
-        local off = ffi.new('MochaAccent[1]', {{0, 0, 0, 0}})
-        user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, off, ffi.sizeof(off[0])}))
-        -- Plain blur-behind would cover the page with untinted blur while the
-        -- caption keeps the tinted acrylic, so the bar and page split. Keep it off.
-        dwmapi.DwmEnableBlurBehindWindow(hwnd, ffi.new('MochaBlurBehind', {1, 0, nil, 0}))
-    end
-    local on = ffi.new('MochaAccent[1]', {{4, 2, MAIN_ACCENT_TINT, 0}})
-    local frosted = user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, on, ffi.sizeof(on[0])})) ~= 0
-    if frosted then main_sheet_set[key] = true end
-    local margins = ffi.new('MochaMargins', {-1, -1, -1, -1})
-    local none = ffi.new('unsigned long[1]', 0xFFFFFFFE)
-    local extended = dwmapi.DwmExtendFrameIntoClientArea(hwnd, margins) == 0
-    local cleared = dwmapi.DwmSetWindowAttribute(hwnd, 35, none, 4) == 0
-    return frosted and extended and cleared
+    local off = ffi.new('MochaAccent[1]', {{0, 0, 0, 0}})
+    user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, off, ffi.sizeof(off[0])}))
+    local margins = ffi.new('MochaMargins', {0, 0, 0, 0})
+    dwmapi.DwmExtendFrameIntoClientArea(hwnd, margins)
+    local colour = ffi.new('unsigned long[1]', MAIN_CAPTION_COLOUR)
+    return dwmapi.DwmSetWindowAttribute(hwnd, 35, colour, 4) == 0
 end
 
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the
