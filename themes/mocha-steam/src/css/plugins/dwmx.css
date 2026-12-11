@@ -252,14 +252,13 @@ html.MillenniumWindow_SteamBrowser .dm2SGcwBwj4- .WCG-2-OYepA- {
     backdrop-filter: none !important;
 }
 
-/* Main window: one solid sheet, like every other app. The plugin paints the title bar
-   exactly #1E1E2E (caption colour, no frost) and the page here is the same colour, so the bar
-   runs straight into the page in front and behind. Glass under a see-through tint never held:
-   Windows shades the title bar differently with focus (rice defect 148).
-   --mocha-main-fill (r, g, b) tunes it; keep it equal to the plugin's title bar colour. */
+/* Main window: one sheet of the house glass. The plugin puts dark acrylic under the whole
+   window with the tint inside the glass itself (crust #11111B at 55%), so the page paints no
+   tint of its own and the title bar runs straight into it, in front and behind (rice defect 148).
+   Steam is on the title bar mod's leave-alone list so nothing repaints the bar flat. */
 html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image: none !important;
-    background-color: rgb(var(--mocha-main-fill, 30, 30, 46)) !important;
+    background-color: transparent !important;
 }
 /* Small windows in front: their title bar frost is lighter, so the tint drops to match
    (html.mocha-win-active comes from the mochasteam-material plugin on focus and blur). */
