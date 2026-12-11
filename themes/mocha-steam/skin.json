@@ -536,8 +536,21 @@
                 "unit": "ms"
             }
         },
-        "Title bar blend, in front": {
-            "description": "How strongly the window is tinted while Steam is the window you're using, so the title bar and the page read as one sheet. Raise it if the page looks lighter than the title bar, lower it if darker. \n[i]Default: 60%[/i]",
+        "Title bar blend, main window": {
+            "description": "How strongly the main Steam window is tinted over its glass, so the title bar and the page read as one sheet. Raise it if the page looks lighter than the title bar, lower it if darker. \n[i]Default: 75%[/i]",
+            "default": 75,
+            "tab": "General",
+            "section": "Other",
+            "slider": {
+                "cssVariable": "--mocha-main-blend-alpha",
+                "min": 40,
+                "max": 95,
+                "step": 1,
+                "unit": "%"
+            }
+        },
+        "Title bar blend, small windows in front": {
+            "description": "How strongly small Steam windows (settings, game properties) are tinted while you're using them, so the title bar and the page read as one sheet. Raise it if the page looks lighter than the title bar, lower it if darker. \n[i]Default: 60%[/i]",
             "default": 60,
             "tab": "General",
             "section": "Other",
@@ -549,8 +562,8 @@
                 "unit": "%"
             }
         },
-        "Title bar blend, behind": {
-            "description": "The same tint while another window is in front of Steam. Raise it if the page looks lighter than the title bar, lower it if darker. \n[i]Default: 72%[/i]",
+        "Title bar blend, small windows behind": {
+            "description": "The same tint for small Steam windows while another window is in front. Raise it if the page looks lighter than the title bar, lower it if darker. \n[i]Default: 72%[/i]",
             "default": 72,
             "tab": "General",
             "section": "Other",
@@ -560,6 +573,32 @@
                 "max": 95,
                 "step": 1,
                 "unit": "%"
+            }
+        },
+        "Section icon size": {
+            "description": "Size of the lightning bolt beside smart collection names in the game list. \n[i]Default: 14px[/i]",
+            "default": 14,
+            "tab": "General",
+            "section": "Other",
+            "slider": {
+                "cssVariable": "--mocha-section-icon-size",
+                "min": 10,
+                "max": 20,
+                "step": 1,
+                "unit": "px"
+            }
+        },
+        "Section icon nudge": {
+            "description": "Moves that lightning bolt down (or up below zero) so it clears the header's edge. \n[i]Default: 2px[/i]",
+            "default": 2,
+            "tab": "General",
+            "section": "Other",
+            "slider": {
+                "cssVariable": "--mocha-section-icon-nudge",
+                "min": -4,
+                "max": 6,
+                "step": 1,
+                "unit": "px"
             }
         },
         "Hover style": {

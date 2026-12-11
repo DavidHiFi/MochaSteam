@@ -252,17 +252,18 @@ html.MillenniumWindow_SteamBrowser .dm2SGcwBwj4- .WCG-2-OYepA- {
     backdrop-filter: none !important;
 }
 
-/* The title bar mod tints every caption, so the page under it carries the same tint from
-   the very top. A fade from clear left a light band right under the title bar.
-   --mocha-caption-match (r, g, b) and --mocha-caption-match-alpha and --mocha-caption-match-alpha-active (the two
-   "Title bar blend" settings, behind other windows and in front) tune it. */
+/* Main window: the mochasteam-material plugin puts the house dark glass under the whole
+   window (title bar and page), and the page lays one even tint over it so the title bar
+   runs straight into the page, in front and behind. Measured on the real window:
+   rgb(24 25 31) at 75% matches the title bar to within a shade. A fade, or Windows' own
+   frost under the title bar, left a light band (rice defect 148).
+   --mocha-main-blend (r, g, b) and --mocha-main-blend-alpha ("Title bar blend, main window") tune it. */
 html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image: none !important;
-    background-color: rgba(var(--mocha-caption-match, 26, 26, 32), var(--mocha-caption-match-alpha, 72%)) !important;
+    background-color: rgba(var(--mocha-main-blend, 24, 25, 31), var(--mocha-main-blend-alpha, 75%)) !important;
 }
-/* In front the title bar frost is lighter, so the page tint drops to match it
+/* Small windows in front: their title bar frost is lighter, so the tint drops to match
    (html.mocha-win-active comes from the mochasteam-material plugin on focus and blur). */
-html.MillenniumWindow_MainSteamWindow.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL,
 html.ModalDialogPopup.mocha-glass-caption.mocha-win-active body:not(.ContextMenuPopupBody) {
     background-color: rgba(var(--mocha-caption-match, 26, 26, 32), var(--mocha-caption-match-alpha-active, 60%)) !important;
 }

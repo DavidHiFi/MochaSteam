@@ -24,7 +24,7 @@
     url("./_font/FluentSystemIcons-Regular.ttf") format("truetype");
 }
 
-*>:has(> [class*="SVGIcon_"],> svg)::before {
+*>:has(> svg)::before {
     content: "";
     font-family: FluentSystemIcons-Filled !important;
     font-style: normal;
@@ -129,9 +129,14 @@
 }
 
 /* Collection Dynamic, Sidebar */
+/* The bolt is taller than the caps beside it and sat on the header's top ring.
+   Smaller and nudged down, it centres on the text with a 3px gap to the ring.
+   "Section icon size" and "Section icon nudge" settings tune it. */
 ._2sYIghGVXJr6tsQVvcryy8 .tool-tip-source::before {
     content: "\f02ea" !important;
-    font-size: 16px;
+    font-size: var(--mocha-section-icon-size, 14px) !important;
+    position: relative !important;
+    top: var(--mocha-section-icon-nudge, 2px) !important;
     color: rgb(var(--st-accent-1));
 }
 ._2sYIghGVXJr6tsQVvcryy8 .tool-tip-source>svg {
@@ -163,7 +168,7 @@
     color: rgb(var(--st-blue));
 }
 ._2Szzh5sKyGgnLUR870zbDE._5wILZhsLODVwGfcJ0hKmJ:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._2Szzh5sKyGgnLUR870zbDE._5wILZhsLODVwGfcJ0hKmJ>svg {
     display: none;
@@ -198,7 +203,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._2Szzh5sKyGgnLUR870zbDE._3lRfTo8Wo3phXfE1DvK6QW:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._2Szzh5sKyGgnLUR870zbDE._3lRfTo8Wo3phXfE1DvK6QW>svg {
     display: none;
@@ -211,7 +216,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._2Szzh5sKyGgnLUR870zbDE._3LKQ3S_yqrebeNLF6aeiog:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._2Szzh5sKyGgnLUR870zbDE._3LKQ3S_yqrebeNLF6aeiog>svg {
     display: none;
@@ -224,7 +229,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._1TdaAqMFadi0UTqilrkelR:hover ._1KrJ3sFAqPBN9mfpaNTU5F::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._1TdaAqMFadi0UTqilrkelR ._1KrJ3sFAqPBN9mfpaNTU5F>svg {
     display: none;
@@ -237,7 +242,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._13vrqU6oOqmmxrsZSW5O39:hover>div::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._13vrqU6oOqmmxrsZSW5O39 ._34bQcTHo5QKzuujoEyU1tm {
     display: none;
@@ -250,7 +255,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 .st-steam-settings ._2Szzh5sKyGgnLUR870zbDE._3LKQ3S_yqrebeNLF6aeiog:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 .st-steam-settings ._2Szzh5sKyGgnLUR870zbDE._3LKQ3S_yqrebeNLF6aeiog>svg {
     display: none;
@@ -289,7 +294,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._1eFe5VbyACJE4RVGpOWKMC:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._1eFe5VbyACJE4RVGpOWKMC>svg {
     display: none;
@@ -308,7 +313,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._14b-hQsLwSwYcELtknxCUX:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._14b-hQsLwSwYcELtknxCUX._16nHYucq6xgfe67DrVWLCI:hover::before {
     color: #67707b;
@@ -329,7 +334,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._3IIEUTw03Vm3Mk54jlnUaT:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._3IIEUTw03Vm3Mk54jlnUaT._16nHYucq6xgfe67DrVWLCI:hover::before {
     color: #67707b;
@@ -349,7 +354,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._2aw5aUUo3lrK6wxJb4_ms5:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._2aw5aUUo3lrK6wxJb4_ms5>svg {
     display: none;
@@ -390,7 +395,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._3uMa3icVa3JTCGQKPeUikO:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._3uMa3icVa3JTCGQKPeUikO._1MNhU5EYdeegJRmQ51prWb:hover::before {
     color: #67707b;
@@ -409,7 +414,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._2kWWyBO7w_F76NB8sBw86c:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._2kWWyBO7w_F76NB8sBw86c._1MNhU5EYdeegJRmQ51prWb:hover::before {
     color: #67707b;
@@ -435,7 +440,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     transform: rotate(180deg);
 }
 ._3sz4Ldugm_cV_JaHOErVR8._1XDafUoM_31jhUA35EzYp5:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._3sz4Ldugm_cV_JaHOErVR8._1XDafUoM_31jhUA35EzYp5>svg {
     display: none;
@@ -487,7 +492,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._2q70uOe6xM3-c5XIVfBLe6 ._12pDikfkuNH_o3MHKU1skz._2CPHr3axb0cv3nnDnPui5o:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._2q70uOe6xM3-c5XIVfBLe6 ._12pDikfkuNH_o3MHKU1skz._2CPHr3axb0cv3nnDnPui5o>svg {
     display: none;
@@ -500,7 +505,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Play)::before {
     content: "\f610" !important;
     font-size: 24px;
-    color: #fff;
+    color: rgb(17, 17, 27);
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Play)>svg {
     display: none;
@@ -510,7 +515,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_X_Line)::before {
     content: "\f743" !important;
     font-size: 24px;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_X_Line)>svg {
     display: none;
@@ -520,7 +525,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Download)::before {
     content: "\f151" !important;
     font-size: 24px;
-    color: #fff;
+    color: rgb(17, 17, 27);
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Download)>svg {
     display: none;
@@ -530,7 +535,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Pause)::before {
     content: "\f5ac" !important;
     font-size: 24px;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Pause)>svg {
     display: none;
@@ -540,7 +545,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Trash)::before {
     content: "\f34d" !important;
     font-size: 24px;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Trash)>svg {
     display: none;
@@ -550,7 +555,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Lock)::before {
     content: "\e79e" !important;
     font-size: 24px;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Lock)>svg {
     display: none;
@@ -652,7 +657,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #757f8c;
 }
 ._3qDWQGB0rtwM3qpXTb11Q-:has(.SVGIcon_Settings):hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._3qDWQGB0rtwM3qpXTb11Q-:has(.SVGIcon_Settings)>svg {
     display: none;
@@ -666,7 +671,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #757f8c;
 }
 ._3qDWQGB0rtwM3qpXTb11Q-:has(>svg):hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._3qDWQGB0rtwM3qpXTb11Q-:has(>svg)>svg {
     display: none;
@@ -680,7 +685,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #757f8c;
 }
 ._3qDWQGB0rtwM3qpXTb11Q-:hover .zvLq1GUCH3yLuqv_TXBJ1:has(.SVGIcon_Information)::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._3qDWQGB0rtwM3qpXTb11Q- .zvLq1GUCH3yLuqv_TXBJ1:has(.SVGIcon_Information)>svg {
     display: none;
@@ -721,7 +726,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._1zyVyzldzUj085oNa8Y0r1._3cMESjaODP5L2fXHzANkNT:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._1zyVyzldzUj085oNa8Y0r1._3cMESjaODP5L2fXHzANkNT>svg {
     display: none;
@@ -734,7 +739,7 @@ body .TitleBarControls .Button.NotificationsButton::before {
     color: #67707b;
 }
 ._2vMIlVM2BeWTC0m5_Ys2WN:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 ._2vMIlVM2BeWTC0m5_Ys2WN>svg {
     display: none;
