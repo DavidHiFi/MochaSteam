@@ -140,9 +140,9 @@ function apply_main_window_material()
     if not main_sheet_set[key] then
         local off = ffi.new('MochaAccent[1]', {{0, 0, 0, 0}})
         user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, off, ffi.sizeof(off[0])}))
-        local region = gdi32.CreateRectRgn(0, 0, -1, -1)
-        dwmapi.DwmEnableBlurBehindWindow(hwnd, ffi.new('MochaBlurBehind', {3, 1, region, 0}))
-        gdi32.DeleteObject(region)
+        -- Plain blur-behind would cover the page with untinted blur while the
+        -- caption keeps the tinted acrylic, so the bar and page split. Keep it off.
+        dwmapi.DwmEnableBlurBehindWindow(hwnd, ffi.new('MochaBlurBehind', {1, 0, nil, 0}))
     end
     local on = ffi.new('MochaAccent[1]', {{4, 2, MAIN_ACCENT_TINT, 0}})
     local frosted = user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, on, ffi.sizeof(on[0])})) ~= 0
