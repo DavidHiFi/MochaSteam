@@ -116,32 +116,23 @@ function apply_menu_material_at(rect)
     return applied
 end
 
--- The title bar and the page share one sheet: the house dark glass (accent acrylic,
--- system backdrop off). Without it the caption is Windows' own frost, which changes
--- shade with focus, while the page is only tinted see-through, so the join never held.
--- The page's even Mocha tint over this sheet is set in the theme (dwmx.css).
--- The mod repaints on every focus change, so the frontend calls this after each one.
--- The accent goes off then on only on the first call, so focus changes never flash.
-local MAIN_ACCENT_TINT = 0x012E1E1E
-local main_sheet_set = {}
+-- The title bar and the page share one solid sheet, like every other app: no frost, the
+-- caption painted exactly MAIN_CAPTION_COLOUR, and the theme fills the page with the same
+-- colour (dwmx.css, --mocha-main-fill). Frost under a see-through page never matched,
+-- because Windows shades the caption differently with focus.
+-- The frontend calls this after every focus change, so nothing can repaint it.
+local MAIN_CAPTION_COLOUR = 0x002E1E1E -- COLORREF (0x00BBGGRR) for #1E1E2E
 function apply_main_window_material()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
     if hwnd == nil or not is_steam_helper(hwnd) then return false end
-    local key = tostring(ffi.cast('uintptr_t', hwnd))
     local backdrop = ffi.new('int[1]', 1)
     dwmapi.DwmSetWindowAttribute(hwnd, 38, backdrop, 4)
-    if not main_sheet_set[key] then
-        local off = ffi.new('MochaAccent[1]', {{0, 0, 0, 0}})
-        user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, off, ffi.sizeof(off[0])}))
-    end
-    local on = ffi.new('MochaAccent[1]', {{4, 2, MAIN_ACCENT_TINT, 0}})
-    local frosted = user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, on, ffi.sizeof(on[0])})) ~= 0
-    if frosted then main_sheet_set[key] = true end
-    local margins = ffi.new('MochaMargins', {-1, -1, -1, -1})
-    local none = ffi.new('unsigned long[1]', 0xFFFFFFFE)
-    local extended = dwmapi.DwmExtendFrameIntoClientArea(hwnd, margins) == 0
-    local cleared = dwmapi.DwmSetWindowAttribute(hwnd, 35, none, 4) == 0
-    return frosted and extended and cleared
+    local off = ffi.new('MochaAccent[1]', {{0, 0, 0, 0}})
+    user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, off, ffi.sizeof(off[0])}))
+    local margins = ffi.new('MochaMargins', {0, 0, 0, 0})
+    dwmapi.DwmExtendFrameIntoClientArea(hwnd, margins)
+    local colour = ffi.new('unsigned long[1]', MAIN_CAPTION_COLOUR)
+    return dwmapi.DwmSetWindowAttribute(hwnd, 35, colour, 4) == 0
 end
 
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the

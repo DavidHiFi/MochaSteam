@@ -252,20 +252,14 @@ html.MillenniumWindow_SteamBrowser .dm2SGcwBwj4- .WCG-2-OYepA- {
     backdrop-filter: none !important;
 }
 
-/* Main window: the mochasteam-material plugin puts the house dark glass under the whole
-   window (title bar and page), and the page lays one even tint over it so the title bar
-   runs straight into the page, in front and behind. Measured on the real window:
-   rgb(24 25 31) at 75% matches the title bar to within a shade. A fade, or Windows' own
-   frost under the title bar, left a light band (rice defect 148).
-   --mocha-main-blend (r, g, b) and --mocha-main-blend-alpha ("Title bar blend, main window") tune it. */
+/* Main window: one solid sheet, like every other app. The plugin paints the title bar
+   exactly #1E1E2E (caption colour, no frost) and the page here is the same colour, so the bar
+   runs straight into the page in front and behind. Glass under a see-through tint never held:
+   Windows shades the title bar differently with focus (rice defect 148).
+   --mocha-main-fill (r, g, b) tunes it; keep it equal to the plugin's title bar colour. */
 html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image: none !important;
-    background-color: rgba(var(--mocha-main-blend, 24, 25, 31), var(--mocha-main-blend-alpha, 75%)) !important;
-}
-/* In front the title bar frost turns bluer (owner's grab: 35 37 50 against 34 36 47), so the
-   page tint follows it there. --mocha-main-blend-active tunes it. */
-html.MillenniumWindow_MainSteamWindow.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL {
-    background-color: rgba(var(--mocha-main-blend-active, 25, 26, 35), var(--mocha-main-blend-alpha, 75%)) !important;
+    background-color: rgb(var(--mocha-main-fill, 30, 30, 46)) !important;
 }
 /* Small windows in front: their title bar frost is lighter, so the tint drops to match
    (html.mocha-win-active comes from the mochasteam-material plugin on focus and blur). */

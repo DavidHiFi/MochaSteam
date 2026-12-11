@@ -536,19 +536,6 @@
                 "unit": "ms"
             }
         },
-        "Title bar blend, main window": {
-            "description": "How strongly the main Steam window is tinted over its glass, so the title bar and the page read as one sheet. Raise it if the page looks lighter than the title bar, lower it if darker. \n[i]Default: 75%[/i]",
-            "default": 75,
-            "tab": "General",
-            "section": "Other",
-            "slider": {
-                "cssVariable": "--mocha-main-blend-alpha",
-                "min": 40,
-                "max": 95,
-                "step": 1,
-                "unit": "%"
-            }
-        },
         "Title bar blend, small windows in front": {
             "description": "How strongly small Steam windows (settings, game properties) are tinted while you're using them, so the title bar and the page read as one sheet. Raise it if the page looks lighter than the title bar, lower it if darker. \n[i]Default: 60%[/i]",
             "default": 60,
