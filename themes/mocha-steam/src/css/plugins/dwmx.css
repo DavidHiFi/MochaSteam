@@ -259,7 +259,7 @@ html.MillenniumWindow_SteamBrowser .dm2SGcwBwj4- .WCG-2-OYepA- {
    --mocha-main-fill (r, g, b) tunes it; keep it equal to the plugin's title bar colour. */
 html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image: none !important;
-    background-color: rgb(var(--mocha-main-fill, 30, 30, 46)) !important;
+    background-color: transparent !important;
 }
 /* Small windows in front: their title bar frost is lighter, so the tint drops to match
    (html.mocha-win-active comes from the mochasteam-material plugin on focus and blur). */

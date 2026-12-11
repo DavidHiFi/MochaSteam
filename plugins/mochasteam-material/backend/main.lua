@@ -116,23 +116,25 @@ function apply_menu_material_at(rect)
     return applied
 end
 
--- The title bar and the page share one solid sheet, like every other app: no frost, the
--- caption painted exactly MAIN_CAPTION_COLOUR, and the theme fills the page with the same
--- colour (dwmx.css, --mocha-main-fill). Frost under a see-through page never matched,
--- because Windows shades the caption differently with focus.
+-- Steam's window has a Windows title bar on top of its own page. Only Windows' own
+-- backdrop covers both as one sheet, so the main window takes the system frosted glass
+-- (dark), stretched under the whole window, and the theme leaves the page clear.
+-- Custom accents and blur-behind left the bar and page on different materials.
 -- The frontend calls this after every focus change, so nothing can repaint it.
-local MAIN_CAPTION_COLOUR = 0x002E1E1E -- COLORREF (0x00BBGGRR) for #1E1E2E
+local MAIN_BACKDROP = 3 -- DWMWA_SYSTEMBACKDROP_TYPE: 3 = acrylic
 function apply_main_window_material()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
     if hwnd == nil or not is_steam_helper(hwnd) then return false end
-    local backdrop = ffi.new('int[1]', 1)
-    dwmapi.DwmSetWindowAttribute(hwnd, 38, backdrop, 4)
     local off = ffi.new('MochaAccent[1]', {{0, 0, 0, 0}})
     user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, off, ffi.sizeof(off[0])}))
-    local margins = ffi.new('MochaMargins', {0, 0, 0, 0})
-    dwmapi.DwmExtendFrameIntoClientArea(hwnd, margins)
-    local colour = ffi.new('unsigned long[1]', MAIN_CAPTION_COLOUR)
-    return dwmapi.DwmSetWindowAttribute(hwnd, 35, colour, 4) == 0
+    local dark = ffi.new('int[1]', 1)
+    dwmapi.DwmSetWindowAttribute(hwnd, 20, dark, 4)
+    local none = ffi.new('unsigned long[1]', 0xFFFFFFFE)
+    dwmapi.DwmSetWindowAttribute(hwnd, 35, none, 4)
+    local margins = ffi.new('MochaMargins', {-1, -1, -1, -1})
+    local extended = dwmapi.DwmExtendFrameIntoClientArea(hwnd, margins) == 0
+    local backdrop = ffi.new('int[1]', MAIN_BACKDROP)
+    return extended and dwmapi.DwmSetWindowAttribute(hwnd, 38, backdrop, 4) == 0
 end
 
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the
