@@ -53,15 +53,26 @@ async function initialize() {
         try { win.document.documentElement.classList.toggle('mocha-win-active', win.document.hasFocus()); } catch (e) {}
     };
     // Main window: the title bar mod repaints the caption flat on every focus change,
-    // so put the glass caption back right after each one.
+    // so put the glass back right after each one. The page goes clear only once the
+    // backend confirms the glass sheet (html.mocha-main-glass); otherwise it stays solid.
     let cancelMain = () => {};
+    let mainWin = null;
+    const applyMain = async () => {
+        let look = false;
+        try { look = await Millennium.callServerMethod(pluginName, 'apply_main_window_material', {}); }
+        catch (error) { console.error('[mochasteam-material]', error); }
+        // The backend's string comes back JSON-quoted ('"glass"').
+        const glass = typeof look === 'string' && look.replace(/"/g, '') === 'glass';
+        try { mainWin?.document?.documentElement?.classList.toggle('mocha-main-glass', glass); } catch (e) {}
+    };
     const scheduleMain = () => {
         cancelMain();
-        cancelMain = burst(() => call('apply_main_window_material'), [0, 40, 160, 600]);
+        cancelMain = burst(applyMain, [0, 40, 160, 600]);
     };
     const onMainWindow = win => {
         if (!win || watched.has(win)) return;
         watched.add(win);
+        mainWin = win;
         for (const type of ['focus', 'blur']) win.addEventListener(type, () => { markActive(win); scheduleMain(); });
         markActive(win);
         win.document.addEventListener('visibilitychange', scheduleMain);

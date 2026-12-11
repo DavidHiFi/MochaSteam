@@ -252,18 +252,16 @@ html.MillenniumWindow_SteamBrowser .dm2SGcwBwj4- .WCG-2-OYepA- {
     backdrop-filter: none !important;
 }
 
-/* Main window: one solid sheet, like every other app. The plugin paints the title bar
-   exactly #1E1E2E (caption colour, no frost) and the page here is the same colour, so the bar
-   runs straight into the page in front and behind. Glass under a see-through tint never held:
-   Windows shades the title bar differently with focus (rice defect 148).
-   --mocha-main-fill (r, g, b) tunes it; keep it equal to the plugin's title bar colour. */
+/* Main window: solid Mocha base until the add-on confirms the dark glass sheet (blur
+   behind plus Mocha-tinted acrylic) under the title bar and the page, then the page goes
+   clear (html.mocha-main-glass) so one frosted sheet runs from the top edge down, the same
+   in front and behind. The tint is the add-on's main_tint setting.
+   --mocha-main-fill (r, g, b) is the solid colour; keep it equal to the add-on's main_solid. */
 html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image: none !important;
     background-color: rgb(var(--mocha-main-fill, 30, 30, 46)) !important;
 }
-/* In front the add-on puts Windows' frosted glass under bar and page, so the page is clear.
-   Behind other windows both are solid --mocha-main-fill (the add-on's MAIN_REST_COLOUR). */
-html.MillenniumWindow_MainSteamWindow.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL {
+html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL {
     background-color: transparent !important;
 }
 /* Small windows in front: their title bar frost is lighter, so the tint drops to match

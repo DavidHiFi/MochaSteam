@@ -18,8 +18,13 @@ typedef struct { long left; long top; long right; long bottom; } MochaRect;
 int GetWindowRect(void*, MochaRect*);
 int GetWindowTextLengthA(void*);
 void* GetForegroundWindow(void);
+typedef struct { unsigned long flags; int enable; void* region; int transition; } MochaBlurBehind;
+long DwmEnableBlurBehindWindow(void*, const MochaBlurBehind*);
+void* CreateRectRgn(int, int, int, int);
+int DeleteObject(void*);
 ]]
 local user32 = ffi.load('user32')
+local gdi32 = ffi.load('gdi32')
 local kernel32 = ffi.load('kernel32')
 local dwmapi = ffi.load('dwmapi')
 
@@ -117,14 +122,48 @@ function apply_menu_material_at(rect)
     return applied
 end
 
--- Steam's window has a Windows title bar on top of its own page. Only Windows' own
--- backdrop covers both as one sheet, so in front the main window takes the system
--- frosted glass (dark), stretched under the whole window, and the theme leaves the page
--- clear. Behind other windows Windows swaps that glass for flat light grey, so there the
--- caption and page are both solid MAIN_REST_COLOUR (dwmx.css matches it).
+-- Steam's window has a Windows title bar on top of its own page. The house glass sheet
+-- (rice style.md) covers both as one dark frosted sheet, in front and behind: no system
+-- backdrop (type 3 turned the whole window flat light grey), blur-behind on the whole
+-- window, acrylic accent with the Mocha tint, frame stretched under the page, which the
+-- theme leaves clear once this returns 'glass' (html.mocha-main-glass, dwmx.css).
+-- Settings live in %LOCALAPPDATA%\MochaSteam\settings.ini (written with defaults).
 -- The frontend calls this after every focus change.
-local MAIN_BACKDROP = 3 -- DWMWA_SYSTEMBACKDROP_TYPE: 3 = acrylic
-local MAIN_REST_COLOUR = 0x002E1E1E -- COLORREF (0x00BBGGRR) for #1E1E2E
+local SETTINGS_DEFAULTS = {
+    main_glass = 'on',        -- on: dark frosted glass. off: solid main_solid colour
+    main_tint = 'CC2E1E1E',   -- glass tint, AABBGGRR: CC = 80% of Mocha base #1E1E2E
+    main_solid = '2E1E1E',    -- solid colour, BBGGRR (#1E1E2E)
+}
+local SETTINGS_TEXT = [[
+; MochaSteam: Steam main window look. Restart Steam or switch windows to apply.
+; Delete a line (or this file) to get its default back.
+; main_glass: on = dark frosted glass over title bar and page, off = solid colour
+main_glass=on
+; main_tint: glass tint as AABBGGRR hex. AA is strength: 99 lighter, CC default, E6 darker
+main_tint=CC2E1E1E
+; main_solid: colour when main_glass is off, BBGGRR hex
+main_solid=2E1E1E
+]]
+local function read_settings()
+    local s = {}
+    for k, v in pairs(SETTINGS_DEFAULTS) do s[k] = v end
+    local path = (os.getenv('LOCALAPPDATA') or '') .. '\\MochaSteam\\settings.ini'
+    local f = io.open(path, 'r')
+    if not f then
+        pcall(ffi.cdef, 'int CreateDirectoryA(const char*, void*);')
+        kernel32.CreateDirectoryA((os.getenv('LOCALAPPDATA') or '') .. '\\MochaSteam', nil)
+        local out = io.open(path, 'w')
+        if out then out:write(SETTINGS_TEXT); out:close() end
+        return s
+    end
+    for line in f:lines() do
+        local k, v = line:match('^%s*([%w_]+)%s*=%s*([%w]+)%s*$')
+        if k and SETTINGS_DEFAULTS[k] then s[k] = v end
+    end
+    f:close()
+    return s
+end
+local function hex(v, fallback) return tonumber(v or '', 16) or tonumber(fallback, 16) end
 -- Seamless Controls runs inside steam.exe and rewrites every backdrop request from this
 -- process to its own blur-behind (backdrop 0), which frosted the caption over the solid
 -- page. A private copy of dwmapi.dll is not hooked, so the main window's calls go there.
@@ -152,18 +191,31 @@ local dwm_direct = load_direct_dwm()
 function apply_main_window_material()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
     if hwnd == nil or not is_steam_helper(hwnd) then return false end
-    local off = ffi.new('MochaAccent[1]', {{0, 0, 0, 0}})
-    user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, off, ffi.sizeof(off[0])}))
-    local dark = ffi.new('int[1]', 1)
-    dwm_direct.DwmSetWindowAttribute(hwnd, 20, dark, 4)
-    local front = user32.GetForegroundWindow() == hwnd
-    local edge = front and -1 or 0
-    local margins = ffi.new('MochaMargins', {edge, edge, edge, edge})
-    local backdrop = ffi.new('int[1]', front and MAIN_BACKDROP or 1)
-    local caption = ffi.new('unsigned long[1]', front and 0xFFFFFFFE or MAIN_REST_COLOUR)
-    local ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, margins) == 0
-    ok = dwm_direct.DwmSetWindowAttribute(hwnd, 38, backdrop, 4) == 0 and ok
-    return dwm_direct.DwmSetWindowAttribute(hwnd, 35, caption, 4) == 0 and ok
+    local s = read_settings()
+    local glass = s.main_glass ~= 'off'
+    local function accent(state, colour)
+        local a = ffi.new('MochaAccent[1]', {{state, state == 0 and 0 or 2, colour, 0}})
+        return user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, a, ffi.sizeof(a[0])})) ~= 0
+    end
+    local function attr(id, value)
+        return dwm_direct.DwmSetWindowAttribute(hwnd, id, ffi.new('unsigned long[1]', value), 4) == 0
+    end
+    local ok = attr(38, 1) -- no system backdrop: type 3 and 4 draw flat grey here
+    ok = attr(20, 1) and ok -- dark title bar
+    accent(0, 0)
+    -- DWM_BB_ENABLE only, no region: an empty region is undefined and left patches
+    -- of the window unblurred. No region blurs the whole window.
+    local blur = ffi.new('MochaBlurBehind', {glass and 1 or 0, glass and 1 or 0, nil, 0})
+    ok = dwm_direct.DwmEnableBlurBehindWindow(hwnd, blur) == 0 and ok
+    local edge = glass and -1 or 0
+    ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {edge, edge, edge, edge})) == 0 and ok
+    if glass then
+        ok = accent(4, hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)) and ok
+        ok = attr(35, 0xFFFFFFFE) and ok
+        return ok and 'glass' or false
+    end
+    ok = attr(35, hex(s.main_solid, SETTINGS_DEFAULTS.main_solid)) and ok
+    return ok and 'solid' or false
 end
 
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the
