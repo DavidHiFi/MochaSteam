@@ -53,7 +53,7 @@
 ! Demo Tag
 */
 ._3EXklzsbt_QeypOM4_vp1K {
-    padding: 12px calc(var(--banner-top-offset)* sqrt(2));
+    padding: 12px 17px; /* 12px * sqrt(2): sqrt() is not valid in calc(), so the old line was dropped */
     font-size: 22px;
     font-weight: 900;
     letter-spacing: 6px;

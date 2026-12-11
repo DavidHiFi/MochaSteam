@@ -1,4 +1,6 @@
 :root {
-    --st-accent-1: var(--SystemAccentColorLight1-RGB) !important;
-    --st-accent-2: var(--SystemAccentColorDark1-RGB) !important;
+    /* Steam's CEF does not always get Windows' accent variables, so keep the
+       Mocha blue and mauve as the fallback instead of an empty colour. */
+    --st-accent-1: var(--SystemAccentColorLight1-RGB, 137, 180, 250) !important;
+    --st-accent-2: var(--SystemAccentColorDark1-RGB, 203, 166, 247) !important;
 }

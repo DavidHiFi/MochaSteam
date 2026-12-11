@@ -251,10 +251,10 @@ body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n .MCa4RMSvWJwwWjcZP2wTT ._3zQLPuC3M-NPNa1
 /** Button */
 body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n .MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva {
     padding: 6px 12px;
-    background-color: rgb(var(--color-4));
+    background-color: rgb(var(--color-4, var(--st-color-3)));
 }
 body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n .MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva:hover {
-    background-color: rgb(var(--color-4)); /* fill-lock: rest fill, was rgb(var(--st-color-3)) */
+    background-color: rgb(var(--color-4, var(--st-color-3))); /* fill-lock: rest fill, was rgb(var(--st-color-3)) */
 }
 /* Pinned notice chip: keep its text off the edge. */
 body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n ._3sTMvhkGXqBzwhsP2-IA5P ._3k90ug209sE23xAMqcM74s {
