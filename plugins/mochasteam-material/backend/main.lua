@@ -17,6 +17,7 @@ long DwmExtendFrameIntoClientArea(void*, const MochaMargins*);
 typedef struct { long left; long top; long right; long bottom; } MochaRect;
 int GetWindowRect(void*, MochaRect*);
 int GetWindowTextLengthA(void*);
+void* GetForegroundWindow(void);
 ]]
 local user32 = ffi.load('user32')
 local kernel32 = ffi.load('kernel32')
@@ -117,11 +118,13 @@ function apply_menu_material_at(rect)
 end
 
 -- Steam's window has a Windows title bar on top of its own page. Only Windows' own
--- backdrop covers both as one sheet, so the main window takes the system frosted glass
--- (dark), stretched under the whole window, and the theme leaves the page clear.
--- Custom accents and blur-behind left the bar and page on different materials.
--- The frontend calls this after every focus change, so nothing can repaint it.
+-- backdrop covers both as one sheet, so in front the main window takes the system
+-- frosted glass (dark), stretched under the whole window, and the theme leaves the page
+-- clear. Behind other windows Windows swaps that glass for flat light grey, so there the
+-- caption and page are both solid MAIN_REST_COLOUR (dwmx.css matches it).
+-- The frontend calls this after every focus change.
 local MAIN_BACKDROP = 3 -- DWMWA_SYSTEMBACKDROP_TYPE: 3 = acrylic
+local MAIN_REST_COLOUR = 0x002E1E1E -- COLORREF (0x00BBGGRR) for #1E1E2E
 function apply_main_window_material()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
     if hwnd == nil or not is_steam_helper(hwnd) then return false end
@@ -129,12 +132,14 @@ function apply_main_window_material()
     user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, off, ffi.sizeof(off[0])}))
     local dark = ffi.new('int[1]', 1)
     dwmapi.DwmSetWindowAttribute(hwnd, 20, dark, 4)
-    local none = ffi.new('unsigned long[1]', 0xFFFFFFFE)
-    dwmapi.DwmSetWindowAttribute(hwnd, 35, none, 4)
-    local margins = ffi.new('MochaMargins', {-1, -1, -1, -1})
-    local extended = dwmapi.DwmExtendFrameIntoClientArea(hwnd, margins) == 0
-    local backdrop = ffi.new('int[1]', MAIN_BACKDROP)
-    return extended and dwmapi.DwmSetWindowAttribute(hwnd, 38, backdrop, 4) == 0
+    local front = user32.GetForegroundWindow() == hwnd
+    local edge = front and -1 or 0
+    local margins = ffi.new('MochaMargins', {edge, edge, edge, edge})
+    local backdrop = ffi.new('int[1]', front and MAIN_BACKDROP or 1)
+    local caption = ffi.new('unsigned long[1]', front and 0xFFFFFFFE or MAIN_REST_COLOUR)
+    local ok = dwmapi.DwmExtendFrameIntoClientArea(hwnd, margins) == 0
+    ok = dwmapi.DwmSetWindowAttribute(hwnd, 38, backdrop, 4) == 0 and ok
+    return dwmapi.DwmSetWindowAttribute(hwnd, 35, caption, 4) == 0 and ok
 end
 
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the
