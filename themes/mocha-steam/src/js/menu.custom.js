@@ -35,6 +35,15 @@
         pending = requestAnimationFrame(() => { pending = requestAnimationFrame(fit); });
     };
 
+    // Menu open animation (a theme setting, off by default): the option sheet keys its
+    // keyframes on html.mocha-menu-anim, so drop and re-add the class on every showing.
+    const replay = () => {
+        const h = document.documentElement;
+        h.classList.remove("mocha-menu-anim");
+        void h.offsetWidth;
+        h.classList.add("mocha-menu-anim");
+    };
+
     const ro = new ResizeObserver(queueFit);
     const watch = () => {
         const m = document.querySelector(".contextMenu");
@@ -43,6 +52,7 @@
             if (m) ro.observe(m);
             watched = m;
             grown = false;
+            if (m && shown()) replay();
         }
         if (m) queueFit();
     };
@@ -54,6 +64,7 @@
             grown = false;
             return;
         }
+        replay();
         queueFit();
     });
     window.addEventListener("load", watch);

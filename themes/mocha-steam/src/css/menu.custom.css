@@ -39,14 +39,14 @@ body.DesktopUI .PP7LM0Ow1K5qkR8WElLpt::after {
     inset: 0;
     z-index: 10;
     border-radius: inherit;
-    padding: 2px;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)));
+    padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 body.DesktopUI .PP7LM0Ow1K5qkR8WElLpt:hover {
@@ -65,7 +65,7 @@ html.ContextMenuPopup body.DesktopUI .PP7LM0Ow1K5qkR8WElLpt :is(
 ) {
     border: 0 !important;
     border-radius: 10px !important;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
     color: rgb(17, 17, 27) !important;
     box-shadow: none !important;
 }
@@ -92,7 +92,7 @@ html.mocha-acrylic.ContextMenuPopup body.DesktopUI :is(._1n7Wloe5jZ6fSuvV18NNWI,
 }
 html.mocha-acrylic.ContextMenuPopup body.DesktopUI :is(._1n7Wloe5jZ6fSuvV18NNWI, ._1BAKXmqQdWRWmWX9_CbhuY):hover,
 html.mocha-acrylic.ContextMenuPopup body.DesktopUI ._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK {
-    background-color: rgba(49, 50, 68, 0.22);
+    background-color: rgba(49, 50, 68, 0.22); /* fill-lock: rest fill, was rgba(49, 50, 68, 0.5) */
 }
 
 body.DesktopUI :has(._1bGewp3tfzqAF6fVTFFUOz:not([style="display: none;"])) .PP7LM0Ow1K5qkR8WElLpt {
@@ -119,18 +119,16 @@ body.DesktopUI ._1BAKXmqQdWRWmWX9_CbhuY {
     color: rgb(var(--st-text-strong, 205, 214, 244));
     background-color: rgba(49, 50, 68, 0.6);
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9);
+    transition: background-color 0.15s ease-out;
 }
-/* Hover and selected never change the fill: the rest fill stays and the 2px
-   blue to mauve ring (hover-rings.css, ::after) is the only cue. A selected
-   item holds the ring on. When merging upstream SpaceTheme menu changes,
-   re-apply this edge-only treatment. */
 body.DesktopUI ._1n7Wloe5jZ6fSuvV18NNWI:hover,
-body.DesktopUI ._1BAKXmqQdWRWmWX9_CbhuY:hover,
+body.DesktopUI ._1BAKXmqQdWRWmWX9_CbhuY:hover {
+    color: rgb(var(--st-text-strong, 205, 214, 244));
+    background-color: rgba(49, 50, 68, 0.6); /* fill-lock: rest fill, was rgba(49, 50, 68, 0.85) */
+}
 body.DesktopUI ._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK {
     color: rgb(var(--st-text-strong, 205, 214, 244));
-}
-body.DesktopUI ._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK::after {
-    opacity: 1;
+    background: rgba(49, 50, 68, 0.6); /* fill-lock: rest fill, was rgba(49, 50, 68, 0.85) */
 }
 
 
@@ -153,7 +151,7 @@ body.DesktopUI .WUOrULWKkGLl3ZUQdDXg8.WUOrULWKkGLl3ZUQdDXg8+._1n7Wloe5jZ6fSuvV18
 body.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl._1n7Wloe5jZ6fSuvV18NNWI {
     min-width: 146px;
     font-weight: 700;
-    color: #fff;
+    color: rgb(205, 214, 244);
     background: unset;
 }
 
@@ -163,7 +161,7 @@ body.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl._1n7Wloe5jZ6fSuvV18NNWI:has(.SVGIcon_Downl
 
 body.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl._1n7Wloe5jZ6fSuvV18NNWI:has(.SVGIcon_Download):hover {
     background: none;
-    background-color: rgb(var(--st-blue-hover));
+    background-color: rgb(var(--st-blue)); /* fill-lock: rest fill, was rgb(var(--st-blue-hover)) */
 }
 
 body.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl._1n7Wloe5jZ6fSuvV18NNWI:has(.SVGIcon_Play) {
@@ -172,7 +170,7 @@ body.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl._1n7Wloe5jZ6fSuvV18NNWI:has(.SVGIcon_Play)
 
 body.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl._1n7Wloe5jZ6fSuvV18NNWI:has(.SVGIcon_Play):hover {
     background: none;
-    background-color: rgb(var(--st-green-hover));
+    background-color: rgb(var(--st-green)); /* fill-lock: rest fill, was rgb(var(--st-green-hover)) */
 }
 
 body.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl._1n7Wloe5jZ6fSuvV18NNWI:has(.SVGIcon_Trash) {
@@ -181,7 +179,7 @@ body.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl._1n7Wloe5jZ6fSuvV18NNWI:has(.SVGIcon_Trash
 
 body.DesktopUI .Z5iAXBkRFGnwpXsO8ANTl._1n7Wloe5jZ6fSuvV18NNWI:has(.SVGIcon_Trash):hover {
     background: none;
-    background-color: rgb(var(--st-red-hover));
+    background-color: rgb(var(--st-red)); /* fill-lock: rest fill, was rgb(var(--st-red-hover)) */
 }
 
 
@@ -256,7 +254,7 @@ body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n .MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2
     background-color: rgb(var(--color-4));
 }
 body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n .MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva:hover {
-    background-color: rgb(var(--st-color-3));
+    background-color: rgb(var(--color-4)); /* fill-lock: rest fill, was rgb(var(--st-color-3)) */
 }
 /* Pinned notice chip: keep its text off the edge. */
 body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n ._3sTMvhkGXqBzwhsP2-IA5P ._3k90ug209sE23xAMqcM74s {
@@ -274,12 +272,12 @@ body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n .MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 2px;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)));
+    padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n .MCa4RMSvWJwwWjcZP2wTT ._1oERP7bVictkby2hP4BBva:hover::after {
@@ -312,7 +310,7 @@ body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n ._3sTMvhkGXqBzwhsP2-IA5P :is(.QFW0BtI4l7
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9);
 }
 body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n ._3sTMvhkGXqBzwhsP2-IA5P :is(.QFW0BtI4l77AFmv1xLAkx, ._3B8wRA4H7e_oSksYNqpSPv, ._2NdiftmP-B3C4LPWnNGTCB, ._25gii5r23MmAqXvLZj24tK, ._3k90ug209sE23xAMqcM74s):hover {
-    background-color: rgb(var(--st-color-2));
+    background-color: rgb(var(--st-color-4)); /* fill-lock: rest fill, was rgb(var(--st-color-2)) */
 }
 
 body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n ._3sTMvhkGXqBzwhsP2-IA5P ._3zfQA8bEKpisPtsyT4SovP:hover {
@@ -478,16 +476,16 @@ html.mocha-acrylic.ContextMenuPopup .DialogDropDownMenu:not(#a):not(#b) .DialogD
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.55) !important;
 }
 html.ContextMenuPopup .DialogDropDownMenu:not(#a):not(#b) .DialogDropDownMenu_Item:is(:hover, :focus, .gpfocus) {
-    color: #ffffff !important;
-    background: rgba(49, 50, 68, 0.85) !important;
+    color: rgb(205, 214, 244) !important;
+    background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.85) !important */
     outline: none !important;
 }
 html.mocha-acrylic.ContextMenuPopup .DialogDropDownMenu:not(#a):not(#b) .DialogDropDownMenu_Item:is(:hover, :focus, .gpfocus) {
-    background: rgba(49, 50, 68, 0.5) !important;
+    background: rgba(49, 50, 68, 0.22) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.5) !important */
 }
 /* The current choice (Steam marks it aria-selected): the selected box. */
 html.ContextMenuPopup .DialogDropDownMenu:not(#a):not(#b) .DialogDropDownMenu_Item[aria-selected="true"] {
-    color: #ffffff !important;
+    color: rgb(205, 214, 244) !important;
     font-weight: 600;
     background: linear-gradient(135deg, rgba(137, 180, 250, 0.24), rgba(203, 166, 247, 0.24)) !important;
     box-shadow: inset 0 0 0 2px rgba(137, 180, 250, 0.6) !important;

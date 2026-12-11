@@ -187,5 +187,5 @@ body.QsvsRVwbsApgKt1MhM0fz.DesktopUI {
     filter: none;
 }
 .fi6UDkxJq66MLo2z9wabQ .vCykYvbW9JAoUuOZK3L8M .BoygotvcKo4DC4dSix8G3:hover {
-    background-color: rgb(var(--st-red));
+    background-color: rgb(var(--st-color-1)); /* fill-lock: rest fill, was rgb(var(--st-red)) */
 }

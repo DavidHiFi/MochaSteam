@@ -1,0 +1,9 @@
+/* Menu open animation: slide. menu.custom.js re-adds html.mocha-menu-anim each time the menu shows. */
+@keyframes mocha-menu-slide { from { transform: translateY(-10px); } to { transform: none; } }
+html.mocha-menu-anim .contextMenu {
+    animation: mocha-menu-slide var(--mocha-open-ms, 160ms) cubic-bezier(.2, .8, .2, 1) both;
+    transform-origin: top left;
+}
+@media (prefers-reduced-motion: reduce) {
+    html.mocha-menu-anim .contextMenu { animation: none; }
+}

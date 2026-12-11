@@ -1,3 +1,10 @@
-.game_bg.application .middle_page {
-    flex-direction: unset !important;
+/* Info sidebar on the left: Steam floats the info column (.rightcol) to the right. */
+.game_bg.application .page_content.middle_page > .rightcol.game_meta_data {
+    float: left !important;
+    margin-left: 0 !important;
+    margin-right: 16px !important;
+}
+
+.game_bg.application .page_content.middle_page > .leftcol.game_description_column {
+    float: right !important;
 }

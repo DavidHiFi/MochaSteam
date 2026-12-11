@@ -84,7 +84,7 @@
     margin: 0;
     padding: 6px 12px;
     font-weight: 700;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -267,20 +267,20 @@
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:hover {
     background: unset;
-    background-color: rgb(var(--st-blue-hover));
+    background-color: rgb(var(--st-blue)); /* fill-lock: rest fill, was rgb(var(--st-blue-hover)) */
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Play) {
     background-color: rgb(var(--st-green));
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Play):hover {
     background: none !important;
-    background-color: rgb(var(--st-green-hover)) !important;
+    background-color: rgb(var(--st-green)) !important; /* fill-lock: rest fill, was rgb(var(--st-green-hover)) !important */
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Trash) {
     background-color: rgb(var(--st-red));
 }
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX:has(.SVGIcon_Trash):hover {
-    background-color: rgb(var(--st-red-hover));
+    background-color: rgb(var(--st-red)); /* fill-lock: rest fill, was rgb(var(--st-red-hover)) */
 }
 
 ._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX svg {
@@ -313,20 +313,20 @@
 }
 ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi:hover {
     background: unset;
-    background-color: rgb(var(--st-blue-hover));
+    background-color: rgb(var(--st-blue)); /* fill-lock: rest fill, was rgb(var(--st-blue-hover)) */
 }
 ._1FnJ6dPuknQFQ2RTpKTI16:has(.SVGIcon_Play) ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi {
     background: none;
     background-color: rgb(var(--st-green));
 }
 ._1FnJ6dPuknQFQ2RTpKTI16:has(.SVGIcon_Play) ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi:hover {
-    background-color: rgb(var(--st-green-hover));
+    background-color: rgb(var(--st-green)); /* fill-lock: rest fill, was rgb(var(--st-green-hover)) */
 }
 ._1FnJ6dPuknQFQ2RTpKTI16:has(.SVGIcon_Trash) ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi {
     background-color: rgb(var(--st-red));
 }
 ._1FnJ6dPuknQFQ2RTpKTI16:has(.SVGIcon_Trash) ._2AzIX5kl9k6JnxLfR5H4kX._2q-gZ3XJzlvSGHSF-GvSmi:hover {
-    background-color: rgb(var(--st-red-hover));
+    background-color: rgb(var(--st-red)); /* fill-lock: rest fill, was rgb(var(--st-red-hover)) */
 }
 
 
@@ -338,7 +338,7 @@
 }
 
 ._25YVDTaClw6Y2COPsU0UaV ._1FnTqlsi2_-TJf1d5apoS6 {
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
 }
 
 
@@ -356,7 +356,7 @@
     background-color: rgb(var(--st-color-1));
 }
 .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-:hover {
-    background-color: rgb(var(--st-color-3));
+    background-color: rgb(var(--st-color-1)); /* fill-lock: rest fill, was rgb(var(--st-color-3)) */
 }
 
 
@@ -453,7 +453,7 @@
     background-color: rgb(var(--st-color-4));
 }
 .DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ:hover {
-    background-color: rgb(var(--st-color-3));
+    background-color: rgb(var(--st-color-4)); /* fill-lock: rest fill, was rgb(var(--st-color-3)) */
 }
 
 ._1bIMOmWaxKrMdVMWU21ku {
@@ -538,7 +538,7 @@
 ._1kCN0pAntrcGCSmcc-vYdk:not(.Z3L6KGVxi4ZjGUzbYUjBC):hover {
     color: rgb(var(--st-accent-2)) !important;
     background: none;
-    background-color: rgba(var(--st-accent-1), .2);
+    background-color: rgba(var(--st-accent-1), .2); /* fill-lock: rest fill, was rgba(var(--st-accent-1), .2) */
 }
 
 ._1kCN0pAntrcGCSmcc-vYdk span {
@@ -785,7 +785,7 @@
     box-shadow: unset;
 }
 .UVeN0kaD3zv1feMj_mMw5 .UVeN0kaD3zv1feMj_mMw5:hover {
-    background-color: rgb(var(--st-color-3));
+    background-color: rgb(var(--st-color-3)); /* fill-lock: rest fill, was rgb(var(--st-color-3)) */
 }
 /* Featured update card (2026-12-03): was stock Steam blue with no edge. Now a
    faint Mocha blue over mantle, the house edge, and the blue to mauve ring. */
@@ -799,14 +799,14 @@
     content: "";
     position: absolute;
     inset: 0;
-    padding: 2px;
+    padding: var(--mocha-edge-w, 2px);
     border-radius: inherit;
-    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 150ms ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 .UVeN0kaD3zv1feMj_mMw5._39Zk32AvV5cr6g-83IVRVS:hover {
@@ -1454,14 +1454,14 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     position: absolute !important;
     inset: 0 !important;
     z-index: 3 !important;
-    padding: 2px !important;
+    padding: var(--mocha-edge-w, 2px) !important;
     border-radius: inherit !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
     -webkit-mask-composite: xor !important;
     mask-composite: exclude !important;
     opacity: 0 !important;
-    transition: opacity .15s !important;
+    transition: opacity var(--mocha-hover-ms, 150ms) !important;
     pointer-events: none !important;
 }
 :is(._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX,
@@ -1470,7 +1470,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     .lO1IF132jJ1gc9yz2HYvV ._3qDWQGB0rtwM3qpXTb11Q-,
     .DY4_wSF8h9T5o46hO5I9V ._1b6LYWVijW-9E4YV0keDWZ,
     ._1kCN0pAntrcGCSmcc-vYdk):not(#a):not(#b):hover {
-    background: rgba(17, 17, 27, .85) !important;
+    background: rgba(30, 30, 46, .72) !important; /* fill-lock: rest fill, was rgba(17, 17, 27, .85) !important */
     color: rgb(205, 214, 244) !important;
 }
 :is(._3ydigb6zZAjJ0JCDgHwSYA._2AzIX5kl9k6JnxLfR5H4kX,
@@ -1626,14 +1626,14 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     position: absolute !important;
     inset: 0 !important;
     z-index: 3 !important;
-    padding: 2px !important;
+    padding: var(--mocha-edge-w, 2px) !important;
     border-radius: inherit !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
     -webkit-mask-composite: xor !important;
     mask-composite: exclude !important;
     opacity: 0 !important;
-    transition: opacity .15s !important;
+    transition: opacity var(--mocha-hover-ms, 150ms) !important;
     pointer-events: none !important;
 }
 :is(._3QS6OBHpvI5bXsSQA2zQuW.CommunityItem,
@@ -1643,7 +1643,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     ._39ZurKJQex6v69aXzvc_nj.FetchMoreContainer,
     ._2ohOQgahhMYnIEfAQmv9B8.AlertButton,
     ._1GfHtX6GRZ_5BukahmkQp4.Control):not(#a):not(#b):hover {
-    background: rgba(17, 17, 27, .85) !important;
+    /* fill-lock: background: rgba(17, 17, 27, .85) !important */
     color: rgb(205, 214, 244) !important;
 }
 :is(._3QS6OBHpvI5bXsSQA2zQuW.CommunityItem,
@@ -1683,19 +1683,21 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     position: absolute !important;
     inset: 0 !important;
     z-index: 3 !important;
-    padding: 2px !important;
+    padding: var(--mocha-edge-w, 2px) !important;
     border-radius: inherit !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
     -webkit-mask-composite: xor !important;
     mask-composite: exclude !important;
     opacity: 0 !important;
-    transition: opacity .15s !important;
+    transition: opacity var(--mocha-hover-ms, 150ms) !important;
     pointer-events: none !important;
 }
 ._1J21tLst5SEhBPkVRT53UV:not(#a):not(#b):hover > div {
-    background: rgba(17, 17, 27, .85) !important;
+    background: rgba(30, 30, 46, .58) !important; /* fill-lock: rest fill, was rgba(17, 17, 27, .85) !important */
 }
+/* Stock doubles the brightness of the whole pill on hover */
+._1J21tLst5SEhBPkVRT53UV:not(#a):not(#b):hover { filter: none !important; }
 ._1J21tLst5SEhBPkVRT53UV:not(#a):not(#b):hover > div::after { opacity: 1 !important; }
 
 /* The sticky play bar sat at z-index 2, so pills and text below it with their
@@ -1799,7 +1801,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     background: rgb(24, 24, 37) !important;
 }
 ._2YzOLNBx6TonKU0Zmp20l4.ProgressBar > ._1u7tlq5OcUVR8p7-ic_ZVw:not(#a):not(#b) {
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
     border-radius: 8px !important;
 }
 /* Controller row: the icon no longer sits 12px further in than the text. */
@@ -1831,7 +1833,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     transition: background-color .15s !important;
 }
 .S2Fu9HxHCA5MaCLGrN2ib .UVeN0kaD3zv1feMj_mMw5.Event:not(#a):not(#b):not(#c):hover {
-    background: rgba(17, 17, 27, .8) !important;
+    background: rgba(24, 24, 37, .6) !important; /* fill-lock: rest fill, was rgba(17, 17, 27, .8) !important */
 }
 /* The news block inside an item carries the same Event class: it is content,
    not a second card. */
@@ -1861,7 +1863,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
 }
 ._5uvIN6jXDXzzck59F-nhv .YFAtL5H6txGXk5T_IhpUF ._1JlC29Ic6L-QvL-39X_d-X.PostTextEntryArea:not(#a):not(#b):not(#c):hover {
     background: linear-gradient(rgb(24, 24, 37), rgb(24, 24, 37)) padding-box,
-                linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+                linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) border-box !important;
 }
 ._5uvIN6jXDXzzck59F-nhv .YFAtL5H6txGXk5T_IhpUF ._1JlC29Ic6L-QvL-39X_d-X.PostTextEntryArea:not(#a):not(#b):not(#c):focus {
     outline: none !important;
@@ -1924,7 +1926,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     transition: background-color .15s, color .15s !important;
 }
 ._3Cdin80d-hVsakHUZboheb.AppDetailsButton:not(#a):not(#b):not(#c):hover {
-    background: rgba(17, 17, 27, .85) !important;
+    background: rgba(30, 30, 46, .72) !important; /* fill-lock: rest fill, was rgba(17, 17, 27, .85) !important */
     color: rgb(205, 214, 244) !important;
 }
 
@@ -1964,14 +1966,14 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
     position: absolute !important;
     inset: 0 !important;
     z-index: 3 !important;
-    padding: 2px !important;
+    padding: var(--mocha-edge-w, 2px) !important;
     border-radius: inherit !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
     -webkit-mask-composite: xor !important;
     mask-composite: exclude !important;
     opacity: 0 !important;
-    transition: opacity .15s !important;
+    transition: opacity var(--mocha-hover-ms, 150ms) !important;
     pointer-events: none !important;
 }
 :is(._2r4TK4BAuU-J4FuF_O7v_5.AppDetailsSection:not(._3-V8vjmrwuJM6Ws3tsjFJj),
@@ -2019,7 +2021,7 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
    (.Unlocked), stock blue rgb(26,159,255) over our gradient. Same ring
    gradient as the rest of the theme. */
 ._2YzOLNBx6TonKU0Zmp20l4.ProgressBar ._2YzOLNBx6TonKU0Zmp20l4.Unlocked:not(#a):not(#b) {
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
     border-radius: 8px !important;
 }
 /* News labels: "Major update" was Steam blue rgb(40,156,255) and the other

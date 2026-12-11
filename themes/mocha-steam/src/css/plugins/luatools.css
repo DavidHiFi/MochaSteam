@@ -54,8 +54,8 @@ i:is(.fa-brands, .fab) {
     inset: -2px;
     z-index: 5;
     border-radius: var(--st-border-radius, 16px);
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -147,8 +147,8 @@ i:is(.fa-brands, .fab) {
 }
 .luatools-api-item[style*="pointer"]:hover,
 :is(.luatools-overlay, .luatools-settings-overlay, .luatools-loadedapps-overlay, .luatools-alert-overlay, .luatools-confirm-overlay) a:not(.luatools-btn):hover {
-    background: rgba(49, 50, 68, 0.75) !important;
-    color: rgb(255, 255, 255) !important;
+    background: transparent !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.75) !important */
+    color: rgb(17, 17, 27) !important;
 }
 
 /*
@@ -166,18 +166,18 @@ i:is(.fa-brands, .fab) {
     transition: background-color 0.15s ease-out !important;
 }
 .luatools-btn:hover:not([data-disabled="1"]) {
-    background: rgb(49, 50, 68) !important;
-    color: rgb(255, 255, 255) !important;
+    background: rgb(49, 50, 68) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
+    color: rgb(17, 17, 27) !important;
     transform: none !important;
     box-shadow: none !important;
 }
 .luatools-btn.primary {
     border-color: transparent !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     color: rgb(17, 17, 27) !important;
 }
 .luatools-btn.primary:hover:not([data-disabled="1"]) {
-    background: linear-gradient(135deg, rgb(160, 196, 252), rgb(214, 186, 249)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important; /* fill-lock: rest fill, was linear-gradient(135deg, rgb(160, 196, 252), rgb(214, 186, 249)) !important */
     color: rgb(17, 17, 27) !important;
 }
 .luatools-btn[data-disabled="1"] {
@@ -193,14 +193,14 @@ i:is(.fa-brands, .fab) {
     inset: -2px;
     z-index: 2;
     border-radius: 12px;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 .luatools-api-item[style*="pointer"]:hover::after,
@@ -247,7 +247,7 @@ i:is(.fa-brands, .fab) {
 }
 input:checked + .luatools-slider {
     border-color: transparent !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
 }
 input:checked + .luatools-slider:before {
     background-color: rgb(17, 17, 27) !important;
@@ -265,7 +265,7 @@ input:checked + .luatools-slider:before {
 }
 .luatools-progress-bar {
     border-radius: 999px !important;
-    background: linear-gradient(90deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(90deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     box-shadow: none !important;
 }
 .luatools-progress-info,
@@ -297,7 +297,7 @@ button.luatools-header-button::before {
     content: "" !important;
     position: absolute !important;
     inset: 6px !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     -webkit-mask: url("data:image/png;base64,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") center / contain no-repeat !important;
     mask: url("data:image/png;base64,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") center / contain no-repeat !important;
     filter: drop-shadow(0 0 0 rgba(203, 166, 247, 0)) !important;
@@ -305,7 +305,7 @@ button.luatools-header-button::before {
     pointer-events: none !important;
 }
 button.luatools-header-button:hover {
-    background: rgba(49, 50, 68, 0.85) !important;
+    background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.85) !important */
     box-shadow: inset 0 0 0 2px rgba(88, 91, 112, 0.9), 0 4px 14px -6px rgba(203, 166, 247, 0.6) !important;
     transform: none !important;
 }
@@ -340,7 +340,7 @@ button.luatools-header-button svg {
 }
 .apphub_OtherSiteInfo a.luatools-button:hover,
 .apphub_OtherSiteInfo a.luatools-restart-button:hover {
-    background: rgba(203, 166, 247, 0.3) !important;
+    background: rgba(203, 166, 247, 0.16) !important; /* fill-lock: rest fill, was rgba(203, 166, 247, 0.3) !important */
 }
 
 /*
@@ -387,7 +387,7 @@ button.luatools-header-button svg {
     transition: color 0.15s ease-out !important;
 }
 :is(.luatools-overlay, .luatools-settings-overlay, .luatools-loadedapps-overlay) > div > div:first-child a:hover {
-    background: linear-gradient(135deg, rgba(137, 180, 250, 0.28), rgba(203, 166, 247, 0.28)), rgba(30, 30, 46, 0.7) !important;
+    background: linear-gradient(135deg, rgba(137, 180, 250, 0.14), rgba(203, 166, 247, 0.14)), rgba(30, 30, 46, 0.6) !important; /* fill-lock: rest fill, was linear-gradient(135deg, rgba(137, 180, 250, 0.28), rgba(203, 166, 247, 0.28)), rgba(30, 30, 46, 0.7) !important */
 }
 :is(.luatools-overlay, .luatools-settings-overlay, .luatools-loadedapps-overlay) > div > div:first-child a:hover i {
     color: rgb(203, 166, 247) !important;
@@ -401,7 +401,7 @@ button.luatools-header-button svg {
     border-color: rgba(88, 91, 112, 0.9) !important;
 }
 :is(.luatools-overlay, .luatools-settings-overlay, .luatools-loadedapps-overlay) > div > div:not(:first-child) a:not(.luatools-btn):hover {
-    background: linear-gradient(135deg, rgba(137, 180, 250, 0.22), rgba(203, 166, 247, 0.22)), rgba(30, 30, 46, 0.65) !important;
+    background: linear-gradient(135deg, rgba(137, 180, 250, 0.1), rgba(203, 166, 247, 0.1)), rgba(30, 30, 46, 0.55) !important; /* fill-lock: rest fill, was linear-gradient(135deg, rgba(137, 180, 250, 0.22), rgba(203, 166, 247, 0.22)), rgba(30, 30, 46, 0.65) !important */
 }
 :is(.luatools-overlay, .luatools-settings-overlay, .luatools-loadedapps-overlay) > div > div:not(:first-child) a:not(.luatools-btn) i {
     color: rgb(137, 180, 250) !important;

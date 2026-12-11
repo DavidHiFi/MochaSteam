@@ -43,7 +43,7 @@
     --st-edge-strong: rgb(69, 71, 90);
     /* Hover ring: blue #89b4fa to mauve #cba6f7 gradient border, applied by a
        1px mask-composite ::after ring in hover-rings.css on every hoverable. */
-    --st-ring: linear-gradient(135deg, #89b4fa, #cba6f7);
+    --st-ring: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
 }
 
 
@@ -132,9 +132,13 @@ body ._2ohOQgahhMYnIEfAQmv9B8 {
 }
 
 /* Hover popup over a game cover (playtime / screenshot card): opaque Mocha with
-   the house edge. No frost, so nothing behind it has to be painted dark. */
+   the house edge. No frost, so nothing behind it has to be painted dark.
+   2026-12-10: libHome.css also gave it a 3px lighter border, which sat outside
+   the 2px house edge and read as fill sticking out past the edge. The inset
+   edge is now the card's only outline. */
 body ._2sGn0cBsD44TjnUIh-lx9d {
     overflow: hidden;
+    border: none !important;
     border-radius: var(--st-border-radius) !important;
     background-color: #181825 !important;
     -webkit-backdrop-filter: none !important;
@@ -153,6 +157,14 @@ body ._2sGn0cBsD44TjnUIh-lx9d .Yts2cS2BIbHJoh5UorpDq {
    opacity; pinning it to 1 left tooltips and hover cards stuck on screen.
    The old "solid grid while a pop-up is up" rules are gone too: they turned the
    whole game grid dark every time the hover card appeared. */
+/* 2026-12-10: while it measures the card, Steam flips this outer layer's inline
+   display between flex and block two or three times. Each flip restarted the
+   wrapper's fade on screen, so the card flashed in, vanished and came back.
+   Holding it at block keeps the layout still and the fade runs once. Steam
+   removes the node to hide it, so this never keeps a card up. */
+body ._2_lmTz0tA4NOSle5WaO1PZ {
+    display: block !important;
+}
 
 
 
@@ -173,7 +185,7 @@ body ._2sGn0cBsD44TjnUIh-lx9d .Yts2cS2BIbHJoh5UorpDq {
     border: 5px solid transparent !important;
     background-clip: content-box !important;
     background-color: rgb(var(--st-accent-1)) !important;
-    background-image: linear-gradient(180deg, #89b4fa, #cba6f7) !important;
+    background-image: linear-gradient(180deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
 }
   
 *::-webkit-scrollbar-thumb:hover {
@@ -319,4 +331,29 @@ body :not(:has(ul>li))>a[href]:not(:has(> *), .whiteLink) {
 }
 body :not(:has(ul>li))>a[href]:not(:has(> *)):hover {
     color: rgb(var(--st-blue-hover)) !important;
+}
+
+
+/*
+! Audit 2026-12-11: state never changes the fill, and nothing goes pure white
+& These hold the rest look in every state for controls whose old hover fill
+& was removed, so Steam's own light hover fill can't show through.
+*/
+._3cykd-VfN_xBxf3Qxriccm :is(._2Szzh5sKyGgnLUR870zbDE, ._1TdaAqMFadi0UTqilrkelR):is(:hover, .gpfocus, :focus-visible, :active) {
+    color: rgb(205, 214, 244) !important;
+}
+:is(.bACIuqv-b_9TztCczFK19.EmoticonButton, ._2JSyABqFEh-v_dwaTnBydR.PostButton, ._39ZurKJQex6v69aXzvc_nj.FetchMoreContainer,
+    ._2ohOQgahhMYnIEfAQmv9B8.AlertButton, ._1GfHtX6GRZ_5BukahmkQp4.Control):not(#a):not(#b):is(:hover, .gpfocus, :focus-visible, :active) {
+    background: rgba(30, 30, 46, .72) !important;
+}
+/* Store and Community tabs match the other nav pills */
+._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76 ._2Lu3d-5qLmW4i19ysTt2jT._7AlhCx3XGzBeIrQaCneUD > ._19axKcqYRuaJ8vdYKYmtTQ {
+    border-radius: var(--st-border-radius, 16px) !important;
+}
+._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76 ._2Lu3d-5qLmW4i19ysTt2jT._7AlhCx3XGzBeIrQaCneUD:is(:hover, ._1gqEjB5QsKT_NftD1dEsdZ) > ._19axKcqYRuaJ8vdYKYmtTQ:not(#a) {
+    background-color: transparent !important;
+}
+/* Avatar motion was 340 ms; the house speed is 150 ms */
+.avatarHolder, .avatarHolder * {
+    transition-duration: var(--mocha-hover-ms, 150ms) !important;
 }

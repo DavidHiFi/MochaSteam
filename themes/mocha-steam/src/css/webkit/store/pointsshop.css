@@ -108,11 +108,11 @@
     padding: 0;
     text-align: center;
     line-height: 30px;
-    color: #9c9c9c;
+    color: rgb(166, 173, 200);
 }
 #points_shop_root ._1TznBfOuD_2xPpXIWUDeW6 ._3RDAb3BHcPamYwkrsBsOiL ._1B_k-wp3lqSLARvY8-5-EX ._1Y8hK5A-ASv-Y5SGGb5Em5:hover .BVtL0_ttO-7ESEyO67g3w {
-    color: #fff;
-    background-color: rgb(var(--st-color-2));
+    color: rgb(205, 214, 244);
+    background-color: transparent; /* fill-lock: rest fill, was rgb(var(--st-color-2)) */
 }
 
 /* Last Title */
@@ -127,10 +127,10 @@
     text-transform: none;
     line-height: 30px;
     -webkit-font-smoothing: antialiased;
-    color: #9c9c9c;
+    color: rgb(166, 173, 200);
 }
 ._1Y8hK5A-ASv-Y5SGGb5Em5:not(.padding-bottom-none) .BVtL0_ttO-7ESEyO67g3w::before:hover {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -170,12 +170,21 @@
     padding: 6px 12px;
     font-weight: 500;
     border-radius: var(--st-border-radius);
-    color: #9c9c9c;
+    color: rgb(166, 173, 200);
 }
 #points_shop_root ._1TznBfOuD_2xPpXIWUDeW6 ._3RDAb3BHcPamYwkrsBsOiL ._1B_k-wp3lqSLARvY8-5-EX ._1Y8hK5A-ASv-Y5SGGb5Em5 ._2mFH5j7jjyfKD6D14nhTB5:hover ._2CstpDQdKu0LihYIhSlbsq {
-    color: #fff;
-    background-color: rgb(var(--st-color-2));
+    color: rgb(205, 214, 244);
+    background-color: transparent; /* fill-lock: rest fill, was rgb(var(--st-color-2)) */
 }
+/* Nav menu rows: the 2px blue-to-mauve edge shows hover (audit 2026-12-11) */
+#points_shop_root ._1Y8hK5A-ASv-Y5SGGb5Em5 ._2mFH5j7jjyfKD6D14nhTB5 ._2CstpDQdKu0LihYIhSlbsq { position: relative; }
+#points_shop_root ._1Y8hK5A-ASv-Y5SGGb5Em5 ._2mFH5j7jjyfKD6D14nhTB5 ._2CstpDQdKu0LihYIhSlbsq::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor;
+    opacity: 0; transition: opacity var(--mocha-hover-ms, 150ms) ease-out; pointer-events: none;
+}
+#points_shop_root ._1Y8hK5A-ASv-Y5SGGb5Em5 ._2mFH5j7jjyfKD6D14nhTB5:hover ._2CstpDQdKu0LihYIhSlbsq::after { opacity: 1; }
 
 
 

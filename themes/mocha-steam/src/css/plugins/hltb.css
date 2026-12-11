@@ -43,7 +43,7 @@
 #hltb-for-millennium .hltb-info ul li .hltb-details-btn::after {
     content: "\f4ab";
     font-size: 18px;
-    color: #fff;
+    color: rgb(205, 214, 244);
     font-family: FluentSystemIcons-Filled !important;
     font-style: normal;
     font-weight: normal !important;

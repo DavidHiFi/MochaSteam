@@ -701,6 +701,15 @@ const saveSidebarWidth = (body, width) => {
 // the page changes. Width stays where the owner left it.
 (() => {
     if (document.title !== 'Extensions') return;
+    // 2026-12-10: extendium-manager.css keys off these two classes instead of
+    // :has() checks. The sheet also loads in the library page, where
+    // .DialogBody:has(> .header) made every change cost about 250ms more and
+    // stalled the game hover card's fade.
+    document.documentElement.classList.add('mocha-ext-mgr');
+    const markSettings = () => document.querySelectorAll('.DialogBody').forEach(b =>
+        b.classList.toggle('mocha-ext-settings', !!b.querySelector(':scope > .header')));
+    new MutationObserver(markSettings).observe(document.body, { childList: true, subtree: true });
+    markSettings();
     const W = window.SteamClient && SteamClient.Window;
     if (!W || typeof W.ResizeTo !== 'function') return;
 

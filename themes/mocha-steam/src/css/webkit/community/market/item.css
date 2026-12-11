@@ -88,7 +88,7 @@
 }
 
 .market_listing_iteminfo .ja5o2GZTopxfGJArsZgFh ._3AocqvUfA7f6sPEQVWiDCC .R1W-zMFN4WGw9JK48Yqez .f6hU22EA7Z8peFWZVBJU {
-    color: #fff !important;
+    color: rgb(205, 214, 244) !important;
 }
 
 /*^ Game */
@@ -203,7 +203,7 @@
     margin-top: auto;
     padding: 0;
     text-transform: uppercase;
-    color: #fff !important;
+    color: rgb(17, 17, 27) !important;
     background: unset;
     background-color: rgb(var(--st-green));
 }

@@ -32,7 +32,7 @@ body button.DialogButton {
 [class^="btn_green_"],
 ._5b8C30zCFXs- {
     padding: 0 !important;
-    color: #fff !important;
+    color: rgb(17, 17, 27) !important;
     text-shadow: unset !important;
     border-radius: var(--st-border-radius) !important;
     background: unset !important;
@@ -42,7 +42,7 @@ body button.DialogButton {
 [class^="btn_green_"]:hover,
 ._5b8C30zCFXs-:hover {
     background: unset !important;
-    background-color: rgb(var(--st-green-hover)) !important;
+    background-color: rgb(var(--st-green)) !important; /* fill-lock: rest fill, was rgb(var(--st-green-hover)) !important */
 }
 .btn_green_steamui span,
 [class^="btn_green_"] span,
@@ -54,7 +54,7 @@ body button.DialogButton {
 
 .btn_blue_steamui {
     padding: 0 !important;
-    color: #fff !important;
+    color: rgb(17, 17, 27) !important;
     text-shadow: unset !important;
     border-radius: var(--st-border-radius) !important;
     background: unset !important;
@@ -62,7 +62,7 @@ body button.DialogButton {
 }
 .btn_blue_steamui:hover {
     background: unset !important;
-    background-color: rgb(var(--st-blue-hover)) !important;
+    background-color: rgb(var(--st-blue)) !important; /* fill-lock: rest fill, was rgb(var(--st-blue-hover)) !important */
 }
 .btn_blue_steamui span {
     background: unset !important;
@@ -75,43 +75,24 @@ body button.DialogButton::after {
 }
 
 
-/*
-& Dialog buttons (Catppuccin Mocha). Steam paints every DialogButton #3d4450
-& with #dfe3e6 text and zero padding, sized to its text, so the 16px rounded
-& ends cut into the label ("Manage Games", "Relaunch Steam"). Buttons now carry
-& their own inline padding, never wrap, and use Mocha surface0 with a hairline
-& edge; Primary uses Mocha blue with crust text.
-& Hover edge: Steam already owns ::before/::after here, so the blue->mauve
-& hover ring goes through a transparent 1px border + border-box gradient
-& layer instead of the ::after mask ring. Text shifts nothing: the border is
-& reserved at rest as a transparent 1px inside the surface.
-*/
-body button.DialogButton {
-    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
-    background: rgba(var(--st-base, 30, 30, 46), 0.85) !important;
-    border: 2px solid rgba(69, 71, 90, 0.9) !important;
-}
-body button.DialogButton:not(:disabled):hover,
-body button.DialogButton.gpfocus {
-    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
-    border-color: transparent !important;
-    background: linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
-        var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) border-box !important;
-}
+body button.DialogButton,
 body button.DialogButton.Primary {
-    color: #11111b !important;
-    background: #89b4fa !important;
-    border-color: transparent !important;
+    --dialog-edge: linear-gradient(#45475a, #45475a);
+    color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
+    border: 2px solid transparent !important;
+    background: linear-gradient(#1e1e2e, #1e1e2e) padding-box, var(--dialog-edge) border-box !important;
     box-shadow: none !important;
 }
-body button.DialogButton.Primary:not(:disabled):hover,
-body button.DialogButton.Primary.gpfocus {
-    color: #11111b !important;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+body button.DialogButton.Primary {
+    color: #89b4fa !important;
+}
+body button.DialogButton:not(:disabled):is(:hover, :focus-visible, .gpfocus),
+body button.DialogButton.Primary:not(:disabled):is(:hover, :focus-visible, .gpfocus) {
+    --dialog-edge: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
+    background: linear-gradient(#1e1e2e, #1e1e2e) padding-box, var(--dialog-edge) border-box !important;
 }
 body button.DialogButton:disabled {
     color: #6c7086 !important;
-    background: rgba(var(--st-surface-0, 49, 50, 68), 0.5) !important;
 }
 
 /* Field buttons size to their label plus padding instead of the bare text. */

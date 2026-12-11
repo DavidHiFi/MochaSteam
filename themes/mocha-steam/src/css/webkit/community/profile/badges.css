@@ -32,7 +32,7 @@
     margin: 0;
     font-size: 16px;
     font-weight: 600;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -74,7 +74,7 @@
 .maincontent .profile_xp_block_mid .profile_xp_block_remaining {
     font-size: 14px;
     font-weight: 600;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -127,7 +127,7 @@
     font-size: 28px;
     font-weight: 800;
     line-height: normal;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -141,7 +141,7 @@
     padding: 12px 16px;
     line-height: 28px;
     border-radius: var(--st-border-radius) var(--st-border-radius) 0 0;
-    color: #fff;
+    color: rgb(205, 214, 244);
     background-color: rgb(var(--st-color-2));
 }
 
@@ -173,14 +173,14 @@
     justify-content: center;
 }
 .maincontent .profile_paging .pagebtn:not(.disabled):hover {
-    background-color: rgb(var(--st-color-4));
+    background-color: rgb(var(--st-color-3)); /* fill-lock: rest fill, was rgb(var(--st-color-4)) */
 }
 
 .maincontent .profile_paging .pagebtn::before {
     content: "\f15c";
     position: absolute;
     font-size: 14px;
-    color: #fff;
+    color: rgb(205, 214, 244);
     font-family: FluentSystemIcons-Filled !important;
     font-style: normal;
     font-weight: normal !important;

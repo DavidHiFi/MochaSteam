@@ -8,7 +8,7 @@
     box-shadow: unset !important;
 }
 ._DialogInputContainer:hover {
-    background-color: rgb(var(--st-color-4), .8) !important;
+    background-color: rgb(var(--st-color-4)) !important; /* fill-lock: rest fill, was rgb(var(--st-color-4), .8) !important */
 }
 
 ._1YdRdM9TZ_3Xolwv9aVEv- ._DialogInputContainer,
@@ -76,8 +76,8 @@
     background: unset !important;
 }
 .DesktopUI .DialogMenuPosition.visible ._DialogInputContainer ._2oAiZidGyUxL-hfupFDQ2m:hover {
-    color: #fff !important;
-    background-color: rgb(var(--st-color-2)) !important;
+    color: rgb(205, 214, 244) !important;
+    background-color: unset !important; /* fill-lock: rest fill, was rgb(var(--st-color-2)) !important */
 }
 
 

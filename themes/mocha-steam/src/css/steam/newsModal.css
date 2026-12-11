@@ -31,7 +31,7 @@
     border-color: transparent !important;
     background:
         linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
-        linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+        linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) border-box !important;
 }
 
 

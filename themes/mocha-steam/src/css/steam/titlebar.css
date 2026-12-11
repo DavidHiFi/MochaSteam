@@ -88,7 +88,7 @@
     box-sizing: border-box;
     height: 27px;
     padding: 0 8px;
-    border-radius: 8px;
+    border-radius: var(--st-border-radius, 16px);
     transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
 ._1Ky59qmywxOUtNcI1cgmkX ._2Lu3d-5qLmW4i19ysTt2jT:hover {
@@ -96,7 +96,7 @@
 }
 ._1Ky59qmywxOUtNcI1cgmkX ._2Lu3d-5qLmW4i19ysTt2jT:hover > div {
     color: rgb(var(--st-text-strong, 205, 214, 244));
-    background-color: rgba(49, 50, 68, 0.9);
+    /* fill-lock: background-color: rgba(49, 50, 68, 0.9) */
 }
 /* Menu item ring, on the visible inner box */
 ._1Ky59qmywxOUtNcI1cgmkX ._2Lu3d-5qLmW4i19ysTt2jT > div::after {
@@ -104,14 +104,14 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 2px;
-    background: var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7));
+    padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
     z-index: 3;
 }
@@ -196,7 +196,7 @@
 ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76 svg._25lBLzuVeYAUG279up4xP8._1LYTHQzcI1u6tcxbbcc5V3:hover {
     color: rgb(var(--st-text-strong, 205, 214, 244));
     background: linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
-                var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box;
+                var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) border-box;
 }
 ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76 svg:nth-child(2) {
     order: 2;
@@ -235,7 +235,7 @@ body ._2iJsgdTIX9Tj23rWnB7Q-c ._2ohOQgahhMYnIEfAQmv9B8 {
 body ._2iJsgdTIX9Tj23rWnB7Q-c ._2ohOQgahhMYnIEfAQmv9B8:not(._TY57LlvVVnWqjaCz0EWr):hover,
 body ._2iJsgdTIX9Tj23rWnB7Q-c ._2ohOQgahhMYnIEfAQmv9B8:focus-visible {
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
-    background-color: #313244 !important;
+    /* fill-lock: background-color: #313244 !important */
 }
 
 /*
@@ -292,7 +292,7 @@ body ._2iJsgdTIX9Tj23rWnB7Q-c ._2ohOQgahhMYnIEfAQmv9B8:focus-visible {
     color: rgb(var(--st-text-strong, 205, 214, 244));
 }
 ._3Z3ohQ8-1NKnCZkbS6fvy ._19axKcqYRuaJ8vdYKYmtTQ:hover {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 /* Nav tabs (2026-11-09). Like the menu items, the wrapper is the popup
    anchor and reaches 4px below the dock, so the Store / Library / Community /
@@ -325,7 +325,7 @@ body ._2iJsgdTIX9Tj23rWnB7Q-c ._2ohOQgahhMYnIEfAQmv9B8:focus-visible {
 }
 ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76 ._2Lu3d-5qLmW4i19ysTt2jT._7AlhCx3XGzBeIrQaCneUD:hover > ._19axKcqYRuaJ8vdYKYmtTQ {
     color: rgb(var(--st-text-strong, 205, 214, 244));
-    background-color: rgba(49, 50, 68, 0.9);
+    /* fill-lock: background-color: rgba(49, 50, 68, 0.9) */
 }
 ._3Z3ohQ8-1NKnCZkbS6fvy ._2D64jIEK7wpUR_NlObDW76 ._2Lu3d-5qLmW4i19ysTt2jT._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ > ._19axKcqYRuaJ8vdYKYmtTQ {
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
@@ -341,16 +341,16 @@ body ._2iJsgdTIX9Tj23rWnB7Q-c ._2ohOQgahhMYnIEfAQmv9B8:focus-visible {
     height: auto !important;
     margin: 0 !important;
     border-radius: inherit;
-    padding: 2px;
+    padding: var(--mocha-edge-w, 2px);
     box-sizing: border-box;
-    background: var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
     opacity: 0;
     transform: none !important;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
     z-index: 3;
 }
@@ -398,14 +398,14 @@ body ._2iJsgdTIX9Tj23rWnB7Q-c ._2ohOQgahhMYnIEfAQmv9B8:focus-visible {
         position: absolute;
         inset: 0;
         border-radius: inherit;
-        padding: 2px;
-        background: var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7));
+        padding: var(--mocha-edge-w, 2px);
+        background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask-composite: xor;
         mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         mask-composite: exclude;
         opacity: 0;
-        transition: opacity 0.15s ease-out;
+        transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
         pointer-events: none;
         z-index: 3;
 }
@@ -437,11 +437,11 @@ body .URLBarText {
 body .URLBar::after,
 body .URLBarText::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit;
-    padding: 2px; pointer-events: none;
-    background: linear-gradient(135deg,#89b4fa,#cba6f7);
+    padding: var(--mocha-edge-w, 2px); pointer-events: none;
+    background: linear-gradient(135deg,rgb(var(--mocha-ring-a, 137, 180, 250)),rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor; mask-composite: exclude;
-    opacity: 0; transition: opacity .15s ease-out;
+    opacity: 0; transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
 }
 body .URLBar:hover::after,
 body .URLBarText:hover::after { opacity: 1; }
@@ -452,14 +452,14 @@ body .URLBarText:hover::after { opacity: 1; }
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 2px;
-    background: var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7));
+    padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
     z-index: 3;
 }

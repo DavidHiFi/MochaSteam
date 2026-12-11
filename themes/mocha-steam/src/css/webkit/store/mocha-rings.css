@@ -61,8 +61,8 @@
 .Panel.Focusable:has(> .Panel.Focusable form[role="search"]) > div:not(.Panel) > div > .Panel.Focusable a:hover,
 [id^="searchSuggestions"] a:hover,
 [id^="searchSuggestions"] a:focus-visible {
-    background-color: rgba(49, 50, 68, 0.85) !important;
-    color: rgb(255, 255, 255) !important;
+    /* fill-lock: background-color: rgba(49, 50, 68, 0.85) !important */
+    color: rgb(205, 214, 244) !important;
 }
 /* Sale price box inside a suggestion row: stock light blue under near-white
    text was 1.6:1. Surface fill, green discount, white price. */
@@ -120,14 +120,14 @@ a.znS2DqGQQHM-::after,
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 
@@ -197,12 +197,12 @@ form[role="search"]:focus-within {
     transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
 .home_page_body_ctn .home_tab_button:hover {
-    background: rgba(49, 50, 68, 0.85) !important;
+    background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.85) !important */
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
 }
 .home_page_body_ctn .home_tab_button.active {
     background: linear-gradient(135deg, rgba(137, 180, 250, 0.22), rgba(203, 166, 247, 0.22)), rgb(30, 30, 46) !important;
-    color: rgb(255, 255, 255) !important;
+    color: rgb(205, 214, 244) !important;
     box-shadow: inset 0 0 0 2px rgba(137, 180, 250, 0.55) !important;
 }
 
@@ -263,7 +263,7 @@ body .btnv6_white_transparent {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
 }
 body .btnv6_white_transparent:hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(49, 50, 68) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 body .btnv6_white_transparent > span {
     background: transparent !important;
@@ -284,8 +284,8 @@ a.znS2DqGQQHM- {
     transition: background-color 0.15s ease-out;
 }
 a.znS2DqGQQHM-:hover {
-    background: rgb(49, 50, 68) !important;
-    color: rgb(255, 255, 255) !important;
+    background: rgb(49, 50, 68) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
+    color: rgb(205, 214, 244) !important;
 }
 
 /* "NEW" badge: Steam blue to mauve. */
@@ -451,7 +451,7 @@ html::before {
 html::after {
     z-index: 2147483647;
     padding: 2px 0 2px 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -516,7 +516,7 @@ html body:not(#a)::-webkit-scrollbar-thumb {
     min-height: 40px;
     border: 5px solid transparent !important;
     border-radius: 16px !important;
-    background: linear-gradient(180deg, #89b4fa, #cba6f7) content-box !important;
+    background: linear-gradient(180deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) content-box !important;
     box-shadow: none !important;
 }
 html:not(#a)::-webkit-scrollbar-thumb:hover,
@@ -546,11 +546,11 @@ html body:not(#a)::-webkit-scrollbar-thumb:hover {
 #sort_by_dselect_container::after,
 body #additional_search_options .block_content::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit;
-    padding: 2px; pointer-events: none; z-index: 3;
-    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    padding: var(--mocha-edge-w, 2px); pointer-events: none; z-index: 3;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor; mask-composite: exclude;
-    opacity: 0; transition: opacity .15s ease-out;
+    opacity: 0; transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
 }
 #additional_search_options .tab_filter_control_row:hover::after,
 .searchbar_left:hover::after,
@@ -581,7 +581,7 @@ body #additional_search_options .block_content {
 #additional_search_options input[type="text"]:is(:hover, :focus) {
     border-color: transparent !important;
     background: linear-gradient(#181825, #181825) padding-box,
-                linear-gradient(135deg, #89b4fa, #cba6f7) border-box !important;
+                linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) border-box !important;
 }
 /* Keep the warning's gold frame; no extra dock around it. */
 body .search_results_filtered_warning {
@@ -737,11 +737,11 @@ body .popup_block_new .popup_body a.popup_menu_item::after,
 [id^="searchSuggestions"] a.JhiIqI-S0Js-::after,
 [id^="searchSuggestions"] a.KKRHY2AccFo-::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit;
-    padding: 2px; pointer-events: none; z-index: 3;
-    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    padding: var(--mocha-edge-w, 2px); pointer-events: none; z-index: 3;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor; mask-composite: exclude;
-    opacity: 0; transition: opacity .15s ease-out;
+    opacity: 0; transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
 }
 body .searchbar_left #term_options li:is(:hover, .selected)::after,
 body .dselect_container #sort_by_droplist a:is(:hover, .highlighted_selection)::after,
@@ -754,7 +754,7 @@ body .dselect_container #sort_by_droplist a:is(:hover, .highlighted_selection),
 body .popup_block_new .popup_body a.popup_menu_item:hover,
 [id^="searchSuggestions"] :is(a.QHiQcR8jG10-, a.JhiIqI-S0Js-, a.KKRHY2AccFo-):hover {
     background: rgba(49, 50, 68, 0.7) !important;
-    color: #ffffff !important;
+    color: rgb(205, 214, 244) !important;
 }
 
 
@@ -825,11 +825,11 @@ body .popup_block_new .popup_body a.popup_menu_item:hover,
 }
 .XLbP8xOkCYw- .WHV9yn7TELM- :is(a, button).Focusable::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit;
-    padding: 2px; pointer-events: none; z-index: 3;
-    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    padding: var(--mocha-edge-w, 2px); pointer-events: none; z-index: 3;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor; mask-composite: exclude;
-    opacity: 0; transition: opacity .15s ease-out;
+    opacity: 0; transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
 }
 .XLbP8xOkCYw- .WHV9yn7TELM- :is(a, button).Focusable:is(:hover, :focus-visible)::after {
     opacity: 1;
@@ -887,10 +887,10 @@ body .deep_dive_tag:not(#a) {
 body a.store_main_capsule::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit;
     padding: 3px; pointer-events: none; z-index: 3;
-    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor; mask-composite: exclude;
-    opacity: 0; transition: opacity .15s ease-out;
+    opacity: 0; transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
 }
 body a.store_main_capsule:hover::after { opacity: 1; }
 
@@ -916,14 +916,14 @@ body a.store_main_capsule:hover::after { opacity: 1; }
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 .Panel.Focusable:has(> div form[role="search"]):not(:has(> .Panel form[role="search"])):hover::after {
@@ -1025,7 +1025,7 @@ body a.S0TPsOpik3c-:not(#a):not(#b):hover,
 body .game_purchase_action .btn_blue_steamui:not(#a):not(#b):hover,
 body .game_purchase_action .btn_green_steamui:not(#a):not(#b):hover,
 body .game_description_column a[href*="protondb.com"]:not(#a):not(#b):hover {
-    background: rgba(17, 17, 27, 0.85) !important;
+    background: rgba(30, 30, 46, 0.72) !important; /* fill-lock: rest fill, was rgba(17, 17, 27, 0.85) !important */
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
 }
 /* Cart buttons keep a green word so the buy action still reads first. */
@@ -1094,14 +1094,14 @@ body .dhoOKL-yTAw- ._1WAcs3o8Lg4-::after {
     inset: 0;
     z-index: 3;
     border-radius: inherit;
-    padding: 2px;
+    padding: var(--mocha-edge-w, 2px);
     pointer-events: none;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity .15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
 }
 body .apphub_HeaderStandardTop .apphub_OtherSiteInfo a.btnv6_blue_hoverfade:hover::after,
 body .queue_overflow_ctn .queue_actions_ctn .btnv6_blue_hoverfade:hover::after,
@@ -1158,7 +1158,7 @@ body .ds_options > div:not(#a):not(#b)::after {
 }
 body .ds_options > div:not(#a):not(#b):hover::after {
     background: linear-gradient(rgba(24, 24, 37, 0.65), rgba(24, 24, 37, 0.65)) padding-box,
-                linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box;
+                linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) border-box;
 }
 body .ds_options > div:not(#a):not(#b)::before { color: rgb(var(--st-text-soft, 186, 194, 222)) !important; }
 body .ds_options > div:not(#a):not(#b):hover::before { color: rgb(var(--st-text-strong, 205, 214, 244)) !important; }
@@ -1173,7 +1173,7 @@ body .dhoOKL-yTAw- .JIdk89M-jjc-:not(#a) {
     box-sizing: border-box !important;
     border: 4px solid transparent !important;
     border-radius: 999px !important;
-    background: linear-gradient(90deg, rgb(137, 180, 250), rgb(203, 166, 247)) padding-box !important;
+    background: linear-gradient(90deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) padding-box !important;
 }
 body .dhoOKL-yTAw- ._1WAcs3o8Lg4-:not(#a) {
     position: relative;
@@ -1187,7 +1187,7 @@ body .dhoOKL-yTAw- ._1WAcs3o8Lg4- svg path:not(#a) { fill: currentColor !importa
 /* Video progress bar in the player. */
 body .GsDewiltMCM-:not(#a) { border-radius: 999px !important; overflow: hidden; background: rgba(49, 50, 68, 0.7) !important; }
 body .GsDewiltMCM- .aejFKWIp7Dg-:not(#a) { background: rgba(49, 50, 68, 0.45) !important; }
-body .GsDewiltMCM- .eBjRkRA8NpA-:not(#a) { background: linear-gradient(90deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important; }
+body .GsDewiltMCM- .eBjRkRA8NpA-:not(#a) { background: linear-gradient(90deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important; }
 
 /* Title row icons: one glyph colour, one size, the same pill as the text buttons. */
 body .queue_overflow_ctn .queue_actions_ctn .btnv6_blue_hoverfade:not(#a)::before,
@@ -1326,7 +1326,7 @@ body a.rsPEubiF9HI-:not(#a) {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
 }
 body a.rsPEubiF9HI-:not(#a):hover {
-    background: rgb(49, 50, 68) !important;
+    /* fill-lock: background: rgb(49, 50, 68) !important */
 }
 
 /* React carousel paging dots (Discounts, Calendar, Recommended): Mocha
@@ -1399,7 +1399,7 @@ html body a.G2kxyJoDZqw-:not(#a):not(#b) {
     color: #cdd6f4 !important;
     white-space: nowrap !important;
 }
-html body a.G2kxyJoDZqw-:not(#a):not(#b):hover { background: rgba(49, 50, 68, 0.75) !important; color: #ffffff !important; }
+html body a.G2kxyJoDZqw-:not(#a):not(#b):hover { background: rgba(49, 50, 68, 0.55) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.75) !important */ color: rgb(205, 214, 244) !important; }
 /* Genre list pills: grow with their text, centred, never touching the edge. */
 html body .gRhdWCxmw-8-:not(#a):not(#b) { gap: 6px !important; padding: 2px !important; }
 html body a.PcE8-n5Eb6Y-:not(#a):not(#b) {
@@ -1415,7 +1415,7 @@ html body a.PcE8-n5Eb6Y-:not(#a):not(#b) {
     background: rgba(49, 50, 68, 0.45) !important;
     color: #cdd6f4 !important;
 }
-html body a.PcE8-n5Eb6Y-:not(#a):not(#b):hover { background: rgba(49, 50, 68, 0.75) !important; color: #ffffff !important; }
+html body a.PcE8-n5Eb6Y-:not(#a):not(#b):hover { background: rgba(49, 50, 68, 0.45) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.75) !important */ color: rgb(205, 214, 244) !important; }
 /* Category tile labels: dark Mocha glass chip instead of a white box. */
 html body .M6mNSwpY86U-:not(#a):not(#b) {
     background: rgba(17, 17, 27, 0.58) !important;
@@ -1438,7 +1438,7 @@ html body button.Un3zTmTFcr4-:not(#a):not(#b) {
     border-radius: 14px !important;
     background: rgba(49, 50, 68, 0.45) !important;
 }
-html body button.Un3zTmTFcr4-:not(#a):not(#b):hover { color: #b4befe !important; background: rgba(49, 50, 68, 0.75) !important; }
+html body button.Un3zTmTFcr4-:not(#a):not(#b):hover { color: #b4befe !important; background: rgba(49, 50, 68, 0.45) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.75) !important */ }
 html body button.Un3zTmTFcr4-:not(#a):not(#b) svg { fill: currentColor !important; color: inherit !important; }
 html body ._9xUJS3bqcGc-:not(#a):not(#b) { height: 30px !important; align-items: center !important; padding: 3px !important; box-sizing: border-box !important; }
 html body a.lfJfTM-2a4M-:not(#a):not(#b) {
@@ -1502,7 +1502,7 @@ html body .KoUJweWUwjY-:not(#a):not(#b) {
     background: #89b4fa !important;
     color: #11111b !important;
 }
-html body .KoUJweWUwjY-:not(#a):not(#b):hover { background: #b4befe !important; }
+html body .KoUJweWUwjY-:not(#a):not(#b):hover { background: #89b4fa !important; /* fill-lock: rest fill, was #b4befe !important */ }
 html body .reason strong:not(#a):not(#b) { color: #a6e3a1 !important; }
 html body .FFdVb5PNBwQ- h1:not(#a):not(#b), html body .FFdVb5PNBwQ- h2:not(#a):not(#b) { color: #89b4fa !important; }
 /* ProtonDB add-on badge: its Borked red becomes Mocha red. */
@@ -1533,7 +1533,7 @@ html body .inqz7Zdx9Xg-:not(#a):not(#b) {
     color: #11111b !important;
     border-radius: 12px !important;
 }
-html body .inqz7Zdx9Xg-:not(#a):not(#b):hover { background: #b4befe !important; }
+html body .inqz7Zdx9Xg-:not(#a):not(#b):hover { background: #89b4fa !important; /* fill-lock: rest fill, was #b4befe !important */ }
 html body .GRnRr6m2Ebs-:not(#a):not(#b) {
     background: radial-gradient(64% 1024px at 50% 200px, #313244 0%, #181825 70%) !important;
 }
@@ -1605,7 +1605,7 @@ html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b) {
 html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b)::before,
 html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b)::after { content: none !important; display: none !important; }
 html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b) > svg { width: 12px !important; height: 12px !important; margin: 0 !important; flex: none !important; color: #cdd6f4 !important; }
-html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b):hover { background: rgba(49, 50, 68, 0.55) !important; }
+html body .WCG-2-OYepA- a.u5g6D3cfJ40-:not(#a):not(#b):hover { background: transparent !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.55) !important */ }
 
 /* Round 16c: points shop sidebar and section banners, wishlist avatar. */
 html body .d7He2hxHNDQ-:not(#a):not(#b) {
@@ -1624,7 +1624,7 @@ html body .mpKocPQdcN4-:not(#a):not(#b) { border-radius: 14px !important; paddin
 html body .cFn3BDbAK-g-:not(#a):not(#b),
 html body .cFn3BDbAK-g- img:not(#a):not(#b) { border-radius: 12px !important; }
 html body .GRnRr6m2Ebs-:not(#a):not(#b) { border-radius: 16px !important; overflow: clip !important; }
-html body ._3z-SJMDRMwU-:not(#a):not(#b) { background-image: linear-gradient(130deg, #89b4fa, #cba6f7) !important; }
+html body ._3z-SJMDRMwU-:not(#a):not(#b) { background-image: linear-gradient(130deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important; }
 html body .jaUFLgHnJNs-:not(#a):not(#b) { border-radius: 14px !important; overflow: hidden !important; }
 html body .jaUFLgHnJNs-:not(#a):not(#b) * { border-radius: 14px !important; }
 
@@ -1670,14 +1670,14 @@ body a.OtherEvents_EventCtn:not(#a)::after {
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 body a.OtherEvents_EventCtn:not(#a):hover::after,
@@ -1837,7 +1837,7 @@ body div.IxjyotVSZiA-:not(#a):not(#b) {
 body div.cD9zjaueru0-:not(#a):not(#b) {
     height: 4px !important;
     top: 16px !important;
-    background: linear-gradient(90deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(90deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     border-radius: 2px;
 }
 
@@ -2077,9 +2077,9 @@ body div.OX1oObP8BBs-.HxQpo4wzmz8-:not(#a):not(#b)::after {
     inset: 0 !important;
     border: 0 !important;
     border-radius: 8px !important;
-    padding: 2px !important;
+    padding: var(--mocha-edge-w, 2px) !important;
     box-sizing: border-box !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
     -webkit-mask-composite: xor !important;
     mask-composite: exclude !important;
@@ -2194,7 +2194,7 @@ button[class*="_7U7Xu4nDCJA-"]:not(#a):hover,
 button[class*="_7U7Xu4nDCJA-"]:not(#a):focus-visible {
     border-color: transparent !important;
     background: linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
-                linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+                linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) border-box !important;
 }
 
 /* Store game page, 2026-12-03 audit. Feature rows: the icon cells kept
@@ -2227,7 +2227,7 @@ body div.steam_curators_block .block_header > .right > a:not(#a):not(#b):hover,
 body button.game_purchase_options_editions_header_compare_button:not(#a):not(#b):hover,
 body #shareEmbedRow a.btnv6_blue_hoverfade:not(#a):not(#b):hover {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
-    background: rgb(49, 50, 68) !important;
+    background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 body div.FollowButton:not(#a):not(#b)::after,
 body div.steam_curators_block .block_header > .right > a:not(#a):not(#b)::after,
@@ -2238,14 +2238,14 @@ body #shareEmbedRow a.btnv6_blue_hoverfade:not(#a):not(#b)::after {
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 body div.FollowButton:not(#a):not(#b):hover::after,
@@ -2274,7 +2274,7 @@ body #protondb-badge a[href*="protondb"]:not(#a) {
 }
 body #protondb-badge a[href*="protondb"]:not(#a):hover {
     background: linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
-                linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+                linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) border-box !important;
     box-shadow: none !important;
     outline: none !important;
     border: 2px solid transparent !important;
@@ -2300,7 +2300,7 @@ body .responsive_apppage_details_right a.btnv6_blue_hoverfade:not(#a):not(#b) > 
     color: inherit !important;
 }
 body .responsive_apppage_details_right a.btnv6_blue_hoverfade:not(#a):not(#b):hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 body .responsive_apppage_details_right a.btnv6_blue_hoverfade:not(#a):not(#b)::after {
     content: "";
@@ -2308,14 +2308,14 @@ body .responsive_apppage_details_right a.btnv6_blue_hoverfade:not(#a):not(#b)::a
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 body .responsive_apppage_details_right a.btnv6_blue_hoverfade:not(#a):not(#b):hover::after {
@@ -2365,7 +2365,7 @@ html body .cL3tfa-JDBE-:not(#a):not(#b) {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
 }
 html body .cL3tfa-JDBE-:not(#a):not(#b):hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(24, 24, 37) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 html body .yu4-si75KQE-:not(#a):not(#b) {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
@@ -2377,7 +2377,7 @@ html body button.AqGaS--D2n0-:not(#a):not(#b) {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
 }
 html body button.AqGaS--D2n0-:not(#a):not(#b):hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 html body :is(.cL3tfa-JDBE-, button.AqGaS--D2n0-):not(#a):not(#b)::after {
     content: "";
@@ -2385,14 +2385,14 @@ html body :is(.cL3tfa-JDBE-, button.AqGaS--D2n0-):not(#a):not(#b)::after {
     inset: 0;
     z-index: 20;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html body :is(.cL3tfa-JDBE-, button.AqGaS--D2n0-):not(#a):not(#b):is(:hover, :focus-visible)::after {
@@ -2432,7 +2432,7 @@ html body a#app_header_view_store_page_btn:not(#a):not(#b) > span {
     color: inherit !important;
 }
 html body a#app_header_view_store_page_btn:not(#a):not(#b):hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 html body a#app_header_view_store_page_btn:not(#a):not(#b)::after {
     content: "";
@@ -2440,14 +2440,14 @@ html body a#app_header_view_store_page_btn:not(#a):not(#b)::after {
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html body a#app_header_view_store_page_btn:not(#a):not(#b):hover::after { opacity: 1; }
@@ -2489,14 +2489,14 @@ html body ._-1PRvvg35hk-.SxMdVrGe9aY-:not(#a):not(#b)::after {
     inset: 0;
     z-index: 20;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html body ._-1PRvvg35hk-.SxMdVrGe9aY-:not(#a):not(#b):hover::after { opacity: 1; }
@@ -2518,7 +2518,7 @@ html body .forum_topic.unread:not(#a):not(#b) {
     background: rgb(30, 30, 46) !important;
 }
 html body .forum_topic:not(#a):not(#b):hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(24, 24, 37) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 html body .forum_topic:not(#a):not(#b)::after {
     content: "";
@@ -2526,14 +2526,14 @@ html body .forum_topic:not(#a):not(#b)::after {
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html body .forum_topic:not(#a):not(#b):hover::after { opacity: 1; }
@@ -2557,7 +2557,7 @@ html body .requiredItem:not(#a):not(#b) {
 }
 html body a:hover > .requiredItem:not(#a):not(#b),
 html body .requiredItem:not(#a):not(#b):hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 html body .requiredItem:not(#a):not(#b)::after {
     content: "";
@@ -2565,14 +2565,14 @@ html body .requiredItem:not(#a):not(#b)::after {
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html body a:hover > .requiredItem:not(#a):not(#b)::after,
@@ -2587,7 +2587,7 @@ html body #highlight_slider.slider:not(#a):not(#b) {
     border-radius: 6px !important;
 }
 html body #highlight_slider .handle:not(#a):not(#b) {
-    background: linear-gradient(90deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(90deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     border-radius: 6px !important;
 }
 
@@ -2622,21 +2622,21 @@ html body :is(#iteminfo0, #iteminfo1) button._-56FHcFNl2U-:not(#a):not(#b) {
     color: rgb(166, 227, 161) !important;
     padding: 0 14px !important;
 }
-html body :is(#iteminfo0, #iteminfo1) ._-56FHcFNl2U-:not(#a):not(#b):hover { background: rgb(49, 50, 68) !important; }
+html body :is(#iteminfo0, #iteminfo1) ._-56FHcFNl2U-:not(#a):not(#b):hover { background: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */ }
 html body :is(#iteminfo0, #iteminfo1) ._-56FHcFNl2U-:not(#a):not(#b)::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html body :is(#iteminfo0, #iteminfo1) ._-56FHcFNl2U-:not(#a):not(#b):hover::after { opacity: 1; }
@@ -2665,7 +2665,7 @@ html body :is(.guide_home_category_selection, .workshopItemCollection):not(#a):n
     transition: background 0.15s ease-out !important;
 }
 html body :is(.guide_home_category_selection, .workshopItemCollection):not(#a):not(#b):hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(24, 24, 37) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 html body :is(.guide_home_category_selection, .workshopItemCollection):not(#a):not(#b)::after {
     content: "";
@@ -2673,14 +2673,14 @@ html body :is(.guide_home_category_selection, .workshopItemCollection):not(#a):n
     inset: 0;
     z-index: 20;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html body :is(.guide_home_category_selection, .workshopItemCollection):not(#a):not(#b):hover::after { opacity: 1; }
@@ -2709,21 +2709,21 @@ html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b) {
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
 }
 html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b) > span { background: transparent !important; color: inherit !important; }
-html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b):hover { background: rgb(49, 50, 68) !important; }
+html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b):hover { background: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */ }
 html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b)::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html body .subtitle_ctn a.btnv6_blue_hoverfade:not(#a):not(#b):hover::after { opacity: 1; }
@@ -2753,21 +2753,21 @@ html body a.dynamiclink_box:not(#a):not(#b) {
     border-radius: 12px !important;
     box-shadow: inset 0 0 0 2px rgba(69, 71, 90, 0.9) !important;
 }
-html body a.dynamiclink_box:not(#a):not(#b):hover { background: rgb(49, 50, 68) !important; }
+html body a.dynamiclink_box:not(#a):not(#b):hover { background: rgb(24, 24, 37) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */ }
 html body a.dynamiclink_box:not(#a):not(#b)::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 20;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html body a.dynamiclink_box:not(#a):not(#b):hover::after { opacity: 1; }
@@ -2822,14 +2822,14 @@ html body :is(._0sA1Zp8H8XE-, .aNHqqAqPfAg-, .bOEXfqM27eQ-):not(#a):not(#b)::aft
     inset: 0;
     z-index: 20;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html body :is(._0sA1Zp8H8XE-, .aNHqqAqPfAg-, .bOEXfqM27eQ-):not(#a):not(#b):hover::after,

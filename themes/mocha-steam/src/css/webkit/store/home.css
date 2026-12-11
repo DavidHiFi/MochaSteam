@@ -148,7 +148,7 @@
 /*^ More */
 .home_page_body_ctn .personal_calendar_ctn ._3Cc2bMRML2lEkSyi2IAZ9G ._1wt5Ne6MrJfPVdFz5fGlop {
     padding: 4px 12px;
-    color: #fff !important;
+    color: rgb(205, 214, 244) !important;
     border-radius: var(--st-border-radius);
     background-color: rgb(var(--st-color-5));
     box-shadow: unset;
@@ -349,10 +349,10 @@
 }
 .home_page_body_ctn .home_tab_bg_ctn .tabs_menu_ctn .home_tab_button:hover,
 .home_page_body_ctn .home_tab_bg_ctn .tabs_menu_ctn .tab_controls_ctn .tab_control:hover {
-    background-color: rgb(var(--st-color-4));
+    background-color: rgb(var(--st-color-3)); /* fill-lock: rest fill, was rgb(var(--st-color-4)) */
 }
 .home_page_body_ctn .home_tab_bg_ctn .tabs_menu_ctn .home_tab_button.active {
-    color: #fff;
+    color: rgb(205, 214, 244);
     background-color: rgb(var(--st-color-1));
 }
 
@@ -384,7 +384,7 @@
 
 /*^ Checkbox Items */
 .home_page_body_ctn .home_tab_bg_ctn .tabs_menu_ctn .tab_controls_ctn .tab_control:has(input[checked]) {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 /* Checkbox */
@@ -413,7 +413,7 @@
     -webkit-font-smoothing: antialiased;
 }
 .home_page_body_ctn .home_tab_bg_ctn .tabs_menu_ctn .tab_controls_ctn .top_sellers_info:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 .home_page_body_ctn .home_tab_bg_ctn .tabs_menu_ctn .tab_controls_ctn .top_sellers_info img {
@@ -509,7 +509,7 @@
     padding: 0;
     font-size: 22px;
     font-weight: 600;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 /*^ Reviews */
@@ -525,7 +525,7 @@
 
 
 .home_page_body_ctn .home_tab_bg_ctn .home_tabs_columns #tab_preview_container .tab_review_summary span:not(.game_review_summary) {
-    color: #c6d4df;
+    color: #bac2de;
 }
 
 
@@ -804,7 +804,7 @@
     background-color: rgb(var(--st-color-3)) !important;
 }
 .home_page_content.gp_contiguous_singles .home_content.single_buttonbar a:hover {
-    background-color: rgb(var(--st-color-4)) !important;
+    background-color: rgb(var(--st-color-3)) !important; /* fill-lock: rest fill, was rgb(var(--st-color-4)) !important */
 }
 
 
@@ -834,7 +834,7 @@
     background-color: rgb(var(--st-blue), .2) !important;
 }
 .home_page_content.gp_contiguous_singles .home_content.single_buttonbar .single_buttonbar_group a[onclick*="AddToWishlistButton"]:hover {
-    background-color: rgb(var(--st-blue), .4) !important;
+    background-color: rgb(var(--st-blue), .2) !important; /* fill-lock: rest fill, was rgb(var(--st-blue), .4) !important */
 }
 
 .home_page_content.gp_contiguous_singles .home_content.single_buttonbar .single_buttonbar_group a[onclick*="AddToWishlistButton"]::before {

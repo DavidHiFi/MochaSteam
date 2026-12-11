@@ -10,33 +10,33 @@
 &   blue to mauve ring on hover and focus.
 & - Height: libraryroot.custom.js sizes the window to its content.
 */
-html:has(.extension-manager-popup) body,
-html:has(.extension-manager-popup) body .ModalPosition_Content {
+html.mocha-ext-mgr body,
+html.mocha-ext-mgr body .ModalPosition_Content {
     border-top-left-radius: 0 !important;
     border-top-right-radius: 0 !important;
 }
-html:has(.extension-manager-popup) body .ModalPosition_Content {
+html.mocha-ext-mgr body .ModalPosition_Content {
     box-shadow: none !important;
 }
 
 /* Even 32px gutters on every side instead of a 96px gap above the buttons. */
-html:has(.extension-manager-popup) .DialogContent._DialogLayout {
+html.mocha-ext-mgr .DialogContent._DialogLayout {
     margin: 16px !important;
 }
-html:has(.extension-manager-popup) .extension-manager-popup {
+html.mocha-ext-mgr .extension-manager-popup {
     margin-top: 0 !important;
 }
 
 /* Buttons: Install extension, Advanced extension management, settings cog,
    Add link, Remove, Regex toggle. */
-html:has(.extension-manager-popup) .root-buttons {
+html.mocha-ext-mgr .root-buttons {
     gap: 12px !important;
     align-items: stretch;
 }
-html:has(.extension-manager-popup) .root-buttons button.DialogButton,
-html:has(.extension-manager-popup) .ext-links-add,
-html:has(.extension-manager-popup) .ext-links-remove,
-html:has(.extension-manager-popup) .ext-links-toggle {
+html.mocha-ext-mgr .root-buttons button.DialogButton,
+html.mocha-ext-mgr .ext-links-add,
+html.mocha-ext-mgr .ext-links-remove,
+html.mocha-ext-mgr .ext-links-toggle {
     box-sizing: border-box !important;
     height: 36px !important;
     min-height: 36px !important;
@@ -51,50 +51,50 @@ html:has(.extension-manager-popup) .ext-links-toggle {
     white-space: nowrap;
     transition: background 0.15s ease, color 0.15s ease;
 }
-html:has(.extension-manager-popup) .root-buttons > div {
+html.mocha-ext-mgr .root-buttons > div {
     display: flex;
 }
-html:has(.extension-manager-popup) .root-buttons > div > button.DialogButton {
+html.mocha-ext-mgr .root-buttons > div > button.DialogButton {
     width: 36px !important;
     min-width: 36px !important;
     padding: 0 !important;
 }
-html:has(.extension-manager-popup) .root-buttons button.DialogButton svg {
+html.mocha-ext-mgr .root-buttons button.DialogButton svg {
     width: 15px;
     height: 15px;
     color: #89b4fa;
 }
-html:has(.extension-manager-popup) .root-buttons button.DialogButton:not(:disabled):hover,
-html:has(.extension-manager-popup) .root-buttons button.DialogButton:focus-visible,
-html:has(.extension-manager-popup) .root-buttons button.DialogButton.gpfocus,
-html:has(.extension-manager-popup) .ext-links-add:hover,
-html:has(.extension-manager-popup) .ext-links-remove:hover,
-html:has(.extension-manager-popup) .ext-links-toggle:hover,
-html:has(.extension-manager-popup) .ext-links-add:focus-visible,
-html:has(.extension-manager-popup) .ext-links-remove:focus-visible {
+html.mocha-ext-mgr .root-buttons button.DialogButton:not(:disabled):hover,
+html.mocha-ext-mgr .root-buttons button.DialogButton:focus-visible,
+html.mocha-ext-mgr .root-buttons button.DialogButton.gpfocus,
+html.mocha-ext-mgr .ext-links-add:hover,
+html.mocha-ext-mgr .ext-links-remove:hover,
+html.mocha-ext-mgr .ext-links-toggle:hover,
+html.mocha-ext-mgr .ext-links-add:focus-visible,
+html.mocha-ext-mgr .ext-links-remove:focus-visible {
     border-color: transparent !important;
     background: linear-gradient(rgb(var(--st-surface-0, 49, 50, 68)), rgb(var(--st-surface-0, 49, 50, 68))) padding-box,
-        var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box !important;
+        var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) border-box !important;
     outline: none !important;
 }
-html:has(.extension-manager-popup) .root-buttons button.DialogButton:not(:disabled):active,
-html:has(.extension-manager-popup) .ext-links-add:active,
-html:has(.extension-manager-popup) .ext-links-remove:active,
-html:has(.extension-manager-popup) .ext-links-toggle:active {
+html.mocha-ext-mgr .root-buttons button.DialogButton:not(:disabled):active,
+html.mocha-ext-mgr .ext-links-add:active,
+html.mocha-ext-mgr .ext-links-remove:active,
+html.mocha-ext-mgr .ext-links-toggle:active {
     border-color: transparent !important;
     background: linear-gradient(rgb(var(--st-surface-0, 49, 50, 68)), rgb(var(--st-surface-0, 49, 50, 68))) padding-box,
-        var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box !important;
+        var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) border-box !important;
 }
-html:has(.extension-manager-popup) .root-buttons button.DialogButton:disabled {
+html.mocha-ext-mgr .root-buttons button.DialogButton:disabled {
     color: #6c7086 !important;
     background: rgba(var(--st-surface-0, 49, 50, 68), 0.4) !important;
 }
 
 /* Empty list: say why it is empty and what to do, in a dock that matches. */
-html:has(.extension-manager-popup) .card-container {
+html.mocha-ext-mgr .card-container {
     margin: 16px auto 0 !important;
 }
-html:has(.extension-manager-popup) .card-container:empty {
+html.mocha-ext-mgr .card-container:empty {
     display: flex !important;
     max-width: none !important;
     justify-content: center;
@@ -103,31 +103,31 @@ html:has(.extension-manager-popup) .card-container:empty {
     border-radius: var(--st-border-radius, 16px);
     background: rgba(var(--st-surface-0, 49, 50, 68), 0.35);
 }
-html:has(.extension-manager-popup) .card-container:empty::before {
+html.mocha-ext-mgr .card-container:empty::before {
     content: "No extensions installed yet. Use Install extension above to add one.";
     color: #a6adc8;
     font-size: 13px;
 }
 
 /* Extension cards */
-html:has(.extension-manager-popup) .extension-card {
+html.mocha-ext-mgr .extension-card {
     position: relative;
     border: 2px solid rgb(var(--st-surface-1, 69, 71, 90));
     border-radius: var(--st-border-radius, 16px) !important;
     background: rgba(var(--st-surface-0, 49, 50, 68), 0.45) !important;
 }
-html:has(.extension-manager-popup) .extension-card:hover {
+html.mocha-ext-mgr .extension-card:hover {
     border-color: transparent;
     background: linear-gradient(rgba(var(--st-surface-0, 49, 50, 68), 0.95), rgba(var(--st-surface-0, 49, 50, 68), 0.95)) padding-box,
-        var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box !important;
+        var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) border-box !important;
 }
-html:has(.extension-manager-popup) .extension-card .name-and-version {
+html.mocha-ext-mgr .extension-card .name-and-version {
     color: #cdd6f4 !important;
 }
-html:has(.extension-manager-popup) .secondary-text {
+html.mocha-ext-mgr .secondary-text {
     color: #a6adc8 !important;
 }
-html:has(.extension-manager-popup) .md-button {
+html.mocha-ext-mgr .md-button {
     align-items: center;
     justify-content: center;
     width: 36px !important;
@@ -136,88 +136,88 @@ html:has(.extension-manager-popup) .md-button {
     border-radius: 50% !important;
     color: #cdd6f4 !important;
 }
-html:has(.extension-manager-popup) .md-button:hover,
-html:has(.extension-manager-popup) .md-button:focus-visible {
+html.mocha-ext-mgr .md-button:hover,
+html.mocha-ext-mgr .md-button:focus-visible {
     background: linear-gradient(rgb(var(--st-surface-0, 49, 50, 68)), rgb(var(--st-surface-0, 49, 50, 68))) padding-box,
-        var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box !important;
+        var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) border-box !important;
     outline: none !important;
 }
-html:has(.extension-manager-popup) .extension-detail-info {
+html.mocha-ext-mgr .extension-detail-info {
     border: 2px solid rgb(var(--st-surface-1, 69, 71, 90));
     border-radius: var(--st-border-radius, 16px);
     background: rgba(var(--st-surface-0, 49, 50, 68), 0.35);
     box-shadow: none !important;
     overflow: hidden;
 }
-html:has(.extension-manager-popup) .hr {
+html.mocha-ext-mgr .hr {
     border-top-color: rgba(var(--st-surface-1, 69, 71, 90), 0.6) !important;
 }
-html:has(.extension-manager-popup) .clickable-row:hover {
-    background: rgba(var(--st-surface-0, 49, 50, 68), 0.35) !important;
+html.mocha-ext-mgr .clickable-row:hover {
+    background: transparent !important; /* fill-lock: rest fill, was rgba(var(--st-surface-0, 49, 50, 68), 0.35) !important */
 }
 
 /* Settings page */
-html:has(.extension-manager-popup) .header {
+html.mocha-ext-mgr .header {
     gap: 12px !important;
 }
-html:has(.extension-manager-popup) .header h1 {
+html.mocha-ext-mgr .header h1 {
     margin: 0;
     color: #cdd6f4 !important;
 }
-html:has(.extension-manager-popup) .DialogSlider_Container,
-html:has(.extension-manager-popup) .Field.Panel.Background {
+html.mocha-ext-mgr .DialogSlider_Container,
+html.mocha-ext-mgr .Field.Panel.Background {
     border: 2px solid rgb(var(--st-surface-1, 69, 71, 90)) !important;
     border-radius: var(--st-border-radius, 16px) !important;
     background: rgba(var(--st-surface-0, 49, 50, 68), 0.35) !important;
 }
-html:has(.extension-manager-popup) .DialogSlider_Container {
+html.mocha-ext-mgr .DialogSlider_Container {
     padding: 12px 16px !important;
 }
 /* One even 12px gap between every block on the settings page; Steam's own
    margins (-1px, 6px, 22px) left some boxes touching and others far apart. */
-html:has(.extension-manager-popup) .DialogBody:has(> .header),
-html:has(.extension-manager-popup) .ext-links-manager {
+html.mocha-ext-mgr .DialogBody.mocha-ext-settings,
+html.mocha-ext-mgr .ext-links-manager {
     display: flex !important;
     flex-direction: column !important;
     gap: 12px !important;
 }
-html:has(.extension-manager-popup) .DialogBody:has(> .header) > *,
-html:has(.extension-manager-popup) .ext-links-manager > * {
+html.mocha-ext-mgr .DialogBody.mocha-ext-settings > *,
+html.mocha-ext-mgr .ext-links-manager > * {
     margin: 0 !important;
 }
-html:has(.extension-manager-popup) .DialogBody:has(> .header) .Field.Panel.Background {
+html.mocha-ext-mgr .DialogBody.mocha-ext-settings .Field.Panel.Background {
     padding: 12px 16px !important;
     align-items: center !important;
 }
-html:has(.extension-manager-popup) .DialogBody:has(> .header) .Field .FieldLabelRow,
-html:has(.extension-manager-popup) .DialogBody:has(> .header) .Field .FieldDescription {
+html.mocha-ext-mgr .DialogBody.mocha-ext-settings .Field .FieldLabelRow,
+html.mocha-ext-mgr .DialogBody.mocha-ext-settings .Field .FieldDescription {
     padding: 0 !important;
     margin: 0 !important;
 }
-html:has(.extension-manager-popup) .DialogBody:has(> .header) .Field .FieldRightColumn {
+html.mocha-ext-mgr .DialogBody.mocha-ext-settings .Field .FieldRightColumn {
     align-self: center !important;
 }
-html:has(.extension-manager-popup) .DialogBody:has(> .header) .Field .FieldChildrenInner > div {
+html.mocha-ext-mgr .DialogBody.mocha-ext-settings .Field .FieldChildrenInner > div {
     margin: 0 !important;
     align-items: center;
 }
-html:has(.extension-manager-popup) .ext-links-actions {
+html.mocha-ext-mgr .ext-links-actions {
     display: flex;
 }
-html:has(.extension-manager-popup) .DialogSlider_Slider {
+html.mocha-ext-mgr .DialogSlider_Slider {
     border: 0 !important;
     background: rgb(var(--st-surface-0, 49, 50, 68)) !important;
     height: 10px !important;
     border-radius: 999px !important;
 }
-html:has(.extension-manager-popup) .DialogSlider_Value {
+html.mocha-ext-mgr .DialogSlider_Value {
     top: 0 !important;
     left: 0 !important;
     height: 10px !important;
     border-radius: 999px !important;
-    background: var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
 }
-html:has(.extension-manager-popup) .DialogSlider_Grabber {
+html.mocha-ext-mgr .DialogSlider_Grabber {
     width: 16px !important;
     height: 16px !important;
     margin-top: -3px !important;
@@ -226,30 +226,30 @@ html:has(.extension-manager-popup) .DialogSlider_Grabber {
     background: #11111b !important;
     box-shadow: none !important;
 }
-html:has(.extension-manager-popup) .DialogSlider_Container:hover .DialogSlider_Grabber,
-html:has(.extension-manager-popup) .DialogSlider_Container:focus-within .DialogSlider_Grabber {
+html.mocha-ext-mgr .DialogSlider_Container:hover .DialogSlider_Grabber,
+html.mocha-ext-mgr .DialogSlider_Container:focus-within .DialogSlider_Grabber {
     background: #89b4fa !important;
 }
-html:has(.extension-manager-popup) .DialogLabelExplainer {
+html.mocha-ext-mgr .DialogLabelExplainer {
     color: #a6adc8 !important;
 }
-html:has(.extension-manager-popup) .styled-input {
+html.mocha-ext-mgr .styled-input {
     height: 36px !important;
     border: 2px solid rgb(var(--st-surface-1, 69, 71, 90)) !important;
     border-radius: var(--st-border-radius, 16px) !important;
     background: rgba(var(--st-mantle, 24, 24, 37), 0.6) !important;
     padding: 0 12px !important;
 }
-html:has(.extension-manager-popup) .styled-input:focus {
+html.mocha-ext-mgr .styled-input:focus {
     outline: none !important;
     border-color: transparent !important;
     background: linear-gradient(rgb(var(--st-mantle, 24, 24, 37)), rgb(var(--st-mantle, 24, 24, 37))) padding-box,
-        var(--st-ring, linear-gradient(135deg, #89b4fa, #cba6f7)) border-box !important;
+        var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) border-box !important;
 }
-html:has(.extension-manager-popup) .ext-links-toggle input[type="checkbox"]::after {
+html.mocha-ext-mgr .ext-links-toggle input[type="checkbox"]::after {
     background: #89b4fa !important;
 }
-html:has(.extension-manager-popup) .ext-links-empty {
+html.mocha-ext-mgr .ext-links-empty {
     color: #a6adc8;
     opacity: 1 !important;
 }

@@ -47,7 +47,7 @@
     transition: all 0.2s ease-in-out;
 }
 ._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR:hover {
-    background-color: rgb(var(--st-color-3)) !important;
+    background-color: rgb(var(--st-color-1)) !important; /* fill-lock: rest fill, was rgb(var(--st-color-3)) !important */
 }
 
 
@@ -92,7 +92,7 @@
     transition: all 0.2s ease-in-out;
 }
 ._3x1HklzyDs4TEjACrRO2tB ._3pSPluBgf0NeR1kkCLWMhR._30KGSfPjPskFlnrSxBfkiK:hover {
-    background-color: rgb(var(--st-color-3));
+    background-color: rgb(var(--st-color-1)); /* fill-lock: rest fill, was rgb(var(--st-color-3)) */
 }
 
 
@@ -146,7 +146,7 @@
     transition: all 0.2s ease-in-out;
 }
 ._3x1HklzyDs4TEjACrRO2tB ._1ZS_xta5HMXzR8JgxDH6n7 ._2PF_m-I5yte3WnQhpcz8RC:hover {
-    background-color: rgb(var(--st-color-1));
+    background-color: rgb(var(--st-color-3)); /* fill-lock: rest fill, was rgb(var(--st-color-1)) */
 }
 
 
@@ -166,7 +166,7 @@
     margin-left: 6px;
 }
 ._3x1HklzyDs4TEjACrRO2tB .uE7Pj4tb2n3_Bx4vjEX0a.rkfSfuCLRt8sqpkXJqxYo:hover {
-    background-color: rgb(var(--st-color-1));
+    background-color: rgb(var(--st-color-3)); /* fill-lock: rest fill, was rgb(var(--st-color-1)) */
 }
 
 
@@ -193,7 +193,7 @@
     transition: all 0.2s ease-in-out;
 }
 ._3x1HklzyDs4TEjACrRO2tB ._1ZS_xta5HMXzR8JgxDH6n7 ._36r2az6roul_Oej7D4BMI6 ._1PgAonvorr0o_NMxNKiDFU ._3mzKdQXht__YHo6PX1LmB6:hover {
-    background-color: rgb(var(--st-color-1));
+    background-color: rgb(var(--st-color-3)); /* fill-lock: rest fill, was rgb(var(--st-color-1)) */
 }
 
 
@@ -229,7 +229,7 @@
     background-color: rgb(var(--st-color-3)) !important;
 }
 ._3x1HklzyDs4TEjACrRO2tB ._20QAC4WMXm8qFE8waUT5oo .vCCmYvn9yQ_V8CpKupllU:hover {
-    background-color: rgb(var(--st-color-1)) !important;
+    background-color: rgb(var(--st-color-3)) !important; /* fill-lock: rest fill, was rgb(var(--st-color-1)) !important */
 }
 
 /*
@@ -320,7 +320,7 @@ body.QsvsRVwbsApgKt1MhM0fz.st-has-download-active ._1ijTaXJJA5YWl_fW2IxcaT {
     box-shadow: inset 0 0 0 2px var(--st-edge);
 }
 ._3x1HklzyDs4TEjACrRO2tB ._2sYIghGVXJr6tsQVvcryy8:hover {
-    background-color: rgb(var(--st-color-3));
+    background-color: rgb(var(--st-color-1)); /* fill-lock: rest fill, was rgb(var(--st-color-3)) */
 }
 
 
@@ -374,9 +374,8 @@ body.QsvsRVwbsApgKt1MhM0fz.st-has-download-active ._1ijTaXJJA5YWl_fW2IxcaT {
     border: none;
     border-radius: var(--st-border-radius);
 }
-._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ:hover,
-._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ :hover {
-    background-color: rgb(var(--st-color-3)) !important;
+._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ:is(:hover, .gpfocus, :focus-visible) {
+    background-color: transparent !important; /* fill-lock: rest fill, was rgb(var(--st-color-3)) !important */
 }
 
 ._3x1HklzyDs4TEjACrRO2tB ._2-O4ZG0KrnSrzISHBKctFQ._1UBpAXP408Ez_L_mXhW5Q9 {
@@ -575,7 +574,7 @@ body:not(.st-has-game-list) ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu,
 }
 ._1_yS5UP7el0aN4vntx3dx ._2_FomluqqgQ2Hx8ON3AVep .wi0pDywRgOCxhG7OqQNaA::after {
     border-radius: var(--st-border-radius);
-    background: linear-gradient(135deg, #89b4fa, #cba6f7) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
 }
 
 
@@ -675,7 +674,7 @@ body:not(.st-has-game-list) ._3cykd-VfN_xBxf3Qxriccm {
     transition: background-color 0.15s ease-in-out;
 }
 ._3cykd-VfN_xBxf3Qxriccm ._2Lu3d-5qLmW4i19ysTt2jT:not(._3mGEzzp18imtSzGPkduedi) ._3yD46y5pd3zOGR7CzKs0mC:hover {
-    background-color: rgb(var(--st-color-1)) !important;
+    background-color: rgb(var(--st-color-3)) !important; /* fill-lock: rest fill, was rgb(var(--st-color-1)) !important */
 }
 ._3cykd-VfN_xBxf3Qxriccm ._2Lu3d-5qLmW4i19ysTt2jT:not(._3mGEzzp18imtSzGPkduedi) ._3yD46y5pd3zOGR7CzKs0mC:has(._2jphjrSifC6orDT4g_7Wd) {
     align-items: flex-start;
@@ -757,7 +756,7 @@ body:not(.st-has-game-list) ._3cykd-VfN_xBxf3Qxriccm {
 }
 ._2Szzh5sKyGgnLUR870zbDE:hover,
 ._1TdaAqMFadi0UTqilrkelR:hover {
-    background-color: rgb(var(--st-color-1)) !important;
+    background-color: rgb(var(--st-color-3)) !important; /* fill-lock: rest fill, was rgb(var(--st-color-1)) !important */
 }
 
 ._3cykd-VfN_xBxf3Qxriccm ._1n8t0vHFud57AoJ_IDgA9C,
@@ -886,9 +885,9 @@ body:not(.st-has-game-list) ._3cykd-VfN_xBxf3Qxriccm {
 
 /* Footer docks (Downloads, account, friends, icon buttons) sit over the game list:
    solid mantle at rest so list rows never show through them. */
-._3cykd-VfN_xBxf3Qxriccm ._2Szzh5sKyGgnLUR870zbDE:not(:hover),
-._3cykd-VfN_xBxf3Qxriccm ._1TdaAqMFadi0UTqilrkelR:not(:hover),
-._3cykd-VfN_xBxf3Qxriccm ._2Lu3d-5qLmW4i19ysTt2jT:not(._3mGEzzp18imtSzGPkduedi) ._3yD46y5pd3zOGR7CzKs0mC:not(:hover) {
+._3cykd-VfN_xBxf3Qxriccm ._2Szzh5sKyGgnLUR870zbDE,
+._3cykd-VfN_xBxf3Qxriccm ._1TdaAqMFadi0UTqilrkelR,
+._3cykd-VfN_xBxf3Qxriccm ._2Lu3d-5qLmW4i19ysTt2jT:not(._3mGEzzp18imtSzGPkduedi) ._3yD46y5pd3zOGR7CzKs0mC {
     background-color: #181825 !important;
 }
 

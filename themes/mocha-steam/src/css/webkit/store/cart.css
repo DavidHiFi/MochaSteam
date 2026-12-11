@@ -40,7 +40,7 @@
     font-weight: 700;
     border: 3px solid rgb(var(--st-yellow));
     border-radius: var(--st-border-radius);
-    color: #fff;
+    color: rgb(17, 17, 27);
     background-color: rgb(var(--st-yellow), .3);
 }
 
@@ -204,7 +204,7 @@
 /*^ Text */
 .page_content_ctn ._22xtsolKcQit92o-LBeRWD .jY9l4aHTdQLHeTWfPonTr .p8XFGmprI4snkQjm11Pf2 {
     font-weight: 400;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 /*^ Image */

@@ -110,7 +110,7 @@
 
 .gQWgnAxVrOM- .oetRs2-bpC8- .GSvYfBXmdTE- {
     margin: 0;
-    color: #fff;
+    color: rgb(205, 214, 244);
     background-color: rgb(var(--st-color-1));
 }
 .gQWgnAxVrOM- .oetRs2-bpC8- .GSvYfBXmdTE- .teCJ2wJC-iU- {
@@ -287,7 +287,7 @@
 }
 
 .gQWgnAxVrOM- .c-Pw-ER6JnA- .Yg0IhgBRaUA-:hover {
-    background-color: rgb(var(--st-red), .4);
+    background-color: rgb(var(--st-red), .3); /* fill-lock: rest fill, was rgb(var(--st-red), .4) */
 }
 
 /*^ Custom Icon */

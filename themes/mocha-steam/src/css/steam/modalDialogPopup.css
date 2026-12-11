@@ -103,10 +103,10 @@ body ._2kwFFHckg8jvnwJfg9-la8 ._18QCu-7MTzd51UpVbYysDy ._1-vlriAtKYDViAEunue4VO 
 }
 body ._2kwFFHckg8jvnwJfg9-la8 ._18QCu-7MTzd51UpVbYysDy ._1-vlriAtKYDViAEunue4VO:hover:not(._2DpXjzK3WWsOtUWUrcuOG7) {
     color: #b8bcbf;
-    background-color: rgb(var(--st-color-4));
+    background-color: rgb(var(--st-color-3)); /* fill-lock: rest fill, was rgb(var(--st-color-4)) */
 }
 body ._2kwFFHckg8jvnwJfg9-la8 ._18QCu-7MTzd51UpVbYysDy ._1-vlriAtKYDViAEunue4VO._2DpXjzK3WWsOtUWUrcuOG7 {
-    color: #fff !important;
+    color: rgb(205, 214, 244) !important;
     background-color: rgb(var(--st-color-3));
 }
 
@@ -175,7 +175,7 @@ body .SettingsDialogSubHeader {
     letter-spacing: .5px;
     border-top-left-radius: var(--st-border-radius);
     border-top-right-radius: var(--st-border-radius);
-    color: #fff;
+    color: rgb(205, 214, 244);
     background-color: rgb(var(--st-color-2));
 }
 body .DialogSubHeader:last-of-type,
@@ -278,7 +278,7 @@ body.DialogContent_InnerWidth ._2Se5JD_UkWeIyaZiXXmxDD .DialogBodyText {
     margin-bottom: 12px;
     font-weight: 500;
     line-height: 16px;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 /*

@@ -138,7 +138,7 @@ html .trjttlcEZl4-:not(#a):hover,
 html #inventory_more_trigger:not(#a):hover,
 html .pagebtn:not(#a):hover,
 html #ScreenshotManagementToggle:not(#a):hover {
-    background: rgba(49, 50, 68, 0.7) !important;
+    background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.7) !important */
 }
 /* Green actions keep their meaning, in Mocha green */
 html .btn_green_white_innerfade:not(#a) {
@@ -171,7 +171,7 @@ html a.help_wizard_button:not(#a) {
 html a.nav_item:not(#a):hover,
 html .vTcFSSwtmjE-:not(#a):hover,
 html a.help_wizard_button:not(#a):hover {
-    background: rgba(49, 50, 68, 0.6) !important;
+    background: rgba(49, 50, 68, 0.35) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.6) !important */
 }
 html a.nav_item.active:not(#a),
 html .vTcFSSwtmjE-.active:not(#a) {
@@ -209,14 +209,14 @@ html a.help_wizard_button:not(#a)::after {
     box-sizing: border-box;
     border: none !important;
     border-radius: inherit !important;
-    padding: 2px !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    padding: var(--mocha-edge-w, 2px) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html .btn_blue_white_innerfade:not(#a):hover::after,
@@ -422,7 +422,7 @@ html button.filter_tag_button:not(#a) {
     color: rgb(205, 214, 244) !important;
 }
 html button.filter_tag_button:not(#a):hover {
-    background: rgba(49, 50, 68, 0.7) !important;
+    background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.7) !important */
 }
 
 
@@ -704,7 +704,7 @@ html a.games_list_tab:not(#a):hover,
 html a.icon_item:not(#a):hover,
 html .PCL0HJzDkR8-:not(#a):hover,
 html .market_search_game_button_group a.game_button:not(#a):hover {
-    background: rgba(49, 50, 68, 0.6) !important;
+    /* fill-lock: background: rgba(49, 50, 68, 0.6) !important */
 }
 html a.games_list_tab.active:not(#a),
 html a.icon_item.active:not(#a),
@@ -771,7 +771,7 @@ html .VK34WouHuaw-:not(#a):hover,
 html .EYF1OQwj3TE-:not(#a):hover,
 html a.addfunds_linkbar:not(#a):hover,
 html .market_tab_well_tab:not(#a):hover {
-    background: rgba(49, 50, 68, 0.7) !important;
+    background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.7) !important */
 }
 html a.group_tab.active:not(#a),
 html .market_tab_well_tab.market_tab_well_tab_active:not(#a) {
@@ -797,7 +797,7 @@ html .addfunds_purchase_action .btnv6_green_white_innerfade:not(#a) {
 }
 html .friends_container .btn_green_steamui:not(#a):hover,
 html .addfunds_purchase_action .btnv6_green_white_innerfade:not(#a):hover {
-    background: rgba(166, 227, 161, 0.26) !important;
+    background: rgba(166, 227, 161, 0.16) !important; /* fill-lock: rest fill, was rgba(166, 227, 161, 0.26) !important */
 }
 /* Add funds price box: one dark pill holding the price and the button */
 html .addfunds_purchase_action .game_purchase_action_bg:not(#a) {
@@ -835,7 +835,7 @@ html body.account_preferences button.DialogButton.Primary:not(#a) {
 }
 html body.profile_edit_page button.DialogButton:not(#a):hover,
 html body.account_preferences button.DialogButton:not(#a):hover {
-    background: rgba(49, 50, 68, 0.7) !important;
+    background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.7) !important */
 }
 
 /* Text fields */
@@ -911,7 +911,7 @@ html .DialogToggleField_Option.Off.Active:not(#a) {
     color: rgb(205, 214, 244) !important;
 }
 html .DialogToggleField_Option.On.Active:not(#a) {
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     color: rgb(17, 17, 27) !important;
     font-weight: 700;
 }
@@ -929,7 +929,7 @@ html .achievement_progress_bar_ctn:not(#a) {
 }
 html .profile_xp_block_remaining_bar_progress:not(#a) {
     border-radius: 999px !important;
-    background: linear-gradient(90deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(90deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
 }
 html .game_info_achievement.plus_more:not(#a) {
     border: none !important;
@@ -1109,14 +1109,14 @@ html .browseOption:not(#a)::after {
     box-sizing: border-box;
     border: none !important;
     border-radius: inherit !important;
-    padding: 2px !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    padding: var(--mocha-edge-w, 2px) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html .XLbP8xOkCYw- button._2U8ldyeSqVI-:not(#a),
@@ -1333,7 +1333,7 @@ html .market_search_advanced_button:not(#a) {
     box-shadow: inset 0 0 0 2px var(--st-edge) !important;
     color: rgb(205, 214, 244) !important;
 }
-html .market_search_advanced_button:not(#a):hover { background: rgba(49, 50, 68, 0.7) !important; }
+html .market_search_advanced_button:not(#a):hover { background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.7) !important */ }
 html .market_listing_row:not(#a) {
     background: rgba(49, 50, 68, 0.35) !important;
     border: none !important;
@@ -1579,14 +1579,14 @@ html a.btnv6_blue_hoverfade:has(#popularItemsMore):not(#a)::after {
     box-sizing: border-box;
     border: none !important;
     border-radius: inherit !important;
-    padding: 2px !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    padding: var(--mocha-edge-w, 2px) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html .apphub_Card.interactable:not(#a),
@@ -1645,14 +1645,14 @@ html .current_player_workshop_link a.dropdown:not(#a)::after {
     z-index: 2;
     box-sizing: border-box;
     border-radius: inherit !important;
-    padding: 2px !important;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    padding: var(--mocha-edge-w, 2px) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 html .current_player_workshop_link a.dropdown:not(#a):hover::after { opacity: 1; }

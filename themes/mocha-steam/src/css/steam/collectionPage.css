@@ -30,7 +30,7 @@
     font-weight: 700;
     text-transform: none;
     letter-spacing: unset;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -84,14 +84,14 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
     pointer-events: none;
-    transition: opacity .15s ease;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease;
 }
 ._2Dd4T78PcCTUVgOtDGFY5j ._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t:hover::after,
 ._2Dd4T78PcCTUVgOtDGFY5j ._2rqTSCLSSEycEiuCS_OkpX ._8JUfQypf4Uxt2i_hxBk_t:focus-visible::after {
@@ -217,7 +217,7 @@
 ._2Dd4T78PcCTUVgOtDGFY5j ._3IWn-2rn7x98o5fDd0rAxb._2_dwxMdH27kBf-gQ3Wrk7z .g0-tUEN69PBXlaY8cML51::before {
     content: "\f2f2";
     font-size: 52px;
-    color: #fff;
+    color: rgb(205, 214, 244);
     font-family: FluentSystemIcons-Filled !important;
     font-style: normal;
     font-weight: normal !important;

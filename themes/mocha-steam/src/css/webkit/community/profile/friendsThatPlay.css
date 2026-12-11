@@ -30,7 +30,7 @@ body .friends_that_play_content .friendListSectionHeader {
     padding: 12px 12px 0;
     font-weight: 600;
     border-radius: var(--st-border-radius) var(--st-border-radius) 0 0;
-    color: #fff;
+    color: rgb(205, 214, 244);
     background-color: rgb(var(--st-color-2));
 }
 
@@ -92,7 +92,7 @@ body .friends_that_play_content .profile_friends .friendBlock {
     background-color: rgb(var(--st-color-3));
 }
 body .friends_that_play_content .profile_friends .friendBlock:hover {
-    background-color: rgb(var(--st-color-4));
+    background-color: rgb(var(--st-color-3)); /* fill-lock: rest fill, was rgb(var(--st-color-4)) */
 }
 
 

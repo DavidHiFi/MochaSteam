@@ -34,7 +34,7 @@
     -webkit-font-smoothing: antialiased;
 }
 .game_bg.application .queue_overflow_ctn #queue_btn_ignore_menu .btn_medium:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -184,13 +184,13 @@
     margin: 0;
     padding: 0;
     font-weight: 500;
-    color: #fff !important;
+    color: rgb(17, 17, 27) !important;
     background: unset;
     background-color: rgb(var(--st-blue), .2);
 }
 .game_bg.application .queue_overflow_ctn .btn_medium:hover {
     background: unset !important;
-    background-color: rgb(var(--st-blue), .4) !important;
+    background-color: rgb(var(--st-blue), .2) !important; /* fill-lock: rest fill, was rgb(var(--st-blue), .4) !important */
 }
 
 .game_bg.application .queue_overflow_ctn .btn_medium span {
@@ -235,7 +235,7 @@
     background-color: rgb(var(--st-color-2));
 }
 .game_bg.application .queue_overflow_ctn #queue_btn_ignore_menu .btn_medium:hover {
-    background-color: rgb(var(--st-color-2)) !important;
+    background-color: rgb(var(--st-color-2)) !important; /* fill-lock: rest fill, was rgb(var(--st-color-2)) !important */
 }
 .game_bg.application .queue_overflow_ctn #queue_btn_ignore_menu .btn_medium span {
     padding: 0 6px;
@@ -285,7 +285,7 @@
     background-color: rgb(var(--st-yellow), .4);
 }
 .game_bg.application .queue_overflow_ctn .next_in_queue_content:hover {
-    background-color: rgb(var(--st-yellow), .6);
+    background-color: rgb(var(--st-yellow), .4); /* fill-lock: rest fill, was rgb(var(--st-yellow), .6) */
 }
 .game_bg.application .queue_overflow_ctn .next_in_queue_content span {
     display: flex;
@@ -379,7 +379,7 @@ body.v6 .broadcast_embed_top_ctn_trgt .WsfbqpkdutNGWu3V4uhn_ ._3IBcNy1U-I38_F9BN
     -webkit-font-smoothing: antialiased;
 }
 body.v6 .broadcast_embed_top_ctn_trgt .WsfbqpkdutNGWu3V4uhn_ ._3IBcNy1U-I38_F9BNw-VHE>div:has(._37ugZJhL-qCRkdeZBRju2h):hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 /*^ Arrow */
@@ -409,7 +409,7 @@ body.v6 .broadcast_embed_top_ctn_trgt .WsfbqpkdutNGWu3V4uhn_ ._3IBcNy1U-I38_F9BN
     content: "\f2b7" !important;
 }
 body.v6 .broadcast_embed_top_ctn_trgt .WsfbqpkdutNGWu3V4uhn_ ._3IBcNy1U-I38_F9BNw-VHE>div:has(.L8sFYvKOUztrhXdjxy7mp, .ahz31bshwySKGB_tBKf14):hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -517,7 +517,7 @@ body.v6 .broadcast_embed_top_ctn_trgt ._2yiy6ghVhj3fkC4I01odHC ._2YgphHYykz192eH
     -webkit-font-smoothing: antialiased;
 }
 body.v6 .broadcast_embed_top_ctn_trgt ._2yiy6ghVhj3fkC4I01odHC ._2YgphHYykz192eH3FgalS4 ._3a0zX_I8eGlU5CYF3lcQjs a:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 /*^ Setting Icon */
@@ -531,7 +531,7 @@ body.v6 .broadcast_embed_top_ctn_trgt ._2yiy6ghVhj3fkC4I01odHC ._2YgphHYykz192eH
     color: #757f8c;
 }
 body.v6 .broadcast_embed_top_ctn_trgt ._2yiy6ghVhj3fkC4I01odHC ._2YgphHYykz192eH3FgalS4 ._1ThkelBkPfoE80ibfGyyVB:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 body.v6 .broadcast_embed_top_ctn_trgt ._2yiy6ghVhj3fkC4I01odHC ._2YgphHYykz192eH3FgalS4 ._1ThkelBkPfoE80ibfGyyVB svg {
@@ -549,7 +549,7 @@ body.v6 .broadcast_embed_top_ctn_trgt ._2yiy6ghVhj3fkC4I01odHC ._2YgphHYykz192eH
     color: #757f8c;
 }
 body.v6 .broadcast_embed_top_ctn_trgt ._2yiy6ghVhj3fkC4I01odHC ._2YgphHYykz192eH3FgalS4 ._1n1BMOyCVFA0y6ULd_laPH:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 body.v6 .broadcast_embed_top_ctn_trgt ._2yiy6ghVhj3fkC4I01odHC ._2YgphHYykz192eH3FgalS4 ._1n1BMOyCVFA0y6ULd_laPH svg {
@@ -673,7 +673,7 @@ body.v6 div.leftcol:has(.highlight_ctn) {
 /* Time */
 ._7uoIsggaW3jDWxwMtlOy8 .aKceKkwAmCX8Ar8qWcJ7T ._2eh4iDod50HkFNh5C0fVW6 ._2Zd3311XV6d_wOGB8C9H4D .qSkn0N2OLSYYw4IxDl6LF {
     padding: 0;
-    color: #fff;
+    color: rgb(205, 214, 244);
     background-color: transparent;
 }
 
@@ -730,7 +730,7 @@ body.v6 div.leftcol:has(.highlight_ctn) {
     -webkit-font-smoothing: antialiased;
 }
 ._7uoIsggaW3jDWxwMtlOy8 .aKceKkwAmCX8Ar8qWcJ7T ._2gDbG9frVoBgp4J9N1vA7I ._3XkD6Vq8YzOkmEr9odYcX4:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 ._7uoIsggaW3jDWxwMtlOy8 .aKceKkwAmCX8Ar8qWcJ7T ._2gDbG9frVoBgp4J9N1vA7I ._3XkD6Vq8YzOkmEr9odYcX4 svg {
@@ -849,7 +849,7 @@ body.v6 div.leftcol:has(.highlight_ctn) {
     left: 50%;
     transform: translate(-50%, -50%);
     font-size: 36px;
-    color: #fff;
+    color: rgb(205, 214, 244);
     font-family: FluentSystemIcons-Filled !important;
     font-style: normal;
     font-weight: normal !important;
@@ -889,7 +889,7 @@ body.v6 div.leftcol:has(.highlight_ctn) {
     margin: 5px;
     padding-right: 3px;
     background: unset;
-    background-color: rgb(var(--st-accent-2));
+    background-color: rgb(var(--st-accent-1)); /* fill-lock: rest fill, was rgb(var(--st-accent-2)) */
 }
 
 
@@ -967,7 +967,7 @@ body.v6 div.leftcol:has(.highlight_ctn) {
 }
 .game_bg.application #game_highlights .rightcol .glance_ctn_responsive_left .summary.column,
 .game_bg.application #game_highlights .rightcol .glance_ctn_responsive_left .date {
-    color: #c6d4df;
+    color: #bac2de;
 }
 
 
@@ -1061,12 +1061,12 @@ body.v6 div.leftcol:has(.highlight_ctn) {
     line-height: unset;
     font-weight: 500;
     border-radius: var(--st-border-radius);
-    color: #8f98a0;
+    color: #a6adc8;
     background-color: rgb(var(--st-blue), .1);
 }
 .game_bg.application #game_highlights .rightcol .glance_ctn_responsive_right .popular_tags_ctn .popular_tags .app_tag:hover {
     background: unset;
-    background-color: rgb(var(--st-blue), .3);
+    background-color: rgb(var(--st-blue), .1); /* fill-lock: rest fill, was rgb(var(--st-blue), .3) */
 }
 
 
@@ -1156,7 +1156,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
     padding: 0;
     font-weight: 400;
     border: none;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -1321,7 +1321,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
     padding: 6px 6px calc(6px + 8px);
     font-size: 11px;
     font-weight: 600;
-    color: #fff;
+    color: rgb(17, 17, 27);
     border-radius: var(--st-border-radius) var(--st-border-radius) 0 0;
     background-color: rgb(var(--st-blue));
     box-shadow: unset;
@@ -1339,7 +1339,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
     padding: 6px 6px calc(6px + 8px);
     font-size: 11px;
     font-weight: 600;
-    color: #fff;
+    color: rgb(17, 17, 27);
     border-radius: var(--st-border-radius) var(--st-border-radius) 0 0;
     background-color: rgb(var(--st-green));
     box-shadow: unset;
@@ -1507,7 +1507,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
 .game_bg.application .game_description_column .game_area_purchase_platform .music::before {
     content: "\e863";
     font-size: 20px;
-    color: #fff;
+    color: rgb(205, 214, 244);
     font-family: FluentSystemIcons-Filled !important;
     font-style: normal;
     font-weight: normal !important;
@@ -1554,7 +1554,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
     font-weight: 600;
     line-height: unset;
     border-radius: var(--st-border-radius);
-    color: #fff;
+    color: rgb(205, 214, 244);
     background-color: rgb(var(--st-color-1)) !important;
 }
 
@@ -1580,7 +1580,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
 
 /* Price */
 .game_bg.application .game_description_column .no_discount .discount_final_price {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 .game_bg.application .game_description_column .discount_final_price .your_price_label {
@@ -1687,7 +1687,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
     -webkit-font-smoothing: antialiased;
     border: 3px solid rgb(255, 255, 255);
     border-radius: var(--st-border-radius);
-    color: rgb(255, 255, 255);
+    color: rgb(205, 214, 244);
     background-color: rgb(49, 50, 68);
 }
 
@@ -1699,7 +1699,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
 .game_bg.application .game_meta_data .shared_game_rating .game_rating_icon:has(.game_rating_allages, img[alt*="0"])::before {
     content: "0";
     border: 3px solid rgb(255, 255, 255);
-    color: rgb(255, 255, 255);
+    color: rgb(205, 214, 244);
     background-color: rgb(49, 50, 68);
 }
 
@@ -1707,7 +1707,7 @@ body.v6.game_bg.application .game_area_already_owned.page_content {
 .game_bg.application .game_meta_data .shared_game_rating .game_rating_icon:has(img[alt*="3"])::before {
     content: "3";
     border: 3px solid rgb(255, 255, 255);
-    color: rgb(255, 255, 255);
+    color: rgb(205, 214, 244);
     background-color: rgb(49, 50, 68);
 }
 

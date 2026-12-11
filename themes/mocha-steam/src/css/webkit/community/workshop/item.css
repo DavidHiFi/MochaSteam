@@ -29,13 +29,13 @@ html body .parentCollection:not(#a):not(#b)::after {
     z-index: 2;
     box-sizing: border-box;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity .15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 
@@ -83,7 +83,7 @@ html body .workshopItemControls .general_btn:not(#a):not(#b) {
 }
 
 html body .workshopItemControls .general_btn:not(#a):not(#b):hover {
-    background-color: rgb(49, 50, 68) !important;
+    background-color: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
     color: rgb(205, 214, 244) !important;
 }
 
@@ -102,7 +102,7 @@ html body .review_award:not(#a):not(#b) {
 }
 
 html body .review_award:not(#a):not(#b):hover {
-    background-color: rgb(49, 50, 68) !important;
+    background-color: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 
 html body .review_award .review_award_count:not(#a):not(#b) {
@@ -164,7 +164,7 @@ html body .sectionTabs .tabCount:not(#a):not(#b) {
 }
 
 html body .sectionTabs a.sectionTab:hover .tabCount:not(#a):not(#b) {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(17, 17, 27) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 
 /* ---- Store Page button in the header ---- */
@@ -177,7 +177,7 @@ html body .apphub_OtherSiteInfo a.btnv6_blue_hoverfade:not(#a):not(#b) {
 }
 
 html body .apphub_OtherSiteInfo a.btnv6_blue_hoverfade:not(#a):not(#b):hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 
 html body .apphub_OtherSiteInfo a.btnv6_blue_hoverfade:not(#a):not(#b) > span {
@@ -220,7 +220,7 @@ html body .parentCollection:not(#a):not(#b) {
 }
 
 html body .parentCollection:not(#a):not(#b):hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 
 /* ---- Right sidebar: Created by, links, stats ---- */
@@ -244,7 +244,7 @@ html body .creatorsBlock .friendBlock:not(#a):not(#b) {
 }
 
 html body .creatorsBlock .friendBlock:not(#a):not(#b):hover {
-    background: rgb(49, 50, 68) !important;
+    background: rgb(30, 30, 46) !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 
 html body .creatorsBlock .friendBlock .playerAvatar:not(#a):not(#b),

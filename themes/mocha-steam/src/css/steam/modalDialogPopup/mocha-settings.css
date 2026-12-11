@@ -35,7 +35,7 @@ body .Toggle .ToggleSwitch:not(#a) {
     background: rgb(127, 132, 156) !important;
 }
 body .Toggle.On .ToggleRail:not(#a) {
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
     box-shadow: none !important;
 }
 body .Toggle.On .ToggleSwitch:not(#a) {
@@ -57,7 +57,7 @@ body .ProgressBar:not(#a) {
     box-shadow: inset 0 0 0 2px var(--st-edge) !important;
 }
 body .ProgressBar .Percent:not(#a) {
-    background: linear-gradient(90deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(90deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
 }
 
 /* Text field (In Game, DLC Search, Launch Options) */
@@ -68,7 +68,7 @@ body input.DialogInput:not(#a) {
     color: rgb(205, 214, 244) !important;
 }
 body input.DialogInput:not(#a):hover {
-    background: rgba(49, 50, 68, 0.55) !important;
+    background: rgba(24, 24, 37, 0.7) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.55) !important */
 }
 body input.DialogInput:not(#a):focus {
     box-shadow: inset 0 0 0 2px rgb(137, 180, 250) !important;
@@ -83,7 +83,7 @@ body .ControlBox.Variant-basic:not(#a) {
     color: rgb(205, 214, 244) !important;
 }
 body .ControlBox.Variant-basic:not(#a):hover {
-    background: rgba(49, 50, 68, 0.7) !important;
+    background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.7) !important */
 }
 body .ControlBox.Variant-basic:not(#a)::after {
     content: "";
@@ -91,14 +91,14 @@ body .ControlBox.Variant-basic:not(#a)::after {
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    padding: 2px;
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247));
+    padding: var(--mocha-edge-w, 2px);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 body .ControlBox.Variant-basic:not(#a):hover::after,
@@ -126,7 +126,7 @@ body .DriveSettingsButton:not(#a) {
     box-shadow: inset 0 0 0 2px var(--st-edge) !important;
 }
 body .DriveSettingsButton:not(#a):hover {
-    background: rgba(49, 50, 68, 0.7) !important;
+    background: rgba(49, 50, 68, 0.6) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.7) !important */
 }
 
 /* Game recording intro */
@@ -202,18 +202,18 @@ body .DialogCheckbox:not(#a)::after {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 2px;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)));
+    padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 body .DialogCheckbox:not(#a):hover {
-    background-color: rgba(49, 50, 68, 0.75) !important;
+    background-color: rgba(24, 24, 37, 0.85) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.75) !important */
 }
 body .DialogCheckbox:not(#a):is(:hover, .gpfocus, :focus-visible)::after,
 body .DialogCheckbox_Container:hover .DialogCheckbox:not(#a)::after {
@@ -258,7 +258,7 @@ body .PagedSettingsDialog:not(.MillenniumSettings) .DialogBody .Field.Background
     transition: background-color 0.15s ease-out !important;
 }
 body .PagedSettingsDialog:not(.MillenniumSettings) .DialogBody .Field.Background.Panel:not(.Disabled):not(#a):hover {
-    background-color: rgba(49, 50, 68, 0.45) !important;
+    background-color: rgba(24, 24, 37, 0.62) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.45) !important */
 }
 body .PagedSettingsDialog:not(.MillenniumSettings) .DialogBody .Field.Background.Panel.Disabled:not(#a) {
     opacity: 0.45 !important;
@@ -269,14 +269,14 @@ body .PagedSettingsDialog:not(.MillenniumSettings) .DialogBody .Field.Background
     inset: 0 !important;
     z-index: 2 !important;
     border-radius: inherit !important;
-    padding: 2px !important;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+    padding: var(--mocha-edge-w, 2px) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
     -webkit-mask-composite: xor !important;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
     mask-composite: exclude !important;
     opacity: 0 !important;
-    transition: opacity 0.15s ease-out !important;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out !important;
     pointer-events: none !important;
 }
 body .PagedSettingsDialog:not(.MillenniumSettings) .DialogBody .Field.Background.Panel:not(.Disabled):not(#a):hover::after {
@@ -304,7 +304,7 @@ body .DialogBody button.SettingsDialogButton:not(:disabled):not(#a):focus,
 body .DialogBody button.SettingsDialogButton:not(:disabled):not(#a).gpfocus {
     border-color: transparent !important;
     background: linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
-        var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) border-box !important;
+        var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) border-box !important;
     box-shadow: none !important;
     color: rgb(205, 214, 244) !important;
 }
@@ -357,7 +357,7 @@ body .DialogBody :is(._3ooxUb30k7736aTVnO179S, .AppDetailsSelectedBeta):not(#a):
     inset: 0 !important;
     z-index: 3 !important;
     border-radius: inherit !important;
-    padding: 2px !important;
+    padding: var(--mocha-edge-w, 2px) !important;
     background: rgba(69, 71, 90, 0.9) !important;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
     -webkit-mask-composite: xor !important;
@@ -368,7 +368,7 @@ body .DialogBody :is(._3ooxUb30k7736aTVnO179S, .AppDetailsSelectedBeta):not(#a):
 body .DialogBody .DlcGrid:not(#a)::after,
 body .DialogBody .WorkshopItemRowsScroll:not(#a)::after,
 body .DialogBody :is(._3ooxUb30k7736aTVnO179S, .AppDetailsSelectedBeta):not(#a)::after {
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
     opacity: 0 !important;
     transition: opacity 0.15s ease-out !important;
 }
@@ -389,7 +389,7 @@ body .DialogBody .DlcGrid:not(#a) .DlcHeader {
     transition: background-color 0.15s ease-out, color 0.15s ease-out !important;
 }
 body .DialogBody .DlcGrid:not(#a) .DlcHeader:hover {
-    background-color: rgba(49, 50, 68, 0.6) !important;
+    background-color: rgba(49, 50, 68, 0.3) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.6) !important */
     color: rgb(205, 214, 244) !important;
 }
 /* The page scrolls instead of the table */
@@ -411,9 +411,18 @@ body .DialogBody .DlcGrid:not(#a) > .Panel:not(:first-child) > .Panel {
 body .DialogBody .DlcGrid:not(#a) > .Panel:last-child > .Panel {
     border-bottom: none !important;
 }
+body .DialogBody .DlcGrid:not(#a) > .Panel:not(:first-child) > .Panel { position: relative !important; border-radius: 10px !important; }
 body .DialogBody .DlcGrid:not(#a) > .Panel:not(:first-child):hover > .Panel {
-    background-color: rgba(49, 50, 68, 0.45) !important;
+    background-color: transparent !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.45) !important */
 }
+body .DialogBody .DlcGrid:not(#a) > .Panel:not(:first-child) > .Panel::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
+    opacity: 0; transition: opacity var(--mocha-hover-ms, 150ms) ease-out; pointer-events: none;
+}
+body .DialogBody .DlcGrid:not(#a) > .Panel:not(:first-child):hover > .Panel::after { opacity: 1; }
 body .DialogBody .DlcGrid:not(#a) a,
 body .DialogBody .DlcGrid:not(#a) .Name {
     color: rgb(205, 214, 244) !important;
@@ -529,7 +538,7 @@ body .DialogBody :is(._1LCoWsUrJmZHr7SVX0luaG, .BetaRow):not(#a):last-child {
     border-bottom: none !important;
 }
 body .DialogBody :is(._1LCoWsUrJmZHr7SVX0luaG, .BetaRow):not(#a):hover {
-    background: rgba(49, 50, 68, 0.45) !important;
+    background: transparent !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.45) !important */
 }
 body .DialogBody :is(._1LCoWsUrJmZHr7SVX0luaG, .BetaRow):is(.dB7T-kfL2b2b0jd9Zg9fa, .Selected):not(#a) {
     background: rgba(137, 180, 250, 0.1) !important;
@@ -541,14 +550,14 @@ body .DialogBody :is(._1LCoWsUrJmZHr7SVX0luaG, .BetaRow):not(#a)::after {
     inset: 2px !important;
     z-index: 2 !important;
     border-radius: 12px !important;
-    padding: 2px !important;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+    padding: var(--mocha-edge-w, 2px) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
     -webkit-mask-composite: xor !important;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
     mask-composite: exclude !important;
     opacity: 0 !important;
-    transition: opacity 0.15s ease-out !important;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out !important;
     pointer-events: none !important;
 }
 body .DialogBody :is(._1LCoWsUrJmZHr7SVX0luaG, .BetaRow):not(#a):hover::after {
@@ -581,7 +590,7 @@ body .DialogBody :is(._1LCoWsUrJmZHr7SVX0luaG, .BetaRow):is(.dB7T-kfL2b2b0jd9Zg9
     bottom: 2px !important;
     width: 3px !important;
     border-radius: 3px !important;
-    background: linear-gradient(180deg, rgb(137, 180, 250), rgb(203, 166, 247)) !important;
+    background: linear-gradient(180deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) !important;
 }
 body .DialogBody :is(._2d_FE9TOpHt1FsYhLEpjCp, .BetaRadioButton):not(#a) input[type="radio"],
 body .DialogBody input[type="radio"]:is(._2d_FE9TOpHt1FsYhLEpjCp, .BetaRadioButton):not(#a) {
@@ -604,7 +613,7 @@ body .DialogBody :is(._2d_FE9TOpHt1FsYhLEpjCp, .BetaRadioButton):not(#a) input[t
 body .DialogBody input[type="radio"]:is(._2d_FE9TOpHt1FsYhLEpjCp, .BetaRadioButton):not(#a):checked {
     border-color: transparent !important;
     background: radial-gradient(circle, rgb(17, 17, 27) 0 3px, transparent 3.5px) padding-box,
-        linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+        linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) border-box !important;
 }
 
 /* Private versions: mantle input and base button side by side, 8px apart */
@@ -635,7 +644,7 @@ body .DialogBody :is(._2WZcpnJsf4iRuWPaYpL_gi, .BetaAccessCodeRow):not(#a) input
     outline: none !important;
 }
 body .DialogBody :is(._2WZcpnJsf4iRuWPaYpL_gi, .BetaAccessCodeRow):not(#a) input:hover {
-    background: rgba(49, 50, 68, 0.55) !important;
+    background: rgb(24, 24, 37) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.55) !important */
 }
 body .DialogBody :is(._2WZcpnJsf4iRuWPaYpL_gi, .BetaAccessCodeRow):not(#a) input:focus {
     box-shadow: inset 0 0 0 2px rgb(137, 180, 250) !important;
@@ -661,7 +670,7 @@ body .DialogBody :is(._8mlSYPGYvvReePHSyquNs, .BetaOptIntoButton, ._1IwF6o-Z7lL4
 body .DialogBody :is(._2WZcpnJsf4iRuWPaYpL_gi, .BetaAccessCodeRow):not(#a) button:not(:disabled):hover {
     border-color: transparent !important;
     background: linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
-        var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) border-box !important;
+        var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) border-box !important;
 }
 body .DialogBody :is(._8mlSYPGYvvReePHSyquNs, .BetaOptIntoButton, ._1IwF6o-Z7lL4drKYAGGOAt, .CheckButton):not(#a):disabled,
 body .DialogBody :is(._2WZcpnJsf4iRuWPaYpL_gi, .BetaAccessCodeRow):not(#a) button:disabled {
@@ -710,14 +719,14 @@ body .Oo5JPcEk_erKEYAzYp2nY:not(#a)::after {
     inset: 0 !important;
     z-index: 2 !important;
     border-radius: inherit !important;
-    padding: 2px !important;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+    padding: var(--mocha-edge-w, 2px) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
     -webkit-mask-composite: xor !important;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
     mask-composite: exclude !important;
     opacity: 0 !important;
-    transition: opacity 0.15s ease-out !important;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out !important;
     pointer-events: none !important;
 }
 body .Oo5JPcEk_erKEYAzYp2nY:not(#a):is(:hover, ._2-svusNL8L22pzjYeV4GMS) {
@@ -790,7 +799,7 @@ body ._2pnPQKKjSPKgzPwlaXMqu_:not(#a) svg {
 body ._2pnPQKKjSPKgzPwlaXMqu_:not(#a):hover {
     border-color: transparent !important;
     background: linear-gradient(rgb(49, 50, 68), rgb(49, 50, 68)) padding-box,
-        var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) border-box !important;
+        var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) border-box !important;
 }
 
 /* Game Properties > Controller > Steam Input status.
@@ -814,7 +823,7 @@ body .DialogBody ._3lj3-GDYOlcoIFB3fFo1ko:not(#a) ._3QVsc21O3y-P2jJiD5t6-s._11Gq
     background-color: rgb(137, 180, 250) !important;
 }
 body .DialogBody ._3lj3-GDYOlcoIFB3fFo1ko:not(#a):hover {
-    background-color: rgba(49, 50, 68, 0.45) !important;
+    background-color: rgba(24, 24, 37, 0.62) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.45) !important */
 }
 body .DialogBody ._3lj3-GDYOlcoIFB3fFo1ko:not(#a)::after {
     content: "" !important;
@@ -822,15 +831,15 @@ body .DialogBody ._3lj3-GDYOlcoIFB3fFo1ko:not(#a)::after {
     inset: 0 !important;
     z-index: 2 !important;
     border-radius: inherit !important;
-    padding: 2px !important;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247))) !important;
+    padding: var(--mocha-edge-w, 2px) !important;
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)))) !important;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
     -webkit-mask-composite: xor !important;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
     mask-composite: exclude !important;
     pointer-events: none !important;
     opacity: 0 !important;
-    transition: opacity 0.15s ease-out !important;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out !important;
 }
 body .DialogBody ._3lj3-GDYOlcoIFB3fFo1ko:not(#a):hover::after {
     opacity: 1 !important;
@@ -882,12 +891,12 @@ body .DialogBody .WorkshopItemRow:not(#a)::before {
     background: linear-gradient(rgb(30, 30, 46), rgb(30, 30, 46)) padding-box, linear-gradient(rgb(69, 71, 90), rgb(69, 71, 90)) border-box !important;
 }
 body .DialogBody .WorkshopItemRow:not(#a)::after {
-    background: linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) border-box !important;
     -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0) border-box !important;
     -webkit-mask-composite: xor !important;
     mask-composite: exclude !important;
     opacity: 0 !important;
-    transition: opacity 0.15s ease-out !important;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out !important;
 }
 body .DialogBody .WorkshopItemRow:not(#a):is(:hover, :focus-within)::after {
     opacity: 1 !important;
@@ -954,7 +963,7 @@ body .DialogBody .WorkshopTopRow:not(#a) :is(.DialogInput, .SortBy) {
     background: linear-gradient(rgb(24, 24, 37), rgb(24, 24, 37)) padding-box, linear-gradient(rgb(69, 71, 90), rgb(69, 71, 90)) border-box !important;
 }
 body .DialogBody .WorkshopTopRow:not(#a) :is(.DialogInput, .SortBy):is(:hover, :focus, :focus-visible) {
-    background: linear-gradient(rgb(24, 24, 37), rgb(24, 24, 37)) padding-box, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)) border-box !important;
+    background: linear-gradient(rgb(24, 24, 37), rgb(24, 24, 37)) padding-box, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))) border-box !important;
 }
 @media (prefers-reduced-motion: reduce) {
     body .DialogBody .WorkshopItemRow:not(#a)::after,

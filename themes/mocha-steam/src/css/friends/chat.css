@@ -73,7 +73,7 @@
     box-shadow: none;
 }
 .chatTabSelector:hover {
-    background: rgb(var(--st-color-2));
+    background: rgb(var(--st-color-4)); /* fill-lock: rest fill, was rgb(var(--st-color-2)) */
 }
 .chatTabSelector .SVGIcon_DownArrowContextMenu {
     display: flex;
@@ -215,7 +215,7 @@
 }
 
 .msg._3qYm9oxf8MdyvQDJgbfCrF .msgText {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 .msg._3qYm9oxf8MdyvQDJgbfCrF .chatImageContainer .BBCodeImageWrapper {
@@ -489,14 +489,14 @@ body ._5BtHMjT9usALaSWHGugdV .u5Kx6dkUppvb-1qV4IIuy {
     display: block !important;
     position: absolute;
     inset: 0;
-    padding: 2px;
+    padding: var(--mocha-edge-w, 2px);
     border-radius: inherit;
-    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 150ms ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 .friendsui-container .chatEntry .chatEntryControls:focus-within::after,
@@ -537,7 +537,7 @@ body ._5BtHMjT9usALaSWHGugdV .u5Kx6dkUppvb-1qV4IIuy {
     display: none !important;
 }
 .friendsui-container .chatEntry .chatEntryControls .chatSubmitButton:not(.disabled):hover {
-    background: rgba(137, 180, 250, 0.14) !important;
+    /* fill-lock: background: rgba(137, 180, 250, 0.14) !important */
 }
 
 /*
@@ -659,14 +659,14 @@ body ._5BtHMjT9usALaSWHGugdV .u5Kx6dkUppvb-1qV4IIuy {
     content: "";
     position: absolute;
     inset: 0;
-    padding: 2px;
+    padding: var(--mocha-edge-w, 2px);
     border-radius: inherit;
-    background: linear-gradient(135deg, #89b4fa, #cba6f7);
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 150ms ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 .friendsui-container .ScrollToBottomButton:hover > * { color: #89b4fa !important; }

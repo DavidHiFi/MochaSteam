@@ -97,7 +97,7 @@ body.events_hub.v6 ._1e3WbBz7-mqMKmK8HnpzFF {
     background: none !important;
 }
 ._1e3WbBz7-mqMKmK8HnpzFF ._15YLDKm80opUF5Tivo7UK- ._1n4vpyqKJYF8lc1kW9fr8-:hover {
-    background-color: rgba(var(--st-mantle, 24, 24, 37), 0.4) !important;
+    background-color: none !important; /* fill-lock: rest fill, was rgba(var(--st-mantle, 24, 24, 37), 0.4) !important */
 }
 ._1e3WbBz7-mqMKmK8HnpzFF ._15YLDKm80opUF5Tivo7UK- ._1n4vpyqKJYF8lc1kW9fr8-.kJoC7bJXT-uU6GorEljio {
     background-color: rgb(var(--st-color-4)) !important;
@@ -105,7 +105,7 @@ body.events_hub.v6 ._1e3WbBz7-mqMKmK8HnpzFF {
 
 ._1e3WbBz7-mqMKmK8HnpzFF ._15YLDKm80opUF5Tivo7UK- ._1n4vpyqKJYF8lc1kW9fr8-.kJoC7bJXT-uU6GorEljio ._11O61s8Pr7CrLbKxzm9VMK,
 ._1e3WbBz7-mqMKmK8HnpzFF ._15YLDKm80opUF5Tivo7UK- ._1n4vpyqKJYF8lc1kW9fr8-.kJoC7bJXT-uU6GorEljio ._3_CIMpiaZYsgSD9rEIImZh {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -115,7 +115,7 @@ body.events_hub.v6 ._1e3WbBz7-mqMKmK8HnpzFF {
     background-color: rgb(var(--st-blue));
 }
 ._1e3WbBz7-mqMKmK8HnpzFF ._15YLDKm80opUF5Tivo7UK- ._1n4vpyqKJYF8lc1kW9fr8-:hover ._1HQl8PnDDWs3V4bob4bBNk {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -187,7 +187,7 @@ body.events_hub.v6 ._1e3WbBz7-mqMKmK8HnpzFF {
     font-size: 11px;
     font-weight: 700;
     text-transform: capitalize;
-    color: #fff;
+    color: rgb(17, 17, 27);
     background-color: rgb(var(--st-blue));
 }
 
@@ -269,7 +269,7 @@ body.events_hub.v6 ._1e3WbBz7-mqMKmK8HnpzFF {
     font-size: 28px;
     line-height: 28px;
     font-weight: 800;
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 /*^ Subtitle */
@@ -323,7 +323,7 @@ body.events_hub.v6 ._1e3WbBz7-mqMKmK8HnpzFF {
 }
 ._1e3WbBz7-mqMKmK8HnpzFF ._18npkDI3gKg9S7EeTFOj-2 ._398u23KF15gxmeH741ZSyL ._3xvUZtQ1j-pu-l2xy-lFAq:hover {
     background: unset !important;
-    background-color: rgb(var(--st-color-4)) !important;
+    background-color: rgb(var(--st-color-2)) !important; /* fill-lock: rest fill, was rgb(var(--st-color-4)) !important */
 }
 
 ._1e3WbBz7-mqMKmK8HnpzFF ._18npkDI3gKg9S7EeTFOj-2 ._3m6GW1eCeaSg9ypsv0JVD9 ._3QenzSfSDt0SQcUy8yeaD- {

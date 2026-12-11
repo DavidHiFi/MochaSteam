@@ -142,7 +142,7 @@ body .a3nhjc9lykk- {
     font-weight: 600 !important;
     line-height: unset !important;
     border-radius: var(--st-border-radius) !important;
-    color: #fff !important;
+    color: rgb(17, 17, 27) !important;
     background-color: rgb(var(--st-color-1)) !important;
 }
 
@@ -191,7 +191,7 @@ body .a3nhjc9lykk- .DOnsaVcV0Is- {
 }
 body .discount_block.no_discount .discount_prices .discount_final_price,
 body .a3nhjc9lykk-:not(:has(.MKj0TKJbfZY-[aria-label*="%"])) .DOnsaVcV0Is- {
-    color: #fff !important;
+    color: rgb(17, 17, 27) !important;
 }
 
 
@@ -511,7 +511,7 @@ html body.v6 .StoreMenuLoadingPlaceholder .PlaceholderInner {
 .dm2SGcwBwj4- .WCG-2-OYepA- .SdFPqnbn0yI- ._7gYaw-JAHLI- .cZUpBJfM-G4- .-KO7F--HeBE- {
     padding: 0;
     font-weight: 800;
-    color: #fff;
+    color: rgb(205, 214, 244);
     background: unset;
     transform: none !important;
 }
@@ -585,7 +585,7 @@ html body.v6 .StoreMenuLoadingPlaceholder .PlaceholderInner {
 .h2B3SGR_w4RWdrnsRZEcD ._16jZ3HEbtaJTl80pQINN2Y ._2GxMhpm7OC2WWXN_wjgA78 ._2Cp17yynz2h_StEQZcNnqB .NOctYARrXun3C2m8ZOA3u:hover,
 .dm2SGcwBwj4- .WCG-2-OYepA- .SdFPqnbn0yI- .S-0da5Ll-j0- .-KO7F--HeBE-:hover {
     font-weight: 600;
-    background-color: rgb(var(--st-color-3));
+    background-color: rgb(var(--st-color-4)); /* fill-lock: rest fill, was rgb(var(--st-color-3)) */
 }
 
 
@@ -604,7 +604,7 @@ html body.v6 .StoreMenuLoadingPlaceholder .PlaceholderInner {
 }
 .h2B3SGR_w4RWdrnsRZEcD ._16jZ3HEbtaJTl80pQINN2Y ._175B12uOwmeGBNcSaQFe-Z._1tJxbjNzcWSdG2hBsklCTN:hover,
 .dm2SGcwBwj4- .WCG-2-OYepA- .EYF1OQwj3TE-.u5g6D3cfJ40-:hover {
-    background-color: rgb(var(--st-blue), .4);
+    background-color: rgb(var(--st-blue), .2); /* fill-lock: rest fill, was rgb(var(--st-blue), .4) */
 }
 
 
@@ -656,7 +656,7 @@ html body.v6 .StoreMenuLoadingPlaceholder .PlaceholderInner {
 }
 .h2B3SGR_w4RWdrnsRZEcD ._16jZ3HEbtaJTl80pQINN2Y ._175B12uOwmeGBNcSaQFe-Z.qqQDu9j0LIoK-w06-JxB5:hover,
 .dm2SGcwBwj4- .WCG-2-OYepA- .EYF1OQwj3TE-.iXv7KYShgr4-:hover {
-    background-color: rgb(var(--st-green), .4);
+    background-color: rgb(var(--st-green), .2); /* fill-lock: rest fill, was rgb(var(--st-green), .4) */
 }
 
 
@@ -715,7 +715,7 @@ html body.v6 .broadcast_live_stream_icon {
     letter-spacing: 0px;
     border: 3px solid rgb(var(--st-red));
     border-radius: var(--st-border-radius);
-    color: #fff !important;
+    color: rgb(205, 214, 244) !important;
     background: unset;
     background-color: rgba(var(--st-background-rgb), 0.6);
     box-shadow: unset;
@@ -806,7 +806,7 @@ html body.v6 .ds_options>div::before {
     -webkit-font-smoothing: antialiased;
 }
 html body.v6 .ds_options>div:hover::before {
-    color: #fff;
+    color: rgb(205, 214, 244);
 }
 
 
@@ -828,16 +828,25 @@ html body.v6 .ds_options_tooltip {
 
 /** Items */
 html body.v6 .ds_options_tooltip .option {
+    position: relative;
     margin: 0;
     padding: 6px 12px;
     font-weight: 500;
     border-radius: var(--st-border-radius);
-    color: #9c9c9c;
+    color: rgb(166, 173, 200);
+    background: transparent;
 }
 html body.v6 .ds_options_tooltip .option:hover {
-    color: #fff;
-    background-color: rgb(var(--st-color-2));
+    color: rgb(205, 214, 244);
+    background: transparent !important; /* fill-lock: rest fill, was rgb(var(--st-color-2)) */
 }
+html body.v6 .ds_options_tooltip .option::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor;
+    opacity: 0; transition: opacity var(--mocha-hover-ms, 150ms) ease-out; pointer-events: none;
+}
+html body.v6 .ds_options_tooltip .option:hover::after { opacity: 1; }
 
 
 
@@ -866,7 +875,7 @@ html body.v6 .ds_owned_flag::before {
     content: "\f4dd";
     position: absolute;
     font-size: 16px;
-    color: #fff;
+    color: rgb(205, 214, 244);
     font-family: FluentSystemIcons-Filled !important;
     font-style: normal;
     font-weight: normal !important;
@@ -898,7 +907,7 @@ html body.v6 .ds_wishlist_flag::before {
     content: "\f1f6";
     position: absolute;
     font-size: 16px;
-    color: #fff;
+    color: rgb(205, 214, 244);
     font-family: FluentSystemIcons-Filled !important;
     font-style: normal;
     font-weight: normal !important;
@@ -1064,7 +1073,7 @@ html body.responsive_page #footer .rule:nth-child(1) {
     color: rgb(var(--st-text-strong, 205, 214, 244));
 }
 .btnv6_white_transparent:hover {
-    background: rgb(49, 50, 68);
+    background: rgb(49, 50, 68); /* fill-lock: rest fill, was rgb(49, 50, 68) */
     color: rgb(var(--st-text-strong, 205, 214, 244));
 }
 

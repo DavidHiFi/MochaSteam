@@ -95,7 +95,7 @@ body .market_header_bg {
     font-weight: 500;
     line-height: unset;
     border-radius: var(--st-border-radius);
-    color: #fff;
+    color: rgb(205, 214, 244);
     background: unset;
 }
 #myMarketTabs .market_tab_well_tab.market_tab_well_tab_active .market_tab_well_tab_contents {

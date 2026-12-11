@@ -152,7 +152,7 @@
     background-color: rgb(var(--st-color-2));
 }
 .Rp8QOGJ2DypeDniMnRBhr ._27A5ub1QLLIMmgywKVMg4z .l_0WJ2pzm_5Zp7gfT_UZz:hover {
-    background-color: rgb(var(--st-color-4));
+    background-color: rgb(var(--st-color-2)); /* fill-lock: rest fill, was rgb(var(--st-color-4)) */
 }
 
 /*^ Avatar */
@@ -216,7 +216,7 @@
     background-color: rgb(var(--st-color-2));
 }
 .Rp8QOGJ2DypeDniMnRBhr ._27A5ub1QLLIMmgywKVMg4z ._1mt2mPMVEDfpOhhWePy9hc:hover {
-    background-color: rgb(var(--st-color-4));
+    background-color: rgb(var(--st-color-2)); /* fill-lock: rest fill, was rgb(var(--st-color-4)) */
 }
 
 /*^ Icon */

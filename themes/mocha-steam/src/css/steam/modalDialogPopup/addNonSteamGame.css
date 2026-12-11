@@ -20,7 +20,7 @@ body .AddNonSteamGameDialog .GameRow {
 }
 
 body .AddNonSteamGameDialog .GameRow:hover {
-    background: rgb(49, 50, 68) !important;
+    background: transparent !important; /* fill-lock: rest fill, was rgb(49, 50, 68) !important */
 }
 
 body .AddNonSteamGameDialog .ThrobberText {

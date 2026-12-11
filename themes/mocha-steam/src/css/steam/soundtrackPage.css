@@ -152,7 +152,7 @@
     background-color: rgb(var(--st-color-3));
 }
 ._23zCI_59RJTWRvY-_YCFb9 ._1c7FWVusLDkD_Lv6ZB0uTY ._23WS1avBGZoqC160AY_xbC ._2TWHMJvrhtyyuTse9Rqwps.Secondary:hover {
-    background-color: rgb(var(--st-color-4));
+    background-color: rgb(var(--st-color-3)); /* fill-lock: rest fill, was rgb(var(--st-color-4)) */
 }
 
 ._23zCI_59RJTWRvY-_YCFb9 ._1c7FWVusLDkD_Lv6ZB0uTY ._23WS1avBGZoqC160AY_xbC ._2TWHMJvrhtyyuTse9Rqwps.Secondary::before {
@@ -184,7 +184,7 @@
     background-color: rgb(var(--st-blue));
 }
 ._23zCI_59RJTWRvY-_YCFb9 ._1c7FWVusLDkD_Lv6ZB0uTY ._23WS1avBGZoqC160AY_xbC ._2TWHMJvrhtyyuTse9Rqwps.Primary:hover {
-    background-color: rgb(var(--st-blue-hover));
+    background-color: rgb(var(--st-blue)); /* fill-lock: rest fill, was rgb(var(--st-blue-hover)) */
 }
 
 ._23zCI_59RJTWRvY-_YCFb9 ._1c7FWVusLDkD_Lv6ZB0uTY ._23WS1avBGZoqC160AY_xbC ._2TWHMJvrhtyyuTse9Rqwps.Primary::before {
@@ -195,7 +195,7 @@
 
     content: "\f151" !important;
     font-size: 22px;
-    color: #fff;
+    color: rgb(17, 17, 27);
     font-family: FluentSystemIcons-Filled !important;
     font-style: normal;
     font-weight: normal !important;
@@ -249,7 +249,7 @@
 }
 
 ._23zCI_59RJTWRvY-_YCFb9 ._1c7FWVusLDkD_Lv6ZB0uTY ._1s3EpCtCwCVJ-7hbeqJeWw ._1Rrhq0ynyX66fxOi1wUNXv ._2c5PPSgndVK0fC-zcQwubR:hover {
-    background-color: rgb(var(--st-color-3));
+    background-color: rgb(var(--st-color-4)); /* fill-lock: rest fill, was rgb(var(--st-color-3)) */
 }
 
 ._23zCI_59RJTWRvY-_YCFb9 ._1c7FWVusLDkD_Lv6ZB0uTY ._1s3EpCtCwCVJ-7hbeqJeWw ._1Rrhq0ynyX66fxOi1wUNXv ._2c5PPSgndVK0fC-zcQwubR.jMohEdKMbTUO-MRL-I83g {

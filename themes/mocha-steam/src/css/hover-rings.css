@@ -1,7 +1,7 @@
 /*
 & Gradient hover rings (2026-11-07 refactor)
 &
-& Every hoverable dock/control gets a 1px blue #89b4fa -> mauve #cba6f7
+& Every hoverable dock/control gets a 2px blue #89b4fa -> mauve #cba6f7
 & gradient border on hover, drawn by a mask-composite ::after ring so the
 & corner radius is respected (border-image cannot round corners). The ring
 & fades in over 150ms ease-out and paints above the resting grey inset edge.
@@ -11,7 +11,7 @@
 &   position: relative is safe on it (no absolute descendants that anchor
 &   outside the element; never on ReactVirtualized grid cells themselves).
 & - The resting edge and hover fill stay where they are; this file only adds
-&   the ring. Keep the ring 1px and the fade 150ms - matches the taskbar.
+&   the ring. Keep the ring 2px and the fade 150ms - matches the taskbar.
 */
 
 /* Positioning context for the ring. The user chip is already relative
@@ -109,18 +109,19 @@ body .TitleBarControls .st-steam-settings > div::after {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 2px;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)));
+    padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 
 body.DesktopUI ._1n7Wloe5jZ6fSuvV18NNWI:hover::after,
+body.DesktopUI ._1n7Wloe5jZ6fSuvV18NNWI._18z-3vkWndCBO5WJgFldRK::after,
 body.DesktopUI ._1BAKXmqQdWRWmWX9_CbhuY:hover::after,
 body.DesktopUI ._2EstNjFIIZm_WUSKm5Wt7n ._3sTMvhkGXqBzwhsP2-IA5P :is(.QFW0BtI4l77AFmv1xLAkx, ._3B8wRA4H7e_oSksYNqpSPv, ._2NdiftmP-B3C4LPWnNGTCB, ._25gii5r23MmAqXvLZj24tK, ._3k90ug209sE23xAMqcM74s):hover::after,
 body ._2kwFFHckg8jvnwJfg9-la8 ._18QCu-7MTzd51UpVbYysDy ._1-vlriAtKYDViAEunue4VO:hover:not(._2DpXjzK3WWsOtUWUrcuOG7)::after,
@@ -194,14 +195,14 @@ body .MillenniumSettings .DialogControlsSection:has(:is(.DialogDropDown, input, 
     inset: 0;
     z-index: 3;
     border-radius: var(--st-border-radius, 16px);
-    padding: 2px;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)));
+    padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 ._9sPoVBFyE_vE87mnZJ5aB.LeftListSizableContainer:hover::after {
@@ -220,14 +221,14 @@ body .UkR3sY319PuaUNuUWks2K.URLBar .StatusIcon::after {
     inset: 0;
     z-index: 3;
     border-radius: inherit;
-    padding: 2px;
-    background: var(--st-ring, linear-gradient(135deg, rgb(137, 180, 250), rgb(203, 166, 247)));
+    padding: var(--mocha-edge-w, 2px);
+    background: var(--st-ring, linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247))));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.15s ease-out;
+    transition: opacity var(--mocha-hover-ms, 150ms) ease-out;
     pointer-events: none;
 }
 body .UkR3sY319PuaUNuUWks2K.URLBar:hover::after,
@@ -250,7 +251,7 @@ body .UkR3sY319PuaUNuUWks2K.URLBar ._2m_orETo6AghzAnc0sISCt.URLBarText {
 }
 body .UkR3sY319PuaUNuUWks2K.URLBar ._2m_orETo6AghzAnc0sISCt.URLBarText:hover,
 body .UkR3sY319PuaUNuUWks2K.URLBar .StatusIcon:hover {
-    background: rgba(49, 50, 68, 0.85) !important;
+    background: rgba(49, 50, 68, 0.55) !important; /* fill-lock: rest fill, was rgba(49, 50, 68, 0.85) !important */
     color: rgb(var(--st-text-strong, 205, 214, 244)) !important;
 }
 body .UkR3sY319PuaUNuUWks2K.URLBar ._2m_orETo6AghzAnc0sISCt.URLBarText .URL {
