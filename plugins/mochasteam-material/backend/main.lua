@@ -125,21 +125,45 @@ end
 -- The frontend calls this after every focus change.
 local MAIN_BACKDROP = 3 -- DWMWA_SYSTEMBACKDROP_TYPE: 3 = acrylic
 local MAIN_REST_COLOUR = 0x002E1E1E -- COLORREF (0x00BBGGRR) for #1E1E2E
+-- Seamless Controls runs inside steam.exe and rewrites every backdrop request from this
+-- process to its own blur-behind (backdrop 0), which frosted the caption over the solid
+-- page. A private copy of dwmapi.dll is not hooked, so the main window's calls go there.
+local function load_direct_dwm()
+    local dir = (os.getenv('LOCALAPPDATA') or '') .. '\\MochaSteam'
+    local copy = dir .. '\\dwmapi-direct.dll'
+    local ok, lib = pcall(function()
+        local src = assert(io.open((os.getenv('SystemRoot') or 'C:\\Windows') .. '\\System32\\dwmapi.dll', 'rb'))
+        local bytes = src:read('*a'); src:close()
+        local have = io.open(copy, 'rb')
+        local same = have and have:read('*a') == bytes
+        if have then have:close() end
+        if not same then
+            pcall(ffi.cdef, 'int CreateDirectoryA(const char*, void*);')
+            kernel32.CreateDirectoryA(dir, nil)
+            local out = assert(io.open(copy, 'wb')); out:write(bytes); out:close()
+        end
+        return ffi.load(copy)
+    end)
+    if ok then return lib end
+    logger:info('Private dwmapi copy unavailable, using the shared one: ' .. tostring(lib))
+    return dwmapi
+end
+local dwm_direct = load_direct_dwm()
 function apply_main_window_material()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
     if hwnd == nil or not is_steam_helper(hwnd) then return false end
     local off = ffi.new('MochaAccent[1]', {{0, 0, 0, 0}})
     user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, off, ffi.sizeof(off[0])}))
     local dark = ffi.new('int[1]', 1)
-    dwmapi.DwmSetWindowAttribute(hwnd, 20, dark, 4)
+    dwm_direct.DwmSetWindowAttribute(hwnd, 20, dark, 4)
     local front = user32.GetForegroundWindow() == hwnd
     local edge = front and -1 or 0
     local margins = ffi.new('MochaMargins', {edge, edge, edge, edge})
     local backdrop = ffi.new('int[1]', front and MAIN_BACKDROP or 1)
     local caption = ffi.new('unsigned long[1]', front and 0xFFFFFFFE or MAIN_REST_COLOUR)
-    local ok = dwmapi.DwmExtendFrameIntoClientArea(hwnd, margins) == 0
-    ok = dwmapi.DwmSetWindowAttribute(hwnd, 38, backdrop, 4) == 0 and ok
-    return dwmapi.DwmSetWindowAttribute(hwnd, 35, caption, 4) == 0 and ok
+    local ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, margins) == 0
+    ok = dwm_direct.DwmSetWindowAttribute(hwnd, 38, backdrop, 4) == 0 and ok
+    return dwm_direct.DwmSetWindowAttribute(hwnd, 35, caption, 4) == 0 and ok
 end
 
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the
