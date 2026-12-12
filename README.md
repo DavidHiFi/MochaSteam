@@ -1,69 +1,73 @@
 <div align="center">
 
-<img src=".github/assets/preview.png" alt="The Steam library in Mocha Steam: a rounded game sidebar, the Store, Library and Community pill in the top bar, and a grid of rounded game covers on dark Catppuccin Mocha" width="100%">
-
 # Mocha Steam
 
-**A Catppuccin Mocha theme for the Steam client on [Millennium](https://steambrew.app), with frosted menus and glass.**
+**A Catppuccin Mocha theme for the Steam client on Millennium, with frosted menus and glass.**
 
-The theme, its desktop fixes plugin, and a setup script that copies my whole Millennium setup: every plugin, the theme and my settings.
+<h6>
+  <a href="#install">Install</a>
+  ·
+  <a href="#features">Features</a>
+  ·
+  <a href="https://discord.gg/PETWgTfS9x">Discord</a>
+  ·
+  <a href="https://github.com/DavidHiFi/MochaSteam/releases">Releases</a>
+</h6>
 
-<a href="https://github.com/DavidHiFi/MochaSteam/releases/latest">
-<img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20DOWNLOAD%20LATEST%20RELEASE-2EA043?style=for-the-badge&labelColor=161B22" alt="Download the latest release" height="42">
-</a>
-<a href="https://discord.gg/PETWgTfS9x">
-<img src="https://img.shields.io/badge/JOIN%20THE%20DISCORD-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=161B22" alt="Join the Discord server" height="42">
-</a>
+<img src="https://raw.githubusercontent.com/DavidHiFi/.github/main/assets/mocha-bar.svg" width="100%" height="6" alt="">
 
 <br><br>
 
-<img src="https://img.shields.io/github/v/release/DavidHiFi/MochaSteam?style=flat-square&label=version&color=8957E5&labelColor=161B22" alt="Latest version">
-<img src="https://img.shields.io/github/downloads/DavidHiFi/MochaSteam/total?style=flat-square&label=downloads&color=1F6FEB&labelColor=161B22" alt="Total downloads">
-<img src="https://img.shields.io/badge/platform-Steam%20(Millennium)%20%7C%20Windows-DB6D28?style=flat-square&labelColor=161B22" alt="Platform: Steam with Millennium on Windows">
-<a href="https://github.com/DavidHiFi/MochaSteam/releases/latest"><img src="https://img.shields.io/badge/scanned-VirusTotal%20%2B%20SHA--256-394EFF?style=flat-square&logo=virustotal&logoColor=white&labelColor=161B22" alt="Every release file is scanned on VirusTotal and listed with its SHA-256 checksum"></a>
+<a href="https://github.com/DavidHiFi/MochaSteam/stargazers"><img src="https://img.shields.io/github/stars/DavidHiFi/MochaSteam?style=for-the-badge&label=stars&colorA=313244&colorB=b4befe&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBkPSJNMjM1LjI0LDg0LjM4bC0yOC4wNiwyMy42OCw4LjU2LDM1LjM5YTEzLjM0LDEzLjM0LDAsMCwxLTUuMDksMTMuOTEsMTMuNTQwLDEzLjU0MCwwLDAsMS0xNSwuNjlMMTY0LDEzOWwtMzEuNjUsMTkuMDZhMTMuNTEsMTMuNTEsMCwwLDEtMTUtLjY5LDEzLjMyLDEzLjMyMCwwLDAsMS01LjEtMTMuOTFsOC41Ni0zNS4zOUw5Mi43Niw4NC4zOGExMy4zOSwxMy4zOSwwLDAsMSw3LjY2LTIzLjU4bDM2Ljk0LTIuOTIwLDE0LjIxLTMzLjY2YTEzLjUxLDEzLjUxLDAsMCwxLDI0Ljg2LDBsMTQuMjEsMzMuNjYsMzYuOTQsMi45MmExMy4zOSwxMy4zOSwwLDAsMSw3LjY2LDIzLjU4Wk04OC4xMSwxMTEuODlhOCw4LDAsMCwwLTExLjMyLDBMMTguMzQsMTcwLjM0YTgsOCwwLDAsMCwxMS4zMiwxMS4zMmw1OC40NS01OC40NUE4LDgsMCwwLDAsODguMTEsMTExLjg5Wm0tLjUsNjEuMTlMMzQuMzQsMjI2LjM0YTgsOCwwLDAsMCwxMS4zMiwxMS4zMmw1My4yNi01My4yN2E4LDgsMCwwLDAtMTEuMzEtMTEuMzFabTczLTEtNTQuMjksNTQuMjhhOCw4LDAsMCwwLDExLjMyLDExLjMyMGw1NC4yOC01NC4yOGE4LDgsMCwwLDAtMTEuMzEtMTEuMzJaIiBzdHlsZT0iZmlsbDojQ0RENkY0OyIvPjwvc3ZnPg==" alt="GitHub stars"></a>
+<a href="https://github.com/DavidHiFi/MochaSteam/releases/latest"><img src="https://img.shields.io/github/v/release/DavidHiFi/MochaSteam?style=for-the-badge&label=release&colorA=313244&colorB=a6e3a1&logo=github&logoColor=cdd6f4" alt="Latest release"></a>
+<a href="https://github.com/DavidHiFi/MochaSteam/releases"><img src="https://img.shields.io/github/downloads/DavidHiFi/MochaSteam/total?style=for-the-badge&label=downloads&colorA=313244&colorB=89b4fa&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBkPSJNMjI0LDE0NHY2NGE4LDgsMCwwLDEtOCw4SDQwYTgsOCwwLDAsMS04LThWMTQ0YTgsOCwwLDAsMSwxNiwwdjU2SDIwOFYxNDRhOCw4LDAsMCwxLDE2LDBabS0xMDEuNjYsNS42NmE4LDgsMCwwLDAsMTEuMzIsMGw0MC00MGE4LDgsMCwwLDAtMTEuMzItMTEuMzJMMTM2LDEyNC42OVYzMmE4LDgsMCwwLDAtMTYsMHY5Mi42OUw5My42Niw5OC4zNGE4LDgsMCwwLDAtMTEuMzIsMTEuMzJaIiBzdHlsZT0iZmlsbDojQ0RENkY0OyIvPjwvc3ZnPg==" alt="Total downloads"></a>
+<br>
+<a href="https://discord.gg/PETWgTfS9x"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FPETWgTfS9x%3Fwith_counts%3Dtrue&query=%24.approximate_presence_count&suffix=%20online&label=chat&style=for-the-badge&colorA=313244&color=cba6f7&logo=discord&logoColor=cdd6f4" alt="People online in the Discord server"></a>
+<img src="https://img.shields.io/badge/platform-Steam%20%28Millennium%29%20%7C%20Windows-fab387?style=for-the-badge&colorA=313244&logo=steam&logoColor=cdd6f4" alt="Platform: Steam with Millennium on Windows">
+<a href="https://github.com/DavidHiFi/MochaSteam/releases/latest"><img src="https://img.shields.io/badge/scanned-VirusTotal-94e2d5?style=for-the-badge&colorA=313244&logo=virustotal&logoColor=cdd6f4" alt="Every release file is scanned on VirusTotal and listed with its SHA-256 checksum"></a>
+
+<br><br>
+
+<p>A Mocha theme for Steam on Millennium, with frosted menus and a desktop fixes plugin. There is also a setup script that copies my whole Millennium setup: every plugin, the theme and my settings.</p>
+
+<a href="https://github.com/DavidHiFi/MochaSteam/releases/latest"><img src="https://img.shields.io/badge/download-latest%20release-a6e3a1?style=for-the-badge&colorA=313244&logo=github&logoColor=cdd6f4" alt="Download the latest release" height="40"></a>
+<a href="https://discord.gg/PETWgTfS9x"><img src="https://img.shields.io/badge/join%20the%20discord-Davey%20Jones'%20Locker-b4befe?style=for-the-badge&colorA=313244&logo=discord&logoColor=cdd6f4" alt="Join the Discord server" height="40"></a>
+
+<br><br>
+
+<img src=".github/assets/preview.png" alt="The Steam library in Mocha Steam: a rounded game sidebar, the Store, Library and Community pill in the top bar, and a grid of rounded game covers on dark Catppuccin Mocha" width="100%">
 
 </div>
 
----
-
-## Installation
-
-### Theme and desktop fixes plugin
+## Install
 
 1. Install [Millennium](https://docs.steambrew.app/users/getting-started/installation).
 2. [Download the latest release](https://github.com/DavidHiFi/MochaSteam/releases/latest) and extract it.
 3. Exit Steam.
-4. In the extracted folder, run:
-
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Apply -Configure
-   ```
-
+4. In the extracted folder, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Apply -Configure`.
 5. Start Steam. Mocha Steam is selected and MochaSteam Desktop Fixes is on.
 
-Without `-Apply`, `install.ps1` only shows what it would do. Add `-SteamPath 'D:\Steam'` if Steam lives somewhere else.
+<details>
+<summary><b>My whole setup, in one command</b></summary>
 
-### The whole setup
+<br>
 
-This copies my exact setup. It installs Millennium if it is missing, the theme, 23 plugins, my theme options and my plugin settings. Run it in Windows PowerShell:
+This copies my exact setup: Millennium if it is missing, the theme, 23 plugins, my theme options and my plugin settings. Run it in Windows PowerShell:
 
 ```powershell
 irm https://raw.githubusercontent.com/DavidHiFi/MochaSteam/main/setup/Install-MochaSetup.ps1 | iex
 ```
 
-1. If Millennium is missing, the official Millennium installer opens. Click through it.
+1. If Millennium is missing, the official installer opens. Click through it.
 2. The script closes Steam, installs everything and merges your Millennium config after backing it up.
 3. Start Steam when it finishes.
-4. Install the three plugins listed under [Three plugins to install by hand](#notes) to match my setup exactly.
+4. Install the three plugins under "Three plugins by hand" to match my setup exactly.
 
-To read the plan before anything changes, download the script and run it in audit mode:
+To see the plan before anything changes, download [the script](https://raw.githubusercontent.com/DavidHiFi/MochaSteam/main/setup/Install-MochaSetup.ps1) and run it with `-Audit`.
 
-```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/DavidHiFi/MochaSteam/main/setup/Install-MochaSetup.ps1 -OutFile Install-MochaSetup.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-MochaSetup.ps1 -Audit
-```
+Both scripts take `-SteamPath 'D:\Steam'` for a Steam folder elsewhere.
 
-Add `-SteamPath 'D:\Steam'` for a Steam folder elsewhere, or `-SkipMillenniumInstall` to stop the script from starting the Millennium installer.
+</details>
 
 <details>
 <summary><b>Theme only, by hand</b></summary>
@@ -81,55 +85,30 @@ Leave **Mica & Acrylic plugin support** off this way. The frosted menu windows c
 
 ## Features
 
-### Look
-
-- **Catppuccin Mocha:** the Mocha palette with blue and mauve accents, across Library, Store, Community, settings, friends and chat.
-- **Rounded controls:** cards, menus, dropdowns, buttons and the library frame keep their corners.
-- **Hover rings:** every hover gets the same 2px blue to mauve edge, with no jump in size.
-- **Frosted menus:** menus, dropdowns, tooltips, dialogs and the sticky Store bar blur what sits behind them.
-- **Fluent icons:** one icon set across the top bar, user panel and plugin buttons.
-
-### Library
-
-- **Tidy rows:** game icons, ProtonDB dots and non-Steam entries line up in one column.
-- **Resizable sidebar:** drag its edge, and the width is kept.
-- **Library frame:** the sidebar, the Downloads bar and the user panel sit inside one frame below the top bar.
-- **Downloads sidebar:** your games list stays beside the Downloads page.
-- **Narrow windows:** the top bar keeps its pills lined up when you shrink Steam.
-
-### Options and plugins
-
-- **SpaceTheme options:** sidebar position and hover mode, fonts, window controls, an auto-hide menu, gift-card visibility and favourite-friend status backgrounds.
-- **Plugin styling:** matching looks for plugins such as Size on Disk, ProtonDB badges, HLTB and Extendium.
-- **Desktop fixes plugin:** real Windows frosted glass behind Steam's separate menus and desktop pop-ups, and Friends stays closed at startup.
-
-### Setup script
-
-- **Plugins:** installs 23 plugins at the versions pinned in [setup/manifest.json](setup/manifest.json), and turns on the same ones I use.
-- **Settings:** copies my theme options, colours, Millennium settings and every plugin's settings, merged into yours.
-- **No personal data:** no keys, logins, friend lists, play history or file paths are included.
-- **Safe re-runs:** backs up your config and keeps plugin data such as the Gratitude friend list.
-
-## Notes
+- Catppuccin Mocha colours with blue and mauve accents across Library, Store, Community, settings, friends and chat.
+- Rounded cards, menus, dropdowns, buttons and library frame.
+- The same 2px blue to mauve edge on every hover, with no jump in size.
+- Frosted menus, dropdowns, tooltips, dialogs and the sticky Store bar.
+- Fluent icons across the top bar, user panel and plugin buttons.
+- A tidy library: aligned rows, a resizable sidebar and one frame below the top bar.
+- SpaceTheme options for sidebar position, fonts, window controls, an auto-hide menu and more.
+- A setup script that installs 23 pinned plugins and copies my theme and plugin settings.
 
 > [!IMPORTANT]
-> **The see-through main window needs more than this repo.** Frosted menus and pop-ups need Windows 11 with transparency effects on. On my PC the main window is see-through thanks to a Windhawk title bar mod as well. Without one, turn off **Mica & Acrylic plugin support** in the theme options and the main window is a solid dark theme.
+> Frosted menus and pop-ups need Windows 11 with transparency effects on. A see-through main window also needs a Windhawk title bar mod, as on my PC. Without one, turn off **Mica & Acrylic plugin support** and the main window is solid dark.
 
 > [!NOTE]
-> **Fonts are not included.** The default font is Be Vietnam Pro. Install it, or pick a font you have in the theme options.
-
-> [!NOTE]
-> **One repo since November 2026.** This repo was called millennium-stuff, and the theme used to sit in a second repo with `skin.json` at its root. Both are here now. The old setup command and old millennium-stuff links still work.
+> Fonts are not included. The default is Be Vietnam Pro: install it, or pick a font you have in the theme options.
 
 > [!WARNING]
-> **Steam updates can break parts of the theme.** Selectors and popup behavior change between Steam versions. [Open an issue](https://github.com/DavidHiFi/MochaSteam/issues/new) with a screenshot and your Steam and Millennium versions when something looks wrong.
+> Steam updates can break parts of the theme. [Open an issue](https://github.com/DavidHiFi/MochaSteam/issues/new) with a screenshot and your Steam and Millennium versions when something looks wrong.
 
 <details>
-<summary><b>Three plugins to install by hand</b></summary>
+<summary><b>Three plugins by hand</b></summary>
 
 <br>
 
-These plugins publish no license, so this repo does not include their code. Install each one from Millennium's plugin store, or from its repository at the commit below. Millennium enables them once they are in place, because the config already lists them.
+These plugins publish no license, so this repo does not include their code. Install each one from Millennium's plugin store, or from its repository at the commit below. Millennium turns them on once they are in place, because the config already lists them.
 
 | Plugin | Repository | Commit |
 | --- | --- | --- |
@@ -150,7 +129,7 @@ The auto-accept plugin turns off a Steam safety prompt for custom launch argumen
 - **Personal data:** Steam friend lists, Gratitude data, non-Steam playtime sessions, the list of installed Windows apps and proxy settings stay on my PC.
 - **Steam's own state:** your account, library and window positions are not part of the setup.
 
-Every plugin with its source and version is listed in [NOTICE.md](NOTICE.md).
+Every plugin with its source and version is in [NOTICE.md](NOTICE.md).
 
 </details>
 
@@ -168,15 +147,15 @@ Every plugin with its source and version is listed in [NOTICE.md](NOTICE.md).
 | `configs/` | An example Millennium config and the SpaceTheme commit the theme is synced to. |
 | `docs/` | Notes on the theme and where its glass comes from. |
 
+This repo was called millennium-stuff until November 2026, and the theme used to sit in a second repo. The old links still work.
+
 </details>
 
 ## Contributing
 
-Reports of Steam updates that break the theme help the most, with a screenshot, along with pull requests for pages the theme misses and fixes to the setup script.
+Reports of Steam updates that break the theme help most, with a screenshot, along with pull requests for pages the theme misses and fixes to the setup script.
 
-<a href="CONTRIBUTING.md">
-<img src="https://img.shields.io/badge/%F0%9F%A4%9D%20HOW%20TO%20CONTRIBUTE-8957E5?style=for-the-badge&labelColor=161B22" alt="How to contribute" height="36">
-</a>
+<a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/how%20to%20contribute-f5c2e7?style=for-the-badge&colorA=313244&logo=github&logoColor=cdd6f4" alt="How to contribute" height="32"></a>
 
 ## Star history
 
@@ -222,11 +201,16 @@ Built on [Millennium](https://github.com/SteamClientHomebrew/Millennium), with p
 
 ## Disclaimers
 
-Most of this project's code was developed with AI coding agents, mainly Claude Code, with some work from OpenCode and Halo Sparks. I checked each theme change on my own Steam client. The theme started as SpaceEnergy's SpaceTheme, and the plugins belong to their authors.
+Most of the code was written with AI coding agents (Claude Code, OpenCode and Halo Sparks), with me checking each theme change on my own Steam client. The theme started as SpaceEnergy's SpaceTheme, and the plugins belong to their authors.
 
 My changes are MIT, see [LICENSE](LICENSE). SpaceTheme keeps its MIT license in `themes/mocha-steam/`, and every plugin keeps its own license.
 
 <div align="center">
+
 <br>
-<sub>Not affiliated with Valve or Steam Client Homebrew. Requires Steam on Windows and <a href="https://steambrew.app">Millennium</a>.</sub>
+
+<img src="https://raw.githubusercontent.com/DavidHiFi/.github/main/assets/mocha-bar.svg" width="100%" height="6" alt="">
+
+<sub>Made by <a href="https://github.com/DavidHiFi">DavidHiFi</a> · <a href="LICENSE">MIT</a> · Not affiliated with Valve or Steam Client Homebrew. Needs Steam on Windows and <a href="https://steambrew.app">Millennium</a>.</sub>
+
 </div>
