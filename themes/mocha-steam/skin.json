@@ -1373,6 +1373,10 @@
             "TargetJs": "src/js/utils.js"
         },
         {
+            "MatchRegexString": ".*",
+            "TargetJs": "src/js/rice-caret.js"
+        },
+        {
             "MatchRegexString": "^Steam$",
             "TargetCss": "src/css/libraryroot.custom.css",
             "TargetJs": "src/js/libraryroot.custom.js"
@@ -1413,8 +1417,7 @@
         },
         {
             "MatchRegexString": "^notificationtoasts_",
-            "TargetCss": "src/css/notifications.custom.css",
-            "TargetJs": "src/css/notifications.custom.js"
+            "TargetCss": "src/css/notifications.custom.css"
         },
         {
             "MatchRegexString": ".Rp8QOGJ2DypeDniMnRBhr",
