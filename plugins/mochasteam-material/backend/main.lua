@@ -210,9 +210,13 @@ function apply_main_window_material()
     local edge = glass and -1 or 0
     ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {edge, edge, edge, edge})) == 0 and ok
     if glass then
-        ok = accent(4, hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)) and ok
+        local tint = hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)
+        ok = accent(4, tint) and ok
         ok = attr(35, 0xFFFFFFFE) and ok
-        return ok and 'glass' or false
+        -- The page tint comes back with the alpha so the theme can paint the same
+        -- Mocha tint over the page's blur: caption and page stay one sheet.
+        local alpha = math.floor(tint / 0x1000000) / 255
+        return ok and string.format('glass:%.2f', alpha) or false
     end
     ok = attr(35, hex(s.main_solid, SETTINGS_DEFAULTS.main_solid)) and ok
     return ok and 'solid' or false

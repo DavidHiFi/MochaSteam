@@ -253,16 +253,17 @@ html.MillenniumWindow_SteamBrowser .dm2SGcwBwj4- .WCG-2-OYepA- {
 }
 
 /* Main window: solid Mocha base until the add-on confirms the dark glass sheet (blur
-   behind plus Mocha-tinted acrylic) under the title bar and the page, then the page goes
-   clear (html.mocha-main-glass) so one frosted sheet runs from the top edge down, the same
-   in front and behind. The tint is the add-on's main_tint setting.
+   behind plus Mocha-tinted acrylic) under the title bar and the page, then the page takes
+   the same Mocha tint as the caption (html.mocha-main-glass) so one frosted sheet runs from
+   the top edge down, the same in front and behind. The tint is the add-on's main_tint
+   setting: the plugin passes its alpha as --mocha-main-tint.
    --mocha-main-fill (r, g, b) is the solid colour; keep it equal to the add-on's main_solid. */
 html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image: none !important;
     background-color: rgb(var(--mocha-main-fill, 30, 30, 46)) !important;
 }
 html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL {
-    background-color: transparent !important;
+    background-color: rgba(var(--mocha-main-fill, 30, 30, 46), var(--mocha-main-tint, 0.8)) !important;
 }
 /* Small windows in front: their title bar frost is lighter, so the tint drops to match
    (html.mocha-win-active comes from the mochasteam-material plugin on focus and blur). */

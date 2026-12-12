@@ -61,8 +61,15 @@ async function initialize() {
         let look = false;
         try { look = await Millennium.callServerMethod(pluginName, 'apply_main_window_material', {}); }
         catch (error) { console.error('[mochasteam-material]', error); }
-        // The backend's string comes back JSON-quoted ('"glass"').
-        const glass = typeof look === 'string' && look.replace(/"/g, '') === 'glass';
+        // The backend's string comes back JSON-quoted ('"glass"' or '"glass:0.80"').
+        // The alpha is the main_tint strength: the page paints the same Mocha tint
+        // over its blur so the caption and the page read as one sheet.
+        const value = typeof look === 'string' ? look.replace(/"/g, '') : '';
+        const match = /^glass(?::([\d.]+))?$/.exec(value);
+        const glass = !!match;
+        try {
+            if (match && match[1]) mainWin?.document?.documentElement?.style.setProperty('--mocha-main-tint', match[1]);
+        } catch (e) { console.error('[mochasteam-material]', e); }
         try { mainWin?.document?.documentElement?.classList.toggle('mocha-main-glass', glass); } catch (e) {}
     };
     const scheduleMain = () => {
