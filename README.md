@@ -85,7 +85,7 @@ Leave **Mica & Acrylic plugin support** off this way. The frosted menu windows c
 
 ## Features
 
-- Catppuccin Mocha colours with blue and mauve accents across Library, Store, Community, settings, friends and chat.
+- Catppuccin Mocha colours with blue and mauve accents across the whole Steam client.
 - Rounded cards, menus, dropdowns, buttons and library frame.
 - The same 2px blue to mauve edge on every hover, with no jump in size.
 - Frosted menus, dropdowns, tooltips, dialogs and the sticky Store bar.
