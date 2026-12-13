@@ -209,6 +209,9 @@ function apply_main_window_material()
     ok = dwm_direct.DwmEnableBlurBehindWindow(hwnd, blur) == 0 and ok
     local edge = glass and -1 or 0
     ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {edge, edge, edge, edge})) == 0 and ok
+    -- No DWM border colour: the client-edge line DWM draws under the caption
+    -- (bright seam at the title bar join, owner's grab 2026-12-13) goes away.
+    ok = attr(34, 0xFFFFFFFE) and ok
     if glass then
         local tint = hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)
         ok = accent(4, tint) and ok
