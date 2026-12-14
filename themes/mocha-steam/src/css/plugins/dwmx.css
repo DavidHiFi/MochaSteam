@@ -272,6 +272,13 @@ html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL 
 html.MillenniumWindow_MainSteamWindow.mocha-main-glass.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL {
     background-color: rgba(var(--mocha-main-fill, 30, 30, 46), min(1, calc(var(--mocha-main-tint, 0.8) + 0.12))) !important;
 }
+/* Shelf and nav section bands go clear so the glass sheet runs straight through them:
+   their mantle fills (about 0.55 to 0.58 alpha) sat darker than the page tint around
+   them and read as cutoff bands across the main area (owner, 2026-12-14). */
+html.MillenniumWindow_MainSteamWindow ._2aw5aUUo3lrK6wxJb4_ms5,
+html.MillenniumWindow_MainSteamWindow ._1bq4x9pa4-9RLY-dXWUZTp {
+    background-color: transparent !important;
+}
 /* Small windows in front: their title bar frost is lighter, so the tint drops to match
    (html.mocha-win-active comes from the mochasteam-material plugin on focus and blur). */
 html.ModalDialogPopup.mocha-glass-caption.mocha-win-active body:not(.ContextMenuPopupBody) {
