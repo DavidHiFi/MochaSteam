@@ -22,6 +22,8 @@ typedef struct { unsigned long flags; int enable; void* region; int transition; 
 long DwmEnableBlurBehindWindow(void*, const MochaBlurBehind*);
 void* CreateRectRgn(int, int, int, int);
 int DeleteObject(void*);
+void* LoadImageA(void*, const char*, unsigned int, int, int, unsigned int);
+long SendMessageTimeoutA(void*, unsigned int, unsigned long, long, unsigned int, unsigned int, unsigned long*);
 ]]
 local user32 = ffi.load('user32')
 local gdi32 = ffi.load('gdi32')
@@ -188,6 +190,32 @@ local function load_direct_dwm()
     return dwmapi
 end
 local dwm_direct = load_direct_dwm()
+-- The title bar pill reads ICON_SMALL2 first; the icon swap mod only replaces ICON_BIG
+-- and ICON_SMALL, so the pill kept the stock Steam logo. Put the Mocha Steam icon on
+-- all three slots here (the same .ico the icon mod wrote), once per window apply.
+local steam_icon_small, steam_icon_big, steam_icon_tried = nil, nil, false
+local function apply_steam_icon(hwnd)
+    if not steam_icon_tried then
+        steam_icon_tried = true
+        local path = (os.getenv('LOCALAPPDATA') or '') .. '\\Mocha Steam\\Steam-Mocha.ico'
+        local f = io.open(path, 'rb')
+        if f then
+            f:close()
+            steam_icon_small = user32.LoadImageA(nil, path, 1, 16, 16, 0x10) -- LR_LOADFROMFILE
+            steam_icon_big = user32.LoadImageA(nil, path, 1, 32, 32, 0x10)
+        end
+    end
+    if steam_icon_small == nil and steam_icon_big == nil then return end
+    local result = ffi.new('unsigned long[1]')
+    local function set_icon(kind, icon)
+        if icon ~= nil and icon ~= 0 then
+            user32.SendMessageTimeoutA(hwnd, 0x80, kind, ffi.cast('long', icon), 0x2, 2000, result) -- WM_SETICON, SMTO_ABORTIFHUNG
+        end
+    end
+    set_icon(2, steam_icon_big or steam_icon_small) -- ICON_SMALL2: the pill reads this first
+    set_icon(0, steam_icon_small or steam_icon_big) -- ICON_SMALL
+    set_icon(1, steam_icon_big or steam_icon_small) -- ICON_BIG
+end
 function apply_main_window_material()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
     if hwnd == nil or not is_steam_helper(hwnd) then return false end
@@ -212,6 +240,7 @@ function apply_main_window_material()
     -- No DWM border colour: the client-edge line DWM draws under the caption
     -- (bright seam at the title bar join, owner's grab 2026-12-13) goes away.
     ok = attr(34, 0xFFFFFFFE) and ok
+    pcall(apply_steam_icon, hwnd)
     if glass then
         local tint = hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)
         ok = accent(4, tint) and ok
