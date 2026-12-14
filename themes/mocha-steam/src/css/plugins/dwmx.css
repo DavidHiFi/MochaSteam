@@ -267,9 +267,10 @@ html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL 
 }
 /* In front the blur behind the page is brighter, so the same tint reads lighter than the
    nav band below it (owner's grab 2026-12-13: page top 49,49,67 against nav 34,34,50).
-   Front only: raise the tint so the page top joins the nav band. */
+   Front only: full tint so the page top lands on the solid caption colour and the
+   nav band. */
 html.MillenniumWindow_MainSteamWindow.mocha-main-glass.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL {
-    background-color: rgba(var(--mocha-main-fill, 30, 30, 46), min(1, calc(var(--mocha-main-tint, 0.8) + 0.12))) !important;
+    background-color: rgba(var(--mocha-main-fill, 30, 30, 46), min(1, calc(var(--mocha-main-tint, 0.8) + 0.2))) !important;
 }
 /* Small windows in front: their title bar frost is lighter, so the tint drops to match
    (html.mocha-win-active comes from the mochasteam-material plugin on focus and blur). */

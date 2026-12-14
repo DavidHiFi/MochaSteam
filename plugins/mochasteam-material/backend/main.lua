@@ -215,7 +215,10 @@ function apply_main_window_material()
     if glass then
         local tint = hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)
         ok = accent(4, tint) and ok
-        ok = attr(35, 0xFFFFFFFE) and ok
+        -- Caption takes the solid colour, not the glass: the frosted caption showed the
+        -- wallpaper gradient through the tint (owner's front grabs: 62,63,81 fading to
+        -- 47,48,61 over a flat page), so the bar never blended. The page keeps its glass.
+        ok = attr(35, hex(s.main_solid, SETTINGS_DEFAULTS.main_solid)) and ok
         -- The page tint comes back with the alpha so the theme can paint the same
         -- Mocha tint over the page's blur: caption and page stay one sheet.
         local alpha = math.floor(tint / 0x1000000) / 255
