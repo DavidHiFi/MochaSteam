@@ -119,19 +119,31 @@ body.st-has-library ._1_yS5UP7el0aN4vntx3dx ._3vCzSrrXZzZjVJFZNg9SGu:hover {
     box-shadow: inset 0 0 0 2px var(--st-edge, rgba(69, 71, 90, 0.9)) !important;
 }
 
-/* SGDB (easygrid) sits beside the sort dropdowns: same chip and resting edge.
-   Its stock border matched its own fill, so it looked borderless. */
-body .ShowcaseHeader .easygrid-button {
+/* SGDB (easygrid) sits beside the sort dropdowns: same chip and resting edge
+   as the Installed and sort-by chips beside it: dark mocha fill, pill radius,
+   inset edge ring, readable text. Only the wrapper div is stripped bare; the
+   button inside it is the chip. The older easygrid build puts the
+   .easygrid-button class on the button itself, so style that shape too. */
+body .ShowcaseHeader div.easygrid-button {
     background: none !important;
     border: 0 !important;
     box-shadow: none !important;
 }
-body .ShowcaseHeader .easygrid-button .DialogButton {
+body .ShowcaseHeader .easygrid-button .DialogButton,
+body .ShowcaseHeader .DialogButton.easygrid-button {
     background: rgba(24, 24, 37, 0.55) !important;
     border: 0 !important;
     border-radius: 999px !important;
     box-shadow: inset 0 0 0 2px var(--st-edge, rgba(69, 71, 90, 0.9)) !important;
     box-sizing: border-box !important;
+    color: #cdd6f4 !important;
+    height: 25px !important;
+    min-height: 0 !important;
+    line-height: 25px !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    width: auto !important;
+    min-width: 50px !important;
 }
 
 /* One SGDB button only. easygrid checks for its button before React has drawn
@@ -151,14 +163,17 @@ body .ShowcaseHeader .DialogDropDown_CurrentDisplay {
    the controls beside it, instead of a flat light-grey slab. */
 body .ShowcaseHeader .Rule {
     margin-inline-start: 8px !important;
-    border-radius: 999px;
-    background-color: var(--st-edge, rgba(49, 50, 68, 0.9)) !important;
+    border-radius: 999px !important;
+    background-color: rgba(24, 24, 37, 0.55) !important; /* dark mocha chip fill, same as the SGDB and sort chips */
+    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(69, 71, 90, 0.9)) !important;
 }
 body .ShowcaseHeader:hover .Rule {
-    background-color: var(--st-edge, rgba(49, 50, 68, 0.9)) !important; /* fill-lock: rest fill, was rgba(var(--st-panel), var(--st-panel-opacity)) !important */
+    background-color: rgba(24, 24, 37, 0.55) !important;
+    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(69, 71, 90, 0.9)) !important;
 }
 body .ShowcaseHeader .Rule:hover {
-    background-color: var(--st-edge, rgba(49, 50, 68, 0.9)) !important; /* fill-lock: rest fill, was rgba(var(--st-panel-hover), var(--st-panel-opacity)) !important */
+    background-color: rgba(24, 24, 37, 0.55) !important;
+    box-shadow: inset 0 0 0 2px var(--st-edge, rgba(69, 71, 90, 0.9)) !important;
 }
 body .ShowcaseHeader .DragHandle {
     stroke: rgba(166, 173, 200, 0.7);
@@ -265,6 +280,19 @@ html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-color: rgb(var(--mocha-main-fill, 35, 35, 51)) !important;
 }
 html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL {
+    /* The caption is blur with a thin tint: lighter than the page's own glass, so a tint
+       collar could never reach it (measured caption 50,51,68 against page 37,38,54 at
+       every tint below 0.10). A 6% white film over a clear collar matches it to within
+       1 point (tuned live 2026-12-15), then fades into the glass tint by 64px. */
+    background-image:
+        linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.06) 0,
+            rgba(255, 255, 255, 0.06) 10px,
+            rgba(255, 255, 255, 0) 64px),
+        linear-gradient(to bottom,
+            rgba(var(--mocha-main-fill, 35, 35, 51), 0) 0,
+            rgba(var(--mocha-main-fill, 35, 35, 51), 0) 10px,
+            rgba(var(--mocha-main-fill, 35, 35, 51), var(--mocha-main-tint, 0.8)) 64px) !important;
     background-color: rgba(var(--mocha-main-fill, 35, 35, 51), var(--mocha-main-tint, 0.8)) !important;
 }
 /* The page tint is the same in front and behind (the add-on's main_tint): the glass
