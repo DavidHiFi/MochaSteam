@@ -257,13 +257,15 @@ html.MillenniumWindow_SteamBrowser .dm2SGcwBwj4- .WCG-2-OYepA- {
    the same Mocha tint as the caption (html.mocha-main-glass) so one frosted sheet runs from
    the top edge down, the same in front and behind. The tint is the add-on's main_tint
    setting: the plugin passes its alpha as --mocha-main-tint.
-   --mocha-main-fill (r, g, b) is the solid colour; keep it equal to the add-on's main_solid. */
+   --mocha-main-fill (r, g, b) is the solid colour as DWM renders it: the caption colour
+   #1E1E2E lands at about (35,35,51) over the accent, so the fill fallback matches that
+   rendered tone, not the raw setting value. */
 html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image: none !important;
-    background-color: rgb(var(--mocha-main-fill, 30, 30, 46)) !important;
+    background-color: rgb(var(--mocha-main-fill, 35, 35, 51)) !important;
 }
 html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL {
-    background-color: rgba(var(--mocha-main-fill, 30, 30, 46), var(--mocha-main-tint, 0.8)) !important;
+    background-color: rgba(var(--mocha-main-fill, 35, 35, 51), var(--mocha-main-tint, 0.8)) !important;
 }
 /* In front the blur behind the page is brighter, so the same tint reads lighter than the
    nav band below it (owner's grab 2026-12-13: page top 49,49,67 against nav 34,34,50).
@@ -271,7 +273,7 @@ html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL 
    caption 35,35,51 against page 31,31,47 at 0.92; 0.95 closes it) while keeping the
    glass moving under it (a full 1.0 flattening read as no glass at all). */
 html.MillenniumWindow_MainSteamWindow.mocha-main-glass.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL {
-    background-color: rgba(var(--mocha-main-fill, 30, 30, 46), min(1, calc(var(--mocha-main-tint, 0.8) + 0.15))) !important;
+    background-color: rgba(var(--mocha-main-fill, 35, 35, 51), min(1, calc(var(--mocha-main-tint, 0.8) + 0.15))) !important;
 }
 /* Shelf and nav section bands go clear so the glass sheet runs straight through them:
    their mantle fills (about 0.55 to 0.58 alpha) sat darker than the page tint around
