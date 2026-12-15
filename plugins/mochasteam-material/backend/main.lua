@@ -17,6 +17,7 @@ long DwmExtendFrameIntoClientArea(void*, const MochaMargins*);
 typedef struct { long left; long top; long right; long bottom; } MochaRect;
 int GetWindowRect(void*, MochaRect*);
 int GetWindowTextLengthA(void*);
+int IsIconic(void*);
 void* GetForegroundWindow(void);
 typedef struct { unsigned long flags; int enable; void* region; int transition; } MochaBlurBehind;
 long DwmEnableBlurBehindWindow(void*, const MochaBlurBehind*);
@@ -265,6 +266,22 @@ function is_main_window_active()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
     if hwnd == nil or not is_steam_helper(hwnd) then return false end
     return user32.GetForegroundWindow() == hwnd
+end
+
+-- Focus, position and iconic state in one string, so the frontend can reassert
+-- the glass after any of them changes (the T3 keepMaterial pattern): other mods
+-- can leave the backdrop stale across focus, move and cloak cycles.
+function main_window_state()
+    local hwnd = user32.FindWindowA('SDL_app', 'Steam')
+    if hwnd == nil or not is_steam_helper(hwnd) then return '0:0,0,0,0:1' end
+    local active = user32.GetForegroundWindow() == hwnd and 1 or 0
+    local rect = ffi.new('MochaRect[1]')
+    local rs = '0,0,0,0'
+    if user32.GetWindowRect(hwnd, rect) ~= 0 then
+        rs = string.format('%d,%d,%d,%d', rect[0].left, rect[0].top, rect[0].right, rect[0].bottom)
+    end
+    local iconic = user32.IsIconic(hwnd) ~= 0 and 1 or 0
+    return string.format('%d:%s:%d', active, rs, iconic)
 end
 
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the

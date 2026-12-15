@@ -75,7 +75,7 @@ async function initialize() {
     };
     const scheduleMain = () => {
         cancelMain();
-        cancelMain = burst(applyMain, [0, 40, 160, 600]);
+        cancelMain = burst(applyMain, [0, 450, 1400, 2500]);
     };
     const onMainWindow = win => {
         if (!win || watched.has(win)) return;
@@ -84,11 +84,16 @@ async function initialize() {
         for (const type of ['focus', 'blur']) win.addEventListener(type, () => { markActive(win); scheduleMain(); });
         markActive(win);
         // The main page never reports DOM focus (hasFocus stays false in front), so
-        // ask the backend which window is in front and poll it.
+        // poll the backend for OS focus, position and iconic state. Any change
+        // reasserts the glass (the T3 keepMaterial pattern): focus, move and
+        // cloak cycles can leave the backdrop stale.
+        let lastState = '';
         const pollActive = () => {
-            call('is_main_window_active').then(active => {
-                try { win.document.documentElement.classList.toggle('mocha-win-active', active); } catch (e) {}
-            });
+            Millennium.callServerMethod(pluginName, 'main_window_state', {}).then(raw => {
+                const state = typeof raw === 'string' ? raw.replace(/"/g, '') : '';
+                try { win.document.documentElement.classList.toggle('mocha-win-active', state.startsWith('1:')); } catch (e) {}
+                if (state && state !== lastState) { lastState = state; scheduleMain(); }
+            }).catch(() => {});
         };
         pollActive();
         setInterval(pollActive, 700);
