@@ -23,6 +23,11 @@ typedef struct { unsigned long flags; int enable; void* region; int transition; 
 long DwmEnableBlurBehindWindow(void*, const MochaBlurBehind*);
 void* CreateRectRgn(int, int, int, int);
 int DeleteObject(void*);
+void* GetStockObject(int);
+int GetClientRect(void*, MochaRect*);
+void* GetDC(void*);
+int ReleaseDC(void*, void*);
+int FillRect(void*, const MochaRect*, void*);
 void* LoadImageA(void*, const char*, unsigned int, int, int, unsigned int);
 long SendMessageTimeoutA(void*, unsigned int, unsigned long, long, unsigned int, unsigned int, unsigned long*);
 ]]
@@ -229,6 +234,17 @@ function apply_main_window_material()
     local function attr(id, value)
         return dwm_direct.DwmSetWindowAttribute(hwnd, id, ffi.new('unsigned long[1]', value), 4) == 0
     end
+    local function clear_client_gdi(target)
+        if target == nil then return end
+        local rc = ffi.new('MochaRect[1]')
+        if user32.GetClientRect(target, rc) ~= 0 then
+            local dc = user32.GetDC(target)
+            if dc ~= nil then
+                user32.FillRect(dc, rc, gdi32.GetStockObject(4)) -- BLACK_BRUSH (RGB 0,0,0 alpha 0)
+                user32.ReleaseDC(target, dc)
+            end
+        end
+    end
     local ok = attr(38, 1) -- no system backdrop: type 3 and 4 draw flat grey here
     ok = attr(20, 1) and ok -- dark title bar
     ok = attr(33, 2) and ok -- rounded corners
@@ -238,17 +254,26 @@ function apply_main_window_material()
     local blur = ffi.new('MochaBlurBehind', {glass and 3 or 1, glass and 1 or 0, region, 0})
     ok = dwm_direct.DwmEnableBlurBehindWindow(hwnd, blur) == 0 and ok
     if region ~= nil then gdi32.DeleteObject(region) end
-    local edge = glass and -1 or 0
-    ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {edge, edge, edge, edge})) == 0 and ok
     pcall(apply_steam_icon, hwnd)
     if glass then
         local tint = hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)
         ok = accent(4, tint) and ok
+        ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {-1, -1, -1, -1})) == 0 and ok
         -- Transparent caption colour (DWMWA_COLOR_NONE) so the native title bar and
         -- the clear page share one unbroken sheet of dark frosted glass.
         ok = attr(35, 0xFFFFFFFE) and ok
+        -- Wipe any GDI background paint (e.g. #1E1E2E alpha=0) on the client DC so DWM
+        -- does not add it onto the acrylic backdrop.
+        clear_client_gdi(hwnd)
+        local cef = user32.FindWindowExA(hwnd, nil, 'CefBrowserWindow', nil)
+        if cef ~= nil then
+            clear_client_gdi(cef)
+            local chrome = user32.FindWindowExA(cef, nil, 'Chrome_WidgetWin_1', nil)
+            if chrome ~= nil then clear_client_gdi(chrome) end
+        end
         return ok and 'glass' or false
     end
+    ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {0, 0, 0, 0})) == 0 and ok
     ok = attr(35, hex(s.main_solid, SETTINGS_DEFAULTS.main_solid)) and ok
     return ok and 'solid' or false
 end
