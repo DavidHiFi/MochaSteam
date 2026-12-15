@@ -281,6 +281,14 @@ html.MillenniumWindow_MainSteamWindow.mocha-main-glass.mocha-win-active ._1ENHEs
     background-image: none !important;
     background-color: transparent !important;
 }
+/* While the window is dragged (mochasteam-material sets html.mocha-dragging from
+   mouse capture), every CSS blur pass re-renders per frame and tears the moving
+   window. The native acrylic sheet underneath stays; only the page's own filters
+   are dropped for the length of the drag. */
+html.MillenniumWindow_MainSteamWindow.mocha-dragging * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
 /* The page tint is the same in front and behind (the add-on's main_tint): the glass
    must stay visible over the whole main area, as on the other riced apps. Raising the
    tint in front to chase the caption tone flattened the page and killed the blur

@@ -91,7 +91,12 @@ async function initialize() {
                 // Mouse capture means the modal drag loop is running: hold every
                 // reassert until it ends, DWM calls mid-drag tear the repaint.
                 const capturing = parts[3] === '1';
-                try { win.document.documentElement.classList.toggle('mocha-win-active', active); } catch (e) {}
+                // During a drag the page drops its own blur passes and holds the
+                // highlight class (dwmx.css: html.mocha-dragging turns off filters).
+                try {
+                    win.document.documentElement.classList.toggle('mocha-dragging', capturing);
+                    if (!capturing) win.document.documentElement.classList.toggle('mocha-win-active', active);
+                } catch (e) {}
                 // Cheap reassert on focus change only (caption colour, backdrop type,
                 // frame): no accent toggle, so no flicker. Guards against the title-bar
                 // mod repainting the caption flat on focus if its Steam exclusion is lost.
