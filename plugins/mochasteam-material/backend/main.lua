@@ -235,17 +235,8 @@ function apply_main_window_material(force_reset)
     local function attr(id, value)
         return dwm_direct.DwmSetWindowAttribute(hwnd, id, ffi.new('unsigned long[1]', value), 4) == 0
     end
-    local function clear_client_gdi(target)
-        if target == nil then return end
-        local rc = ffi.new('MochaRect[1]')
-        if user32.GetClientRect(target, rc) ~= 0 then
-            local dc = user32.GetDC(target)
-            if dc ~= nil then
-                user32.FillRect(dc, rc, gdi32.GetStockObject(4)) -- BLACK_BRUSH (RGB 0,0,0 alpha 0)
-                user32.ReleaseDC(target, dc)
-            end
-        end
-    end
+    -- No GDI FillRect wipe: painting the client black (pass 24) coincided with the
+    -- window going pitch black during drags, so the black fill is gone for good.
     local ok = attr(38, 1) -- no system backdrop: type 3 and 4 draw flat grey here
     ok = attr(20, 1) and ok -- dark title bar
     ok = attr(33, 2) and ok -- rounded corners
@@ -263,11 +254,29 @@ function apply_main_window_material(force_reset)
     if glass then
         local tint = hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)
         ok = accent(4, tint) and ok
+        -- The page content lives in the CEF child window, not the SDL parent, and
+        -- DWM's drag snapshot only carries the surfaces with their own backdrops.
+        -- Parent-only glass left the drag snapshot a flat matte (black with the old
+        -- GDI fill, pale without it). Give the child its own backdrop too: blur
+        -- behind plus a light crust tint (25% alpha, same colour, so the page does
+        -- not double-darken under the parent tint). Reset only, like the parent blur.
+        if reset then
+            local cef = user32.FindWindowExA(hwnd, nil, 'CefBrowserWindow', nil)
+            if cef ~= nil then
+                local child_tint = (tint % 0x1000000) + 0x40000000
+                local ca = ffi.new('MochaAccent[1]', {{4, 2, child_tint, 0}})
+                user32.SetWindowCompositionAttribute(cef, ffi.new('MochaComposition', {19, ca, ffi.sizeof(ca[0])}))
+                local cregion = gdi32.CreateRectRgn(0, 0, -1, -1)
+                local cblur = ffi.new('MochaBlurBehind', {3, 1, cregion, 0})
+                dwm_direct.DwmEnableBlurBehindWindow(cef, cblur)
+                if cregion ~= nil then gdi32.DeleteObject(cregion) end
+                dwm_direct.DwmSetWindowAttribute(cef, 38, ffi.new('unsigned long[1]', 1), 4)
+            end
+        end
         ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {-1, -1, -1, -1})) == 0 and ok
         -- Transparent caption colour (DWMWA_COLOR_NONE) so the native title bar and
         -- the clear page share one unbroken sheet of dark frosted glass.
         ok = attr(35, 0xFFFFFFFE) and ok
-        if reset then clear_client_gdi(hwnd) end
         return ok and 'glass' or false
     end
     ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {0, 0, 0, 0})) == 0 and ok
