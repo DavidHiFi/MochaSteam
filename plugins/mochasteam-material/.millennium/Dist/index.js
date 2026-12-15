@@ -88,21 +88,26 @@ async function initialize() {
                 const active = parts[0] === '1';
                 const rect = parts[1] || '';
                 const iconic = parts[2] === '1';
+                // Mouse capture means the modal drag loop is running: hold every
+                // reassert until it ends, DWM calls mid-drag tear the repaint.
+                const capturing = parts[3] === '1';
                 try { win.document.documentElement.classList.toggle('mocha-win-active', active); } catch (e) {}
                 // Cheap reassert on focus change only (caption colour, backdrop type,
                 // frame): no accent toggle, so no flicker. Guards against the title-bar
                 // mod repainting the caption flat on focus if its Steam exclusion is lost.
-                if (lastActive !== null && active !== lastActive && !iconic) applyMain(false);
+                if (!capturing && lastActive !== null && active !== lastActive && !iconic) applyMain(false);
                 lastActive = active;
                 if (wasIconic && !iconic) {
                     wasIconic = false;
-                    movePending = false;
                     lastRect = rect;
+                    if (capturing) { movePending = true; return; }
+                    movePending = false;
                     scheduleMain(true);
                     return;
                 }
                 wasIconic = iconic;
                 if (iconic) return;
+                if (capturing) { movePending = true; lastRect = rect; return; }
                 if (lastRect && rect !== lastRect) {
                     movePending = true;
                 } else if (movePending) {

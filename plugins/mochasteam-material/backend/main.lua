@@ -19,6 +19,7 @@ int GetWindowRect(void*, MochaRect*);
 int GetWindowTextLengthA(void*);
 int IsIconic(void*);
 void* GetForegroundWindow(void);
+void* GetCapture(void);
 typedef struct { unsigned long flags; int enable; void* region; int transition; } MochaBlurBehind;
 long DwmEnableBlurBehindWindow(void*, const MochaBlurBehind*);
 void* CreateRectRgn(int, int, int, int);
@@ -245,10 +246,8 @@ function apply_main_window_material(force_reset)
     -- restore from tray. Doing it on focus or drag flickers and can leave the window black.
     if reset then
         accent(0, 0)
-        local region = glass and gdi32.CreateRectRgn(0, 0, -1, -1) or nil
-        local blur = ffi.new('MochaBlurBehind', {glass and 3 or 1, glass and 1 or 0, region, 0})
-        ok = dwm_direct.DwmEnableBlurBehindWindow(hwnd, blur) == 0 and ok
-        if region ~= nil then gdi32.DeleteObject(region) end
+        -- No DwmEnableBlurBehindWindow here any more: the accent acrylic already
+        -- blurs, and the extra whole-window blur passes smeared drags (pass 28).
     end
     pcall(apply_steam_icon, hwnd)
     if glass then
@@ -266,10 +265,8 @@ function apply_main_window_material(force_reset)
                 local child_tint = (tint % 0x1000000) + 0x40000000
                 local ca = ffi.new('MochaAccent[1]', {{4, 2, child_tint, 0}})
                 user32.SetWindowCompositionAttribute(cef, ffi.new('MochaComposition', {19, ca, ffi.sizeof(ca[0])}))
-                local cregion = gdi32.CreateRectRgn(0, 0, -1, -1)
-                local cblur = ffi.new('MochaBlurBehind', {3, 1, cregion, 0})
-                dwm_direct.DwmEnableBlurBehindWindow(cef, cblur)
-                if cregion ~= nil then gdi32.DeleteObject(cregion) end
+                -- Accent only on the child too: its blur-behind pass doubled the
+                -- per-frame blur cost during drags and smeared the moving window.
                 dwm_direct.DwmSetWindowAttribute(cef, 38, ffi.new('unsigned long[1]', 1), 4)
             end
         end
@@ -297,7 +294,7 @@ end
 -- can leave the backdrop stale across focus, move and cloak cycles.
 function main_window_state()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
-    if hwnd == nil or not is_steam_helper(hwnd) then return '0:0,0,0,0:1' end
+    if hwnd == nil or not is_steam_helper(hwnd) then return '0:0,0,0,0:1:0' end
     local active = user32.GetForegroundWindow() == hwnd and 1 or 0
     local rect = ffi.new('MochaRect[1]')
     local rs = '0,0,0,0'
@@ -305,7 +302,10 @@ function main_window_state()
         rs = string.format('%d,%d,%d,%d', rect[0].left, rect[0].top, rect[0].right, rect[0].bottom)
     end
     local iconic = user32.IsIconic(hwnd) ~= 0 and 1 or 0
-    return string.format('%d:%s:%d', active, rs, iconic)
+    -- Capture flag: set while the window owns the mouse (the modal drag loop).
+    -- The frontend holds its reassert calls off during that window (pass 28).
+    local capturing = user32.GetCapture() == hwnd and 1 or 0
+    return string.format('%d:%s:%d:%d', active, rs, iconic, capturing)
 end
 
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the
