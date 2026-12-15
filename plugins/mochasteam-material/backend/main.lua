@@ -134,7 +134,7 @@ end
 -- The frontend calls this after every focus change.
 local SETTINGS_DEFAULTS = {
     main_glass = 'on',        -- on: dark frosted glass. off: solid main_solid colour
-    main_tint = 'CC2E1E1E',   -- glass tint, AABBGGRR: CC = 80% of Mocha base #1E1E2E
+    main_tint = '8C1B1111',   -- house glass tint, AABBGGRR: 8C = 55% of Mocha crust #11111B
     main_solid = '2E1E1E',    -- solid colour, BBGGRR (#1E1E2E)
 }
 local SETTINGS_TEXT = [[
@@ -142,8 +142,8 @@ local SETTINGS_TEXT = [[
 ; Delete a line (or this file) to get its default back.
 ; main_glass: on = dark frosted glass over title bar and page, off = solid colour
 main_glass=on
-; main_tint: glass tint as AABBGGRR hex. AA is strength: 99 lighter, CC default, E6 darker
-main_tint=CC2E1E1E
+; main_tint: glass tint as AABBGGRR hex. Default 8C1B1111 (crust #11111B at 55%)
+main_tint=8C1B1111
 ; main_solid: colour when main_glass is off, BBGGRR hex
 main_solid=2E1E1E
 ]]
@@ -231,30 +231,23 @@ function apply_main_window_material()
     end
     local ok = attr(38, 1) -- no system backdrop: type 3 and 4 draw flat grey here
     ok = attr(20, 1) and ok -- dark title bar
-    accent(0, 0)
-    -- DWM_BB_ENABLE only, no region: an empty region is undefined and left patches
-    -- of the window unblurred. No region blurs the whole window.
-    local blur = ffi.new('MochaBlurBehind', {glass and 1 or 0, glass and 1 or 0, nil, 0})
+    ok = attr(33, 2) and ok -- rounded corners
+    ok = attr(34, 0xFFFFFFFE) and ok -- no DWM client-edge border line
+    accent(0, 0) -- off first so DWM rebuilds the blur cleanly after long uptime
+    local region = glass and gdi32.CreateRectRgn(0, 0, -1, -1) or nil
+    local blur = ffi.new('MochaBlurBehind', {glass and 3 or 1, glass and 1 or 0, region, 0})
     ok = dwm_direct.DwmEnableBlurBehindWindow(hwnd, blur) == 0 and ok
+    if region ~= nil then gdi32.DeleteObject(region) end
     local edge = glass and -1 or 0
     ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {edge, edge, edge, edge})) == 0 and ok
-    -- No DWM border colour: the client-edge line DWM draws under the caption
-    -- (bright seam at the title bar join, owner's grab 2026-12-13) goes away.
-    ok = attr(34, 0xFFFFFFFE) and ok
     pcall(apply_steam_icon, hwnd)
     if glass then
         local tint = hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)
         ok = accent(4, tint) and ok
-        -- Caption takes the solid colour, not the glass: the frosted caption showed the
-        -- wallpaper gradient through the tint (owner's front grabs: 62,63,81 fading to
-        -- 47,48,61 over a flat page), so the bar never blended. The page keeps its glass.
-        ok = attr(35, hex(s.main_solid, SETTINGS_DEFAULTS.main_solid)) and ok
-        -- The page tint comes back with the alpha so the theme can paint the same
-        -- Mocha tint over the page's blur: caption and page stay one sheet.
-        -- The fill colour rides along so the page tint matches the accent colour.
-        local alpha = math.floor(tint / 0x1000000) / 255
-        local fill = string.format('%d,%d,%d', tint % 256, math.floor(tint / 256) % 256, math.floor(tint / 65536) % 256)
-        return ok and string.format('glass:%.2f:%s', alpha, fill) or false
+        -- Transparent caption colour (DWMWA_COLOR_NONE) so the native title bar and
+        -- the clear page share one unbroken sheet of dark frosted glass.
+        ok = attr(35, 0xFFFFFFFE) and ok
+        return ok and 'glass' or false
     end
     ok = attr(35, hex(s.main_solid, SETTINGS_DEFAULTS.main_solid)) and ok
     return ok and 'solid' or false

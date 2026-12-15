@@ -267,49 +267,19 @@ html.MillenniumWindow_SteamBrowser .dm2SGcwBwj4- .WCG-2-OYepA- {
     backdrop-filter: none !important;
 }
 
-/* Main window: solid Mocha base until the add-on confirms the dark glass sheet (blur
-   behind plus Mocha-tinted acrylic) under the title bar and the page, then the page takes
-   the same Mocha tint as the caption (html.mocha-main-glass) so one frosted sheet runs from
-   the top edge down, the same in front and behind. The tint is the add-on's main_tint
-   setting: the plugin passes its alpha as --mocha-main-tint.
-   --mocha-main-fill (r, g, b) is the solid colour as DWM renders it: the caption colour
-   #1E1E2E lands at about (35,35,51) over the accent, so the fill fallback matches that
-   rendered tone, not the raw setting value. */
+/* Main window: solid Mocha base until the add-on confirms the house glass sheet
+   (DWMWA_SYSTEMBACKDROP_TYPE=1, blur-behind, acrylic accent with crust #11111B at 55%,
+   caption colour none) under the title bar and the page, then the page goes completely
+   clear (html.mocha-main-glass) so one unbroken frosted sheet runs from the top edge
+   down, identical in front and behind with no stacked CSS tint or collar seam. */
 html.MillenniumWindow_MainSteamWindow ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image: none !important;
-    background-color: rgb(var(--mocha-main-fill, 35, 35, 51)) !important;
+    background-color: rgb(var(--mocha-main-fill, 30, 30, 46)) !important;
 }
-html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL {
-    /* The caption is blur with a thin tint: lighter than the page's own glass, so a tint
-       collar could never reach it (measured caption 50,51,68 against page 37,38,54 at
-       every tint below 0.10). A 6% white film over a clear collar matches it to within
-       1 point (tuned live 2026-12-15), then fades into the glass tint by 64px. */
-    background-image:
-        linear-gradient(to bottom,
-            rgba(255, 255, 255, 0.06) 0,
-            rgba(255, 255, 255, 0.06) 10px,
-            rgba(255, 255, 255, 0) 64px),
-        linear-gradient(to bottom,
-            rgba(var(--mocha-main-fill, 35, 35, 51), 0) 0,
-            rgba(var(--mocha-main-fill, 35, 35, 51), 0) 10px,
-            rgba(var(--mocha-main-fill, 35, 35, 51), var(--mocha-main-tint, 0.8)) 64px) !important;
-    background-color: rgba(var(--mocha-main-fill, 35, 35, 51), var(--mocha-main-tint, 0.8)) !important;
-}
-/* In front the caption renders near-black (about 19,19,25 over the dark wallpaper;
-   measured 2026-12-15) while the frosty band under it sits much lighter, leaving a
-   step at the join. A dark film over the top rows lands them on the caption,
-   fading into the glass tint below the menu row so the frost stays. The plugin
-   polls the backend for OS focus (the page itself never reports DOM focus). */
+html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL,
 html.MillenniumWindow_MainSteamWindow.mocha-main-glass.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL {
-    background-image:
-        linear-gradient(to bottom,
-            rgba(18, 18, 25, 0.9) 0,
-            rgba(18, 18, 25, 0.9) 12px,
-            rgba(18, 18, 25, 0) 56px),
-        linear-gradient(to bottom,
-            rgba(var(--mocha-main-fill, 35, 35, 51), 0) 0,
-            rgba(var(--mocha-main-fill, 35, 35, 51), 0) 10px,
-            rgba(var(--mocha-main-fill, 35, 35, 51), var(--mocha-main-tint, 0.8)) 64px) !important;
+    background-image: none !important;
+    background-color: transparent !important;
 }
 /* The page tint is the same in front and behind (the add-on's main_tint): the glass
    must stay visible over the whole main area, as on the other riced apps. Raising the

@@ -61,21 +61,13 @@ async function initialize() {
         let look = false;
         try { look = await Millennium.callServerMethod(pluginName, 'apply_main_window_material', {}); }
         catch (error) { console.error('[mochasteam-material]', error); }
-        // The backend's string comes back JSON-quoted ('"glass"' or '"glass:0.80"').
-        // The alpha is the main_tint strength: the page paints the same Mocha tint
-        // over its blur so the caption and the page read as one sheet.
         const value = typeof look === 'string' ? look.replace(/"/g, '') : '';
-        const match = /^glass(?::([\d.]+)(?::(\d+,\d+,\d+))?)?$/.exec(value);
-        const glass = !!match;
-        try {
-            if (match && match[1]) mainWin?.document?.documentElement?.style.setProperty('--mocha-main-tint', match[1]);
-            if (match && match[3]) mainWin?.document?.documentElement?.style.setProperty('--mocha-main-fill', match[3]);
-        } catch (e) { console.error('[mochasteam-material]', e); }
+        const glass = value === 'glass' || value.startsWith('glass:');
         try { mainWin?.document?.documentElement?.classList.toggle('mocha-main-glass', glass); } catch (e) {}
     };
     const scheduleMain = () => {
         cancelMain();
-        cancelMain = burst(applyMain, [0, 450, 1400, 2500]);
+        cancelMain = burst(applyMain, [0, 450, 1400]);
     };
     const onMainWindow = win => {
         if (!win || watched.has(win)) return;
@@ -92,7 +84,10 @@ async function initialize() {
             Millennium.callServerMethod(pluginName, 'main_window_state', {}).then(raw => {
                 const state = typeof raw === 'string' ? raw.replace(/"/g, '') : '';
                 try { win.document.documentElement.classList.toggle('mocha-win-active', state.startsWith('1:')); } catch (e) {}
-                if (state && state !== lastState) { lastState = state; scheduleMain(); }
+                if (state && state !== lastState) {
+                    lastState = state;
+                    if (!state.endsWith(':1')) scheduleMain();
+                }
             }).catch(() => {});
         };
         pollActive();
