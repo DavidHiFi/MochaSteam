@@ -57,43 +57,67 @@ async function initialize() {
     // backend confirms the glass sheet (html.mocha-main-glass); otherwise it stays solid.
     let cancelMain = () => {};
     let mainWin = null;
-    const applyMain = async () => {
+    const applyMain = async (forceReset = false) => {
         let look = false;
-        try { look = await Millennium.callServerMethod(pluginName, 'apply_main_window_material', {}); }
+        try { look = await Millennium.callServerMethod(pluginName, 'apply_main_window_material', { force_reset: forceReset }); }
         catch (error) { console.error('[mochasteam-material]', error); }
         const value = typeof look === 'string' ? look.replace(/"/g, '') : '';
         const glass = value === 'glass' || value.startsWith('glass:');
         try { mainWin?.document?.documentElement?.classList.toggle('mocha-main-glass', glass); } catch (e) {}
     };
-    const scheduleMain = () => {
+    const scheduleMain = (forceReset = false) => {
         cancelMain();
-        cancelMain = burst(applyMain, [0, 450, 1400]);
+        cancelMain = burst(() => applyMain(forceReset), forceReset ? [0, 600] : [250]);
     };
     const onMainWindow = win => {
         if (!win || watched.has(win)) return;
         watched.add(win);
         mainWin = win;
-        for (const type of ['focus', 'blur']) win.addEventListener(type, () => { markActive(win); scheduleMain(); });
-        markActive(win);
-        // The main page never reports DOM focus (hasFocus stays false in front), so
-        // poll the backend for OS focus, position and iconic state. Any change
-        // reasserts the glass (the T3 keepMaterial pattern): focus, move and
-        // cloak cycles can leave the backdrop stale.
-        let lastState = '';
-        const pollActive = () => {
+        // Never toggle glass on focus/blur or mid-drag: that causes focus flicker and
+        // pitch-black drag glitches. Only full-reset on startup or restore from tray,
+        // and silently reassert (without accent-off) once a move/resize has settled.
+        let lastRect = '';
+        let wasIconic = false;
+        let movePending = false;
+        let lastActive = null;
+        const pollState = () => {
             Millennium.callServerMethod(pluginName, 'main_window_state', {}).then(raw => {
                 const state = typeof raw === 'string' ? raw.replace(/"/g, '') : '';
-                try { win.document.documentElement.classList.toggle('mocha-win-active', state.startsWith('1:')); } catch (e) {}
-                if (state && state !== lastState) {
-                    lastState = state;
-                    if (!state.endsWith(':1')) scheduleMain();
+                if (!state) return;
+                const parts = state.split(':');
+                const active = parts[0] === '1';
+                const rect = parts[1] || '';
+                const iconic = parts[2] === '1';
+                try { win.document.documentElement.classList.toggle('mocha-win-active', active); } catch (e) {}
+                // Cheap reassert on focus change only (caption colour, backdrop type,
+                // frame): no accent toggle, so no flicker. Guards against the title-bar
+                // mod repainting the caption flat on focus if its Steam exclusion is lost.
+                if (lastActive !== null && active !== lastActive && !iconic) applyMain(false);
+                lastActive = active;
+                if (wasIconic && !iconic) {
+                    wasIconic = false;
+                    movePending = false;
+                    lastRect = rect;
+                    scheduleMain(true);
+                    return;
                 }
+                wasIconic = iconic;
+                if (iconic) return;
+                if (lastRect && rect !== lastRect) {
+                    movePending = true;
+                } else if (movePending) {
+                    movePending = false;
+                    applyMain(false);
+                }
+                lastRect = rect;
             }).catch(() => {});
         };
-        pollActive();
-        setInterval(pollActive, 700);
-        win.document.addEventListener('visibilitychange', scheduleMain);
-        scheduleMain();
+        pollState();
+        setInterval(pollState, 700);
+        win.document.addEventListener('visibilitychange', () => {
+            if (!win.document.hidden) scheduleMain(true);
+        });
+        scheduleMain(true);
     };
     // Small windows (game properties, settings, dialogs): the same glass caption as the
     // main window. The page takes the caption's tint (html.mocha-glass-caption) only once the

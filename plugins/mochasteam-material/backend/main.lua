@@ -222,11 +222,12 @@ local function apply_steam_icon(hwnd)
     set_icon(0, steam_icon_small or steam_icon_big) -- ICON_SMALL
     set_icon(1, steam_icon_big or steam_icon_small) -- ICON_BIG
 end
-function apply_main_window_material()
+function apply_main_window_material(force_reset)
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
     if hwnd == nil or not is_steam_helper(hwnd) then return false end
     local s = read_settings()
     local glass = s.main_glass ~= 'off'
+    local reset = force_reset == true or force_reset == 'true' or force_reset == 1
     local function accent(state, colour)
         local a = ffi.new('MochaAccent[1]', {{state, state == 0 and 0 or 2, colour, 0}})
         return user32.SetWindowCompositionAttribute(hwnd, ffi.new('MochaComposition', {19, a, ffi.sizeof(a[0])})) ~= 0
@@ -249,11 +250,15 @@ function apply_main_window_material()
     ok = attr(20, 1) and ok -- dark title bar
     ok = attr(33, 2) and ok -- rounded corners
     ok = attr(34, 0xFFFFFFFE) and ok -- no DWM client-edge border line
-    accent(0, 0) -- off first so DWM rebuilds the blur cleanly after long uptime
-    local region = glass and gdi32.CreateRectRgn(0, 0, -1, -1) or nil
-    local blur = ffi.new('MochaBlurBehind', {glass and 3 or 1, glass and 1 or 0, region, 0})
-    ok = dwm_direct.DwmEnableBlurBehindWindow(hwnd, blur) == 0 and ok
-    if region ~= nil then gdi32.DeleteObject(region) end
+    -- Only toggle accent off-then-on and clear the parent client DC on initial load or
+    -- restore from tray. Doing it on focus or drag flickers and can leave the window black.
+    if reset then
+        accent(0, 0)
+        local region = glass and gdi32.CreateRectRgn(0, 0, -1, -1) or nil
+        local blur = ffi.new('MochaBlurBehind', {glass and 3 or 1, glass and 1 or 0, region, 0})
+        ok = dwm_direct.DwmEnableBlurBehindWindow(hwnd, blur) == 0 and ok
+        if region ~= nil then gdi32.DeleteObject(region) end
+    end
     pcall(apply_steam_icon, hwnd)
     if glass then
         local tint = hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)
@@ -262,15 +267,7 @@ function apply_main_window_material()
         -- Transparent caption colour (DWMWA_COLOR_NONE) so the native title bar and
         -- the clear page share one unbroken sheet of dark frosted glass.
         ok = attr(35, 0xFFFFFFFE) and ok
-        -- Wipe any GDI background paint (e.g. #1E1E2E alpha=0) on the client DC so DWM
-        -- does not add it onto the acrylic backdrop.
-        clear_client_gdi(hwnd)
-        local cef = user32.FindWindowExA(hwnd, nil, 'CefBrowserWindow', nil)
-        if cef ~= nil then
-            clear_client_gdi(cef)
-            local chrome = user32.FindWindowExA(cef, nil, 'Chrome_WidgetWin_1', nil)
-            if chrome ~= nil then clear_client_gdi(chrome) end
-        end
+        if reset then clear_client_gdi(hwnd) end
         return ok and 'glass' or false
     end
     ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {0, 0, 0, 0})) == 0 and ok

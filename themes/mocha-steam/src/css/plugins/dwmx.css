@@ -287,21 +287,11 @@ html.MillenniumWindow_MainSteamWindow.mocha-main-glass.mocha-win-active ._1ENHEs
    (owner, 2026-12-14), so there is no front-only rule any more. */
 /* Shelf and nav section bands go clear so the glass sheet runs straight through them:
    their mantle fills (about 0.55 to 0.58 alpha) sat darker than the page tint around
-   them and read as cutoff bands across the main area (owner, 2026-12-14). */
-html.MillenniumWindow_MainSteamWindow ._2aw5aUUo3lrK6wxJb4_ms5,
+   them and read as cutoff bands across the main area (owner, 2026-12-14).
+   Keep .AddShowcase filled and full-width (owner reverted narrow pill 2026-12-15). */
+html.MillenniumWindow_MainSteamWindow ._2aw5aUUo3lrK6wxJb4_ms5:not(.AddShowcase),
 html.MillenniumWindow_MainSteamWindow ._1bq4x9pa4-9RLY-dXWUZTp {
     background-color: transparent !important;
-}
-/* Add shelf: a narrow dock centred on its row, filled like the sidebar Home bar a
-   touch darker, instead of the full-width bar (owner, 2026-12-14). */
-html.MillenniumWindow_MainSteamWindow ._3SkuN_ykQuWGF94fclHdhJ.AddShowcaseRow {
-    justify-content: center !important;
-}
-html.MillenniumWindow_MainSteamWindow ._3SkuN_ykQuWGF94fclHdhJ.AddShowcaseRow ._2aw5aUUo3lrK6wxJb4_ms5.AddShowcase {
-    width: fit-content !important;
-    flex: none !important;
-    padding: 6px 20px !important;
-    background-color: rgba(24, 24, 37, 0.62) !important;
 }
 /* Sidebar group headers: centre the toggle icon, name and count on one line instead
    of baseline alignment, which left them sitting unevenly (owner, 2026-12-14). */
