@@ -295,6 +295,22 @@ html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL 
             rgba(var(--mocha-main-fill, 35, 35, 51), var(--mocha-main-tint, 0.8)) 64px) !important;
     background-color: rgba(var(--mocha-main-fill, 35, 35, 51), var(--mocha-main-tint, 0.8)) !important;
 }
+/* In front the caption renders near-black (about 19,19,25 over the dark wallpaper;
+   measured 2026-12-15) while the band under it sits at 42,42,53, leaving a step at
+   the join. A dark film over the top rows lands them on the caption, fading into
+   the glass tint below the menu row so the frost stays. The plugin polls the
+   backend for OS focus (the page itself never reports DOM focus). */
+html.MillenniumWindow_MainSteamWindow.mocha-main-glass.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL {
+    background-image:
+        linear-gradient(to bottom,
+            rgba(22, 22, 30, 0.9) 0,
+            rgba(22, 22, 30, 0.9) 12px,
+            rgba(22, 22, 30, 0) 56px),
+        linear-gradient(to bottom,
+            rgba(var(--mocha-main-fill, 35, 35, 51), 0) 0,
+            rgba(var(--mocha-main-fill, 35, 35, 51), 0) 10px,
+            rgba(var(--mocha-main-fill, 35, 35, 51), var(--mocha-main-tint, 0.8)) 64px) !important;
+}
 /* The page tint is the same in front and behind (the add-on's main_tint): the glass
    must stay visible over the whole main area, as on the other riced apps. Raising the
    tint in front to chase the caption tone flattened the page and killed the blur

@@ -82,6 +82,15 @@ async function initialize() {
         mainWin = win;
         for (const type of ['focus', 'blur']) win.addEventListener(type, () => { markActive(win); scheduleMain(); });
         markActive(win);
+        // The main page never reports DOM focus (hasFocus stays false in front), so
+        // ask the backend which window is in front and poll it.
+        const pollActive = () => {
+            call('is_main_window_active').then(active => {
+                try { win.document.documentElement.classList.toggle('mocha-win-active', active); } catch (e) {}
+            });
+        };
+        pollActive();
+        setInterval(pollActive, 700);
         win.document.addEventListener('visibilitychange', scheduleMain);
         scheduleMain();
     };

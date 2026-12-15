@@ -257,6 +257,14 @@ function apply_main_window_material()
     return ok and 'solid' or false
 end
 
+-- The main page never reports DOM focus (document.hasFocus stays false even in
+-- front), so the frontend asks the backend which window is in front instead.
+function is_main_window_active()
+    local hwnd = user32.FindWindowA('SDL_app', 'Steam')
+    if hwnd == nil or not is_steam_helper(hwnd) then return false end
+    return user32.GetForegroundWindow() == hwnd
+end
+
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the
 -- main window. The frontend passes the window's own title; only Steam windows with
 -- exactly that title are touched.
