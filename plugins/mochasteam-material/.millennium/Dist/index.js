@@ -65,10 +65,11 @@ async function initialize() {
         // The alpha is the main_tint strength: the page paints the same Mocha tint
         // over its blur so the caption and the page read as one sheet.
         const value = typeof look === 'string' ? look.replace(/"/g, '') : '';
-        const match = /^glass(?::([\d.]+))?$/.exec(value);
+        const match = /^glass(?::([\d.]+)(?::(\d+,\d+,\d+))?)?$/.exec(value);
         const glass = !!match;
         try {
             if (match && match[1]) mainWin?.document?.documentElement?.style.setProperty('--mocha-main-tint', match[1]);
+            if (match && match[3]) mainWin?.document?.documentElement?.style.setProperty('--mocha-main-fill', match[3]);
         } catch (e) { console.error('[mochasteam-material]', e); }
         try { mainWin?.document?.documentElement?.classList.toggle('mocha-main-glass', glass); } catch (e) {}
     };

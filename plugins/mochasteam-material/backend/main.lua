@@ -250,8 +250,10 @@ function apply_main_window_material()
         ok = attr(35, hex(s.main_solid, SETTINGS_DEFAULTS.main_solid)) and ok
         -- The page tint comes back with the alpha so the theme can paint the same
         -- Mocha tint over the page's blur: caption and page stay one sheet.
+        -- The fill colour rides along so the page tint matches the accent colour.
         local alpha = math.floor(tint / 0x1000000) / 255
-        return ok and string.format('glass:%.2f', alpha) or false
+        local fill = string.format('%d,%d,%d', tint % 256, math.floor(tint / 256) % 256, math.floor(tint / 65536) % 256)
+        return ok and string.format('glass:%.2f:%s', alpha, fill) or false
     end
     ok = attr(35, hex(s.main_solid, SETTINGS_DEFAULTS.main_solid)) and ok
     return ok and 'solid' or false

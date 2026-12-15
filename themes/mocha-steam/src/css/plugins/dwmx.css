@@ -296,16 +296,16 @@ html.MillenniumWindow_MainSteamWindow.mocha-main-glass ._1ENHEsrSLcTRtPQFl1F-wL 
     background-color: rgba(var(--mocha-main-fill, 35, 35, 51), var(--mocha-main-tint, 0.8)) !important;
 }
 /* In front the caption renders near-black (about 19,19,25 over the dark wallpaper;
-   measured 2026-12-15) while the band under it sits at 42,42,53, leaving a step at
-   the join. A dark film over the top rows lands them on the caption, fading into
-   the glass tint below the menu row so the frost stays. The plugin polls the
-   backend for OS focus (the page itself never reports DOM focus). */
+   measured 2026-12-15) while the frosty band under it sits much lighter, leaving a
+   step at the join. A dark film over the top rows lands them on the caption,
+   fading into the glass tint below the menu row so the frost stays. The plugin
+   polls the backend for OS focus (the page itself never reports DOM focus). */
 html.MillenniumWindow_MainSteamWindow.mocha-main-glass.mocha-win-active ._1ENHEsrSLcTRtPQFl1F-wL {
     background-image:
         linear-gradient(to bottom,
-            rgba(24, 24, 33, 0.82) 0,
-            rgba(24, 24, 33, 0.82) 12px,
-            rgba(24, 24, 33, 0) 56px),
+            rgba(18, 18, 25, 0.9) 0,
+            rgba(18, 18, 25, 0.9) 12px,
+            rgba(18, 18, 25, 0) 56px),
         linear-gradient(to bottom,
             rgba(var(--mocha-main-fill, 35, 35, 51), 0) 0,
             rgba(var(--mocha-main-fill, 35, 35, 51), 0) 10px,
