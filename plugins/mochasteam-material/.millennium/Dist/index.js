@@ -80,6 +80,7 @@ async function initialize() {
         let wasIconic = false;
         let movePending = false;
         let lastActive = null;
+        let pollDelay = 700;
         const pollState = () => {
             Millennium.callServerMethod(pluginName, 'main_window_state', {}).then(raw => {
                 const state = typeof raw === 'string' ? raw.replace(/"/g, '') : '';
@@ -88,9 +89,11 @@ async function initialize() {
                 const active = parts[0] === '1';
                 const rect = parts[1] || '';
                 const iconic = parts[2] === '1';
-                // Mouse capture means the modal drag loop is running: hold every
-                // reassert until it ends, DWM calls mid-drag tear the repaint.
+                // The window is being dragged or resized by hand: hold every reassert
+                // until it ends, so no window call lands in the middle of a drag.
                 const capturing = parts[3] === '1';
+                // A drag can start and end inside 700 ms, so look more often in front.
+                pollDelay = !iconic && (active || capturing) ? 150 : 700;
                 // During a drag the page drops its own blur passes and holds the
                 // highlight class (dwmx.css: html.mocha-dragging turns off filters).
                 try {
@@ -122,8 +125,8 @@ async function initialize() {
                 lastRect = rect;
             }).catch(() => {});
         };
-        pollState();
-        setInterval(pollState, 700);
+        const tick = () => { pollState(); setTimeout(tick, pollDelay); };
+        tick();
         win.document.addEventListener('visibilitychange', () => {
             if (!win.document.hidden) scheduleMain(true);
         });

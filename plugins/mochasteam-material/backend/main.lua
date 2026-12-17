@@ -1,4 +1,5 @@
 local ffi = require('ffi')
+local bit = require('bit')
 local millennium = require('millennium')
 local logger = require('logger')
 ffi.cdef[[
@@ -19,21 +20,12 @@ int GetWindowRect(void*, MochaRect*);
 int GetWindowTextLengthA(void*);
 int IsIconic(void*);
 void* GetForegroundWindow(void);
-void* GetCapture(void);
-typedef struct { unsigned long flags; int enable; void* region; int transition; } MochaBlurBehind;
-long DwmEnableBlurBehindWindow(void*, const MochaBlurBehind*);
-void* CreateRectRgn(int, int, int, int);
-int DeleteObject(void*);
-void* GetStockObject(int);
-int GetClientRect(void*, MochaRect*);
-void* GetDC(void*);
-int ReleaseDC(void*, void*);
-int FillRect(void*, const MochaRect*, void*);
+typedef struct { unsigned long size; unsigned long flags; void* active; void* focus; void* capture; void* menu; void* movesize; void* caret; MochaRect caret_rect; } MochaGuiThread;
+int GetGUIThreadInfo(unsigned long, MochaGuiThread*);
 void* LoadImageA(void*, const char*, unsigned int, int, int, unsigned int);
 long SendMessageTimeoutA(void*, unsigned int, unsigned long, long, unsigned int, unsigned int, unsigned long*);
 ]]
 local user32 = ffi.load('user32')
-local gdi32 = ffi.load('gdi32')
 local kernel32 = ffi.load('kernel32')
 local dwmapi = ffi.load('dwmapi')
 
@@ -289,6 +281,16 @@ function is_main_window_active()
     return user32.GetForegroundWindow() == hwnd
 end
 
+-- True while Windows is moving or resizing this window by hand. GetCapture only sees the
+-- calling thread's own windows, so from steam.exe it was always empty for this window
+-- (it belongs to steamwebhelper.exe); the window's own thread has to be asked instead.
+local function is_moving(hwnd)
+    local info = ffi.new('MochaGuiThread')
+    info.size = ffi.sizeof(info)
+    if user32.GetGUIThreadInfo(user32.GetWindowThreadProcessId(hwnd, nil), info) == 0 then return false end
+    return bit.band(info.flags, 0x2) ~= 0 and info.movesize == hwnd -- GUI_INMOVESIZE
+end
+
 -- Focus, position and iconic state in one string, so the frontend can reassert
 -- the glass after any of them changes (the T3 keepMaterial pattern): other mods
 -- can leave the backdrop stale across focus, move and cloak cycles.
@@ -302,10 +304,8 @@ function main_window_state()
         rs = string.format('%d,%d,%d,%d', rect[0].left, rect[0].top, rect[0].right, rect[0].bottom)
     end
     local iconic = user32.IsIconic(hwnd) ~= 0 and 1 or 0
-    -- Capture flag: set while the window owns the mouse (the modal drag loop).
-    -- The frontend holds its reassert calls off during that window (pass 28).
-    local capturing = user32.GetCapture() == hwnd and 1 or 0
-    return string.format('%d:%s:%d:%d', active, rs, iconic, capturing)
+    -- The frontend holds its reassert calls off while the window is being dragged.
+    return string.format('%d:%s:%d:%d', active, rs, iconic, is_moving(hwnd) and 1 or 0)
 end
 
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the
