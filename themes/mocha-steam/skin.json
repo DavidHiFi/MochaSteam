@@ -1373,10 +1373,6 @@
             "TargetJs": "src/js/utils.js"
         },
         {
-            "MatchRegexString": ".*",
-            "TargetJs": "src/js/rice-caret.js"
-        },
-        {
             "MatchRegexString": "^Steam$",
             "TargetCss": "src/css/libraryroot.custom.css",
             "TargetJs": "src/js/libraryroot.custom.js"
