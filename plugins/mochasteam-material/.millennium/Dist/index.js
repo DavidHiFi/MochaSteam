@@ -80,6 +80,9 @@ async function initialize() {
         let wasIconic = false;
         let movePending = false;
         let lastActive = null;
+        let lastStyler = null;
+        let hiddenSince = 0;
+        let woken = false;
         let pollDelay = 700;
         const pollState = () => {
             Millennium.callServerMethod(pluginName, 'main_window_state', {}).then(raw => {
@@ -100,8 +103,30 @@ async function initialize() {
                     win.document.documentElement.classList.toggle('mocha-dragging', capturing);
                     if (!capturing) win.document.documentElement.classList.toggle('mocha-win-active', active);
                 } catch (e) {}
-                // Cheap reassert on focus change only (caption colour, backdrop type,
-                // frame): no accent toggle, so no flicker. Guards against the title-bar
+                // Seamless Controls was switched on, off or updated: it strips or repaints
+                // this window while it loads or unloads, so lay the whole sheet again after.
+                const styler = parts[4] || '';
+                if (!capturing && !iconic && parts.length > 4) {
+                    if (lastStyler !== null && styler !== lastStyler) {
+                        cancelMain();
+                        cancelMain = burst(() => applyMain(true), [1500, 5000, 15000]);
+                    }
+                    lastStyler = styler;
+                }
+                // On screen but the page still thinks it is hidden: it would stay half drawn.
+                // Wake it once per episode, after 3 s so a normal show has time to land.
+                if (parts[5] === '1' && !iconic && !capturing && win.document.hidden) {
+                    hiddenSince ||= Date.now();
+                    if (!woken && Date.now() - hiddenSince > 3000) {
+                        woken = true;
+                        call('wake_main_window').then(() => scheduleMain(true));
+                    }
+                } else {
+                    hiddenSince = 0;
+                    woken = false;
+                }
+                // Reassert on focus change only (blur, caption colour, backdrop type,
+                // frame): no accent off step, so no flicker. Guards against the title-bar
                 // mod repainting the caption flat on focus if its Steam exclusion is lost.
                 if (!capturing && lastActive !== null && active !== lastActive && !iconic) applyMain(false);
                 lastActive = active;

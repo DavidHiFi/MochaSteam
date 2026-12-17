@@ -3,6 +3,7 @@ local bit = require('bit')
 local millennium = require('millennium')
 local logger = require('logger')
 ffi.cdef[[
+typedef struct { long left; long top; long right; long bottom; } MochaRect;
 void* FindWindowA(const char*, const char*);
 unsigned long GetWindowThreadProcessId(void*, unsigned long*);
 void* OpenProcess(unsigned long, int, unsigned long);
@@ -15,10 +16,19 @@ long DwmSetWindowAttribute(void*, unsigned long, const void*, unsigned long);
 void* FindWindowExA(void*, void*, const char*, const char*);
 typedef struct { int left; int right; int top; int bottom; } MochaMargins;
 long DwmExtendFrameIntoClientArea(void*, const MochaMargins*);
-typedef struct { long left; long top; long right; long bottom; } MochaRect;
+typedef struct { unsigned long flags; int enable; void* region; int maximised; } MochaBlurBehind;
+long DwmEnableBlurBehindWindow(void*, const MochaBlurBehind*);
+void* CreateRectRgn(int, int, int, int);
+int DeleteObject(void*);
+void* GetDC(void*);
+int ReleaseDC(void*, void*);
+int GetClientRect(void*, MochaRect*);
+int PatBlt(void*, int, int, int, int, unsigned long);
+long RegGetValueA(intptr_t, const char*, const char*, unsigned long, unsigned long*, void*, unsigned long*);
 int GetWindowRect(void*, MochaRect*);
 int GetWindowTextLengthA(void*);
 int IsIconic(void*);
+int IsWindowVisible(void*);
 void* GetForegroundWindow(void);
 typedef struct { unsigned long size; unsigned long flags; void* active; void* focus; void* capture; void* menu; void* movesize; void* caret; MochaRect caret_rect; } MochaGuiThread;
 int GetGUIThreadInfo(unsigned long, MochaGuiThread*);
@@ -28,6 +38,8 @@ long SendMessageTimeoutA(void*, unsigned int, unsigned long, long, unsigned int,
 local user32 = ffi.load('user32')
 local kernel32 = ffi.load('kernel32')
 local dwmapi = ffi.load('dwmapi')
+local gdi32 = ffi.load('gdi32')
+local advapi32 = ffi.load('advapi32')
 
 -- Steam names each toast window notificationtoasts_<notificationID>_desktop, so the
 -- frontend passes the real name. Only that window family is accepted.
@@ -228,8 +240,6 @@ function apply_main_window_material(force_reset)
     local function attr(id, value)
         return dwm_direct.DwmSetWindowAttribute(hwnd, id, ffi.new('unsigned long[1]', value), 4) == 0
     end
-    -- No GDI FillRect wipe: painting the client black (pass 24) coincided with the
-    -- window going pitch black during drags, so the black fill is gone for good.
     local ok = attr(38, 1) -- no system backdrop: type 3 and 4 draw flat grey here
     ok = attr(20, 1) and ok -- dark title bar
     ok = attr(33, 2) and ok -- rounded corners
@@ -238,12 +248,17 @@ function apply_main_window_material(force_reset)
     -- restore from tray. Doing it on focus or drag flickers and can leave the window black.
     if reset then
         accent(0, 0)
-        -- No DwmEnableBlurBehindWindow here any more: the accent acrylic already
-        -- blurs, and the extra whole-window blur passes smeared drags (pass 28).
     end
     pcall(apply_steam_icon, hwnd)
     if glass then
         local tint = hex(s.main_tint, SETTINGS_DEFAULTS.main_tint)
+        -- Blur-behind is part of the sheet, and its place matters (pass 31, measured on the
+        -- live window). Once anything takes it off, as Seamless Controls does when it is
+        -- switched off, Windows ignores the tint and fills the window solid #11111B until
+        -- blur-behind is back AND the frame and caption colour are set again after it.
+        local region = gdi32.CreateRectRgn(0, 0, -1, -1)
+        ok = dwm_direct.DwmEnableBlurBehindWindow(hwnd, ffi.new('MochaBlurBehind', {3, 1, region, 0})) == 0 and ok
+        if region ~= nil then gdi32.DeleteObject(region) end
         ok = accent(4, tint) and ok
         -- The page content lives in the CEF child window, not the SDL parent, and
         -- DWM's drag snapshot only carries the surfaces with their own backdrops.
@@ -266,8 +281,22 @@ function apply_main_window_material(force_reset)
         -- Transparent caption colour (DWMWA_COLOR_NONE) so the native title bar and
         -- the clear page share one unbroken sheet of dark frosted glass.
         ok = attr(35, 0xFFFFFFFE) and ok
+        -- Steam paints this window's own surface solid #1E1E2E while it starts. Under
+        -- blur-behind Windows adds that paint to the glass, so the page came up pale
+        -- (about 52,52,80) beside a dark title bar (pass 32, measured over two starts).
+        -- Black means clear here, so wipe it. Blur-behind must already be on.
+        local dc = user32.GetDC(hwnd)
+        if dc ~= nil then
+            local area = ffi.new('MochaRect[1]')
+            if user32.GetClientRect(hwnd, area) ~= 0 then
+                gdi32.PatBlt(dc, 0, 0, area[0].right, area[0].bottom, 0x42) -- BLACKNESS
+            end
+            user32.ReleaseDC(hwnd, dc)
+        end
         return ok and 'glass' or false
     end
+    accent(0, 0)
+    dwm_direct.DwmEnableBlurBehindWindow(hwnd, ffi.new('MochaBlurBehind', {1, 0, nil, 0}))
     ok = dwm_direct.DwmExtendFrameIntoClientArea(hwnd, ffi.new('MochaMargins', {0, 0, 0, 0})) == 0 and ok
     ok = attr(35, hex(s.main_solid, SETTINGS_DEFAULTS.main_solid)) and ok
     return ok and 'solid' or false
@@ -291,12 +320,27 @@ local function is_moving(hwnd)
     return bit.band(info.flags, 0x2) ~= 0 and info.movesize == hwnd -- GUI_INMOVESIZE
 end
 
+-- Seamless Controls also styles this window, and takes all glass off it when the mod is
+-- switched off or updated. Its on/off state and file name change at that moment, so the
+-- frontend can lay the sheet again. Empty when the mod is not installed.
+local MOD_KEY = 'SOFTWARE\\Windhawk\\Engine\\Mods\\local@seamless-controls'
+local function styler_stamp()
+    local HKLM = ffi.cast('intptr_t', ffi.cast('int32_t', 0x80000002))
+    local off = ffi.new('unsigned long[1]')
+    local size = ffi.new('unsigned long[1]', 4)
+    if advapi32.RegGetValueA(HKLM, MOD_KEY, 'Disabled', 0x10010, nil, off, size) ~= 0 then return '' end
+    local name = ffi.new('char[260]')
+    size[0] = 260
+    if advapi32.RegGetValueA(HKLM, MOD_KEY, 'LibraryFileName', 0x10002, nil, name, size) ~= 0 then return tostring(tonumber(off[0])) end
+    return tonumber(off[0]) .. '-' .. ffi.string(name):gsub('[:"]', '')
+end
+
 -- Focus, position and iconic state in one string, so the frontend can reassert
 -- the glass after any of them changes (the T3 keepMaterial pattern): other mods
 -- can leave the backdrop stale across focus, move and cloak cycles.
 function main_window_state()
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
-    if hwnd == nil or not is_steam_helper(hwnd) then return '0:0,0,0,0:1:0' end
+    if hwnd == nil or not is_steam_helper(hwnd) then return '0:0,0,0,0:1:0::0' end
     local active = user32.GetForegroundWindow() == hwnd and 1 or 0
     local rect = ffi.new('MochaRect[1]')
     local rs = '0,0,0,0'
@@ -305,7 +349,20 @@ function main_window_state()
     end
     local iconic = user32.IsIconic(hwnd) ~= 0 and 1 or 0
     -- The frontend holds its reassert calls off while the window is being dragged.
-    return string.format('%d:%s:%d:%d', active, rs, iconic, is_moving(hwnd) and 1 or 0)
+    local visible = user32.IsWindowVisible(hwnd) ~= 0 and 1 or 0
+    return string.format('%d:%s:%d:%d:%s:%d', active, rs, iconic, is_moving(hwnd) and 1 or 0, styler_stamp(), visible)
+end
+
+-- The window can be on screen while Steam still has its page marked hidden, and a hidden
+-- page stops drawing new content (covers and the sidebar went missing, pass 31). Repeat
+-- Windows' own "you are now shown" message. It does not show, raise or focus anything.
+function wake_main_window()
+    local hwnd = user32.FindWindowA('SDL_app', 'Steam')
+    if hwnd == nil or not is_steam_helper(hwnd) then return false end
+    if user32.IsWindowVisible(hwnd) == 0 or user32.IsIconic(hwnd) ~= 0 then return false end
+    local result = ffi.new('unsigned long[1]')
+    logger:info('Steam window is on screen but its page is marked hidden: sending the shown message')
+    return user32.SendMessageTimeoutA(hwnd, 0x18, 1, 0, 0x2, 1000, result) ~= 0 -- WM_SHOWWINDOW
 end
 
 -- Small windows (game properties, settings, dialogs) get the same glass caption as the
