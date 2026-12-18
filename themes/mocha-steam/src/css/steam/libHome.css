@@ -12,6 +12,14 @@
 ._2Nq6ov7A1hGcHXVOXNt_OE {
     border-top: none;
 }
+/* Library right-hand area. Steam's 18 Dec 2026 update renamed it and gave it a solid
+   grey-blue gradient (45,51,60 to 23,29,37) that covered the window's glass, so the
+   whole window looked flat and dark. Clear it so the glass shows through again. */
+.DesktopUI ._4jbG0oe2QO4-,
+.DesktopUI .CejrUD0B-k8- {
+    background-color: transparent;
+    background-image: none;
+}
 ._2gSXCB6PbOlMxslr8hm6dm,
 .u1xD3KJEgksF_J_5TLZzO,
 ._2sNr7PFYcJZWNkEMCDVVPR {
