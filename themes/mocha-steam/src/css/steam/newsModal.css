@@ -1,7 +1,8 @@
 /* Backdrop */
 ._37MAYpIjl0IDA1xVhhsuX8>div {
     border-radius: var(--st-border-radius);
-    backdrop-filter: brightness(0.2) !important;
+    -webkit-backdrop-filter: blur(24px) brightness(0.45) saturate(1.3) !important;
+    backdrop-filter: blur(24px) brightness(0.45) saturate(1.3) !important;
 }
 
 

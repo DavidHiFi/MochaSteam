@@ -1,6 +1,9 @@
 /* Backdrop */
 ._37MAYpIjl0IDA1xVhhsuX8 ._19eb8NMS53lqZR33su0kTr {
-    backdrop-filter: brightness(0.2);
+    /* Frosted: the page behind the pop-up is blurred and dimmed, never readable */
+    -webkit-backdrop-filter: blur(24px) brightness(0.45) saturate(1.3);
+    backdrop-filter: blur(24px) brightness(0.45) saturate(1.3);
+    background-color: rgba(17, 17, 27, 0.55);
 }
 
 
@@ -184,4 +187,8 @@
 .DesktopUI ._7Ul8rpgfZss- {
     background-color: transparent;
     background-image: none;
+}
+/* The pop-up itself: near-solid Mocha so nothing behind it can be read */
+.DesktopUI .zzZHPq5ySQ8-.s-4Tvi-gdH4- {
+    background-color: rgba(30, 30, 46, 0.88);
 }
