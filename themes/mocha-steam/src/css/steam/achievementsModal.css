@@ -151,3 +151,37 @@
 ._3eXGQY1UQSHRwf-0Ouzrlj {
     gap: 0;
 }
+
+/*
+! Steam's 18 Dec 2026 update
+  These parts got new names that the theme's older rules no longer reach, so they came
+  back in Steam's own blue-grey. Give them the same see-through Mocha as the rest.
+*/
+/* Progress header, friends bar, hidden-achievement row */
+.DesktopUI .HEEsuypcul0-,
+.DesktopUI ._8xvqsidQRw8-,
+.DesktopUI .Syca5vmthuQ-,
+.DesktopUI .JI70sNXU-F0-.hA-ldQzzhLQ- {
+    border-radius: 12px;
+    background-image: none;
+    background-color: rgba(30, 30, 46, 0.55);
+}
+
+/* Search box and the "?" icon tile */
+.DesktopUI .sa-yPhXDpWI-.zANRA1HSa28-,
+.DesktopUI .BfBoDdNJ2hc-.rC6xro2ZWbk- {
+    border-radius: 12px;
+    background-color: rgba(24, 24, 37, 0.6);
+}
+
+/* Progress bar track */
+.DesktopUI .gKxbRyrbiIU- {
+    background-image: none;
+    background-color: rgba(69, 71, 90, 0.6);
+}
+
+/* Game page: the grey strip behind the Store Page / DLC / Community Hub links */
+.DesktopUI ._7Ul8rpgfZss- {
+    background-color: transparent;
+    background-image: none;
+}
