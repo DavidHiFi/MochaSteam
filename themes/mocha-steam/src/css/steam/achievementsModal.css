@@ -1,9 +1,10 @@
 /* Backdrop */
 ._37MAYpIjl0IDA1xVhhsuX8 ._19eb8NMS53lqZR33su0kTr {
-    /* Frosted: the page behind the pop-up is blurred and dimmed, never readable */
-    -webkit-backdrop-filter: blur(24px) brightness(0.45) saturate(1.3);
-    backdrop-filter: blur(24px) brightness(0.45) saturate(1.3);
-    background-color: rgba(17, 17, 27, 0.55);
+    /* Just a light tint. The blur is done on the game page itself (below), because the
+       page's own glass panels stop a blur set here from reaching them. */
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(17, 17, 27, 0.35);
 }
 
 
@@ -188,7 +189,15 @@
     background-color: transparent;
     background-image: none;
 }
-/* The pop-up itself: near-solid Mocha so nothing behind it can be read */
+/* The pop-up itself: Mocha glass over the blurred page */
 .DesktopUI .zzZHPq5ySQ8-.s-4Tvi-gdH4- {
-    background-color: rgba(30, 30, 46, 0.88);
+    background-color: rgba(30, 30, 46, 0.72);
+}
+/* While the achievements pop-up is open, blur the game page under it so nothing reads
+   through, and ease the blur in and out. --st-modal-blur and --st-modal-blur-speed change it. */
+.DesktopUI .Ts7QPz3pNsA- > .CejrUD0B-k8- {
+    transition: filter var(--st-modal-blur-speed, 200ms) ease-out;
+}
+.DesktopUI .Ts7QPz3pNsA-:has(> ._94dqu89EqN0- > .Zq-h9GbGs8Y-) > .CejrUD0B-k8- {
+    filter: var(--st-modal-blur, blur(28px) brightness(0.6) saturate(1.3));
 }
