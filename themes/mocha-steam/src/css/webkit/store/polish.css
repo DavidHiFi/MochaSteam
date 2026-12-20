@@ -40,7 +40,7 @@
 .Panel.Focusable:has(> div form[role="search"]):not(:has(> .Panel form[role="search"])) [role="button"],
 .Panel.Focusable:has(> div form[role="search"]):not(:has(> .Panel form[role="search"])) a.Focusable {
     height: 34px !important;
-    margin: 0 2px !important;
+    margin: 0 !important;
     border-radius: 999px !important;
     color: rgb(var(--st-text-strong)) !important;
     background-color: transparent !important;
