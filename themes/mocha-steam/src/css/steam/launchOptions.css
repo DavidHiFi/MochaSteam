@@ -1,0 +1,134 @@
+/*
+! Launch options dialog
+& Steam's own "Select launch option" window, opened from Play when a game has
+& more than one launch option (Steam_LaunchOption_Game / LaunchOptionsDialog_*).
+& It had no Mocha styling: flat #25282e surface, 2px corners, stock blue buttons,
+& and no hovered state on the window edge.
+& Selectors mirror Steam's own chain (._3ZGAogR97jc- .wE3y7enLwHY- .zyhbxDURg58- ...)
+& with a body prefix so the theme wins the cascade.
+*/
+
+/* Frame: opaque Mocha (a dialog inside the main window cannot sample a native
+   backdrop, so no blur and no alpha), the house edge at rest, and the
+   blue-to-mauve ring while the pointer is over it. */
+body ._3ZGAogR97jc- {
+    position: relative;
+    padding: 12px;
+    border-radius: var(--st-border-radius);
+    color: rgb(205, 214, 244);
+    background: #1e1e2e;
+    box-shadow: inset 0 0 0 2px rgb(69 71 90 / 90%);
+}
+body ._3ZGAogR97jc-::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgb(var(--mocha-ring-a, 137, 180, 250)), rgb(var(--mocha-ring-b, 203, 166, 247)));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+    pointer-events: none;
+}
+body ._3ZGAogR97jc-:hover::after {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    body ._3ZGAogR97jc-::after {
+        transition: none;
+    }
+}
+
+/* Game name */
+body ._3ZGAogR97jc- .fvQMzWsdSWQ- {
+    color: rgb(205, 214, 244);
+}
+
+/* "Select launch option (n)" */
+body ._3ZGAogR97jc- .wE3y7enLwHY- .x5RCvDpIEl8- {
+    margin: 8px 0 6px;
+    color: rgb(var(--st-accent-1, 137, 180, 250));
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Options list */
+body ._3ZGAogR97jc- .wE3y7enLwHY- .zyhbxDURg58- {
+    gap: 6px;
+    padding: 8px;
+    border: none;
+    border-radius: calc(var(--st-border-radius) - 4px);
+    background: #181825;
+    box-shadow: inset 0 0 0 2px rgb(69 71 90 / 90%);
+}
+
+/* One launch option */
+body ._3ZGAogR97jc- .wE3y7enLwHY- .zyhbxDURg58- .G4ycl6iKjew- {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: calc(var(--st-border-radius) - 10px);
+    background: rgb(49 50 68 / 45%);
+    transition: background-color 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+body ._3ZGAogR97jc- .wE3y7enLwHY- .zyhbxDURg58- .G4ycl6iKjew-:hover {
+    background: rgb(49 50 68 / 75%);
+    box-shadow: inset 0 0 0 1px rgb(var(--mocha-ring-a, 137, 180, 250) / 55%);
+}
+body ._3ZGAogR97jc- .wE3y7enLwHY- .zyhbxDURg58- .G4ycl6iKjew- label {
+    color: rgb(205, 214, 244);
+    font-weight: 400;
+}
+
+/* Help text */
+body ._3ZGAogR97jc- .wE3y7enLwHY- .lW4kCjxd4kA- {
+    color: rgb(166, 173, 200);
+}
+
+/* Button row */
+body ._3ZGAogR97jc- .KVtgQIySK-g- {
+    gap: 8px;
+    margin: 8px 0 0;
+}
+body ._3ZGAogR97jc- .KVtgQIySK-g- .WheQEuSrcjw-,
+body ._3ZGAogR97jc- .KVtgQIySK-g- .OZPm0WvYsbY- {
+    box-sizing: border-box;
+    min-width: 96px;
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    transition: background-color 0.15s ease-out, color 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+/* Play: the blue accent, crust ink on the pastel fill */
+body ._3ZGAogR97jc- .KVtgQIySK-g- .WheQEuSrcjw- {
+    color: #11111b;
+    background: rgb(var(--st-accent-1, 137, 180, 250));
+}
+body ._3ZGAogR97jc- .KVtgQIySK-g- .WheQEuSrcjw-:hover,
+body ._3ZGAogR97jc- .KVtgQIySK-g- .WheQEuSrcjw-:active {
+    color: #11111b;
+    background: rgb(var(--st-accent-2, 203, 166, 247));
+    box-shadow: 0 0 0 2px rgb(var(--mocha-ring-a, 137, 180, 250) / 35%);
+}
+
+/* Cancel */
+body ._3ZGAogR97jc- .KVtgQIySK-g- .OZPm0WvYsbY- {
+    color: rgb(205, 214, 244);
+    background: #313244;
+    box-shadow: inset 0 0 0 1px rgb(69 71 90 / 90%);
+}
+body ._3ZGAogR97jc- .KVtgQIySK-g- .OZPm0WvYsbY-:hover {
+    background: rgb(49 50 68 / 80%);
+    box-shadow: inset 0 0 0 1px rgb(var(--mocha-ring-a, 137, 180, 250) / 60%);
+}
+body ._3ZGAogR97jc- .KVtgQIySK-g- .OZPm0WvYsbY-:active {
+    background: #181825;
+}

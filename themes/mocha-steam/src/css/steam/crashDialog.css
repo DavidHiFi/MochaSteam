@@ -40,6 +40,13 @@ html:not(.ModalDialogPopup) body .ModalPosition_Content:hover::after {
     }
 }
 
+/* The Developer Information box (Exit Code, Crash Dump, Plugin Logs) is noise
+   for the owner, so the whole section is removed, not just its fills
+   (owner, 2026-12-11). The text still lives in Millennium's log files. */
+body .GenericConfirmDialog .DialogBody .DialogBodyText > .DialogControlsSection:not(#a) {
+    display: none !important;
+}
+
 /* Info rows: no filled box. */
 body .GenericConfirmDialog .DialogControlsSection .Field.Panel:not(#a),
 body .GenericConfirmDialog .DialogControlsSection .Field.Panel:not(#a):hover,
@@ -52,6 +59,9 @@ body .GenericConfirmDialog .DialogControlsSection .Field.Panel:not(#a):focus-wit
     padding-right: 0 !important;
 }
 
+/* 2026-12-21: the owner asked to remove the whole filled box that lists the
+   exit code, crash dump and plugin logs. The section sits inside the
+   dialog's body text; the info stays in Millennium's own logs. */
 body .GenericConfirmDialog .DialogControlsSection .Field.Panel:not(#a)::before,
 body .GenericConfirmDialog .DialogControlsSection .Field.Panel:not(#a)::after {
     display: none !important;
