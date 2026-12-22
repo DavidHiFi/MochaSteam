@@ -2031,3 +2031,20 @@ div:has(>._1J21tLst5SEhBPkVRT53UV._28ZR8gHitOrJaSLxcIAl2p) {
 
 /* pass 3: the theme draws the gifted medal as a glyph; hide the stock picture that poked out below it */
 ._1tIg-QIrwMNtCm7NcYADyi.k-QNT9kzOEOvG0U_kGmwr > svg[viewBox="0 0 512 512"] { display: none !important; }
+
+/* Banner text was readable through the play button, the cloud and last-played
+   pills, and the activity box. A tint does not hide it. The thick blur does.
+   The fill stays light so the glass does not turn into a dark slab. */
+html.MillenniumWindow_MainSteamWindow :is(
+    .KdVXoRuMVqo-.ucMtLnTJ6s4-,
+    .zYBiAqKq8tI-,
+    .zYBiAqKq8tI- .d3J8HVSgp8Y-,
+    .gQL2XzFZqMo-,
+    .uSPWpZWGB-M-,
+    ._3hcvNUmPUSU-,
+    .pPDrGEY0Zu4-
+):not(#a):not(#b):not(#c):not(#d) {
+    -webkit-backdrop-filter: blur(20px) blur(20px) blur(20px) saturate(1.5) !important;
+    backdrop-filter: blur(20px) blur(20px) blur(20px) saturate(1.5) !important;
+    background-color: rgba(24, 24, 37, 0.55) !important;
+}

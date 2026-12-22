@@ -1,4 +1,7 @@
 (() => {
+// The glass sheet only shows through once this is set. The add-on used to
+// add it from the page and that call is gone, so the page stayed a flat dark fill.
+document.documentElement.classList.add('mocha-main-glass');
 // Page-state flags for the stylesheets. A `body:has(.x)` selector makes Chrome
 // re-check the whole page on every DOM change: on a Library game page that
 // cost ~400 ms per change (measured 2026-11-12). The CSS matches these body

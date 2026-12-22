@@ -209,49 +209,16 @@ div.ModalPosition_TopBar {
     display: none;
 }
 
-/* Buttons: Windows (Seamless Title Bars) draws coloured caption dots in this corner, but Steam
-   never passes clicks there to Windows. So Steam's own buttons stay as invisible click spots laid
-   exactly over the dots. Tune with --st-caption-btn-w (one button), --st-caption-btn-right (gap to
-   the window edge) and --st-caption-btn-h. */
-.title-area .title-bar-actions.window-controls {
-    display: flex !important;
-    flex-direction: row !important;
-    position: absolute !important;
-    top: 0 !important;
-    right: var(--st-caption-btn-right, 7px) !important;
-    max-height: unset;
-    height: var(--st-caption-btn-h, 30px) !important;
-    width: auto !important;
-    gap: 0 !important;
-    opacity: 1 !important;
-    -webkit-app-region: no-drag !important;
+/* Buttons. Windows draws the coloured dots and their hover. Steam's own
+   buttons stay off this bar so they can't cover those dots. */
+.title-area .title-bar-actions,
+.title-area .window-controls {
+    display: none !important;
 }
-.title-area .window-controls .title-area-icon {
-    position: relative !important;
-    width: var(--st-caption-btn-w, 40px) !important;
-    height: 100% !important;
-    background: transparent !important;
+.title-area .title-area-icon {
+    width: 42px;
+    height: 32px;
 }
-.title-area .window-controls .title-area-icon-inner { opacity: 0 !important; }
-.title-area .window-controls .minimizeButton { order: 1; }
-.title-area .window-controls .maximizeButton { order: 2; }
-.title-area .window-controls .closeButton { order: 3; }
-/* Hover: a ring round the drawn dot, blue easing to mauve; pressed is mauve. */
-.title-area .window-controls .title-area-icon::after {
-    content: "";
-    position: absolute;
-    left: 50%; top: 50%;
-    width: 22px; height: 22px;
-    translate: -50% -50%;
-    border-radius: 50%;
-    border: 2px solid #89B4FA;
-    box-sizing: border-box;
-    opacity: 0;
-    transition: opacity 150ms ease-out, border-color 400ms ease-out;
-    pointer-events: none;
-}
-.title-area .window-controls .title-area-icon:hover::after { opacity: 1; border-color: #CBA6F7; }
-.title-area .window-controls .title-area-icon:active::after { border-color: #B4BEFE; }
 
 
 /* Icons */

@@ -25,7 +25,9 @@ int ReleaseDC(void*, void*);
 int GetClientRect(void*, MochaRect*);
 int PatBlt(void*, int, int, int, int, unsigned long);
 long RegGetValueA(intptr_t, const char*, const char*, unsigned long, unsigned long*, void*, unsigned long*);
+long RegSetKeyValueA(intptr_t, const char*, const char*, unsigned long, const void*, unsigned long);
 int GetWindowRect(void*, MochaRect*);
+int InstallCaptionHits(void* hwnd);
 int GetWindowTextLengthA(void*);
 int IsIconic(void*);
 int IsWindowVisible(void*);
@@ -144,7 +146,7 @@ end
 -- The frontend calls this after every focus change.
 local SETTINGS_DEFAULTS = {
     main_glass = 'on',        -- on: dark frosted glass. off: solid main_solid colour
-    main_tint = '8C1B1111',   -- house glass tint, AABBGGRR: 8C = 55% of Mocha crust #11111B
+    main_tint = '552E1E1E',   -- house glass tint, AABBGGRR: 55 = 33% of Mocha base #1E1E2E
     main_solid = '2E1E1E',    -- solid colour, BBGGRR (#1E1E2E)
 }
 local SETTINGS_TEXT = [[
@@ -152,8 +154,8 @@ local SETTINGS_TEXT = [[
 ; Delete a line (or this file) to get its default back.
 ; main_glass: on = dark frosted glass over title bar and page, off = solid colour
 main_glass=on
-; main_tint: glass tint as AABBGGRR hex. Default 8C1B1111 (crust #11111B at 55%)
-main_tint=8C1B1111
+; main_tint: glass tint as AABBGGRR hex. Default 552E1E1E (base #1E1E2E at 33%)
+main_tint=552E1E1E
 ; main_solid: colour when main_glass is off, BBGGRR hex
 main_solid=2E1E1E
 ]]
@@ -227,9 +229,20 @@ local function apply_steam_icon(hwnd)
     set_icon(0, steam_icon_small or steam_icon_big) -- ICON_SMALL
     set_icon(1, steam_icon_big or steam_icon_small) -- ICON_BIG
 end
+local caption_hits
+local function install_caption_hits(hwnd)
+    if caption_hits == nil then
+        local path = (os.getenv('LOCALAPPDATA') or '') .. '\\MochaSteam\\caption-hits5.dll'
+        local ok, lib = pcall(ffi.load, path)
+        caption_hits = ok and lib or false
+        if not ok then logger:info('Caption dots stay dark: ' .. tostring(lib)) end
+    end
+    if caption_hits then pcall(function() caption_hits.InstallCaptionHits(hwnd) end) end
+end
 function apply_main_window_material(force_reset)
     local hwnd = user32.FindWindowA('SDL_app', 'Steam')
     if hwnd == nil or not is_steam_helper(hwnd) then return false end
+    install_caption_hits(hwnd)
     local s = read_settings()
     local glass = s.main_glass ~= 'off'
     local reset = force_reset == true or force_reset == 'true' or force_reset == 1
@@ -269,7 +282,7 @@ function apply_main_window_material(force_reset)
         if reset then
             local cef = user32.FindWindowExA(hwnd, nil, 'CefBrowserWindow', nil)
             if cef ~= nil then
-                local child_tint = (tint % 0x1000000) + 0x40000000
+                local child_tint = (tint % 0x1000000) + 0x20000000
                 local ca = ffi.new('MochaAccent[1]', {{4, 2, child_tint, 0}})
                 user32.SetWindowCompositionAttribute(cef, ffi.new('MochaComposition', {19, ca, ffi.sizeof(ca[0])}))
                 -- Accent only on the child too: its blur-behind pass doubled the
@@ -385,8 +398,21 @@ function apply_window_material(title)
     return applied
 end
 
+-- The glass needs Steam's "GPU accelerated rendering in web views". With it off Steam starts
+-- its web views in software mode, refuses a see-through page and the window goes black
+-- (22 Dec 2026). Turn it back on; Steam reads it at its next start.
+local function keep_gpu_web_views()
+    local HKCU = ffi.cast('intptr_t', 0x80000001)
+    local v, size = ffi.new('unsigned long[1]'), ffi.new('unsigned long[1]', 4)
+    if advapi32.RegGetValueA(HKCU, 'Software\\Valve\\Steam', 'GPUAccelWebViewsV3', 0x10, nil, v, size) == 0 and v[0] == 0 then
+        local one = ffi.new('unsigned long[1]', 1)
+        advapi32.RegSetKeyValueA(HKCU, 'Software\\Valve\\Steam', 'GPUAccelWebViewsV3', 4, one, 4)
+        logger:info('GPU web views were off, so the window draws black: switched back on for the next Steam start')
+    end
+end
+
 return {
-    on_load = function() millennium.ready() end,
+    on_load = function() pcall(keep_gpu_web_views) millennium.ready() end,
     on_frontend_loaded = function() end,
     on_unload = function() end,
 }
