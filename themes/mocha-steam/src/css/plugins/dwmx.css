@@ -241,6 +241,37 @@ body .ModalPosition_Content .PagedSettingsDialog {
     box-shadow: none;
 }
 
+/* In-page dialogs (2026-12-31, owner: "I can clearly see text behind it").
+   Steam's renderer fades a backdrop blur out near the edge of its own box, so
+   sharp cover art came back in a band about 40px wide inside every dialog.
+   More blur only widens that band. Frosting the dimmer behind the dialog
+   leaves nothing sharp to leak; the extra layers cover the same fade at the
+   edges of the Steam window.
+   Tunables: --mocha-scrim (dimmer tint), --mocha-scrim-blur. */
+html:not(.ModalDialogPopup) body .ModalOverlayBackground:not(#a) {
+    background: var(--mocha-scrim, rgba(17, 17, 27, 0.55)) !important;
+    -webkit-backdrop-filter: var(--mocha-scrim-blur, blur(24px) saturate(1.4)) !important;
+    backdrop-filter: var(--mocha-scrim-blur, blur(24px) saturate(1.4)) !important;
+}
+html:not(.ModalDialogPopup) body .FullModalOverlay:has(> .ModalOverlayBackground)::before,
+html:not(.ModalDialogPopup) body .FullModalOverlay:has(> .ModalOverlayBackground)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+/* On the clear glass window the page needs a solid base while a dialog is open,
+   or the blur is part transparent and the sharp page shows through it. */
+html.MillenniumWindow_MainSteamWindow.mocha-main-glass body:has(.FullModalOverlay > .ModalOverlayBackground):not(#a) {
+    background-color: rgb(var(--mocha-main-fill, 30, 30, 46)) !important;
+}
+/* Blur is off while the window is dragged, so the dialog goes solid until it lands. */
+html.MillenniumWindow_MainSteamWindow.mocha-dragging body .ModalPosition_Content:not(#a) {
+    background-color: rgb(24, 24, 37) !important;
+}
+
 body .DialogContent_InnerWidth,
 body ._2kwFFHckg8jvnwJfg9-la8,
 body .DialogBody > .Panel,

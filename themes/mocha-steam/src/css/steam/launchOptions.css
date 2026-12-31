@@ -44,6 +44,16 @@ body ._3ZGAogR97jc-:hover::after {
     }
 }
 
+/* Inside a Steam dialog the dialog itself is the glass, the edge and the ring
+   (dwmx.css, crashDialog.css), so this inner frame draws none of them. */
+html:not(.ModalDialogPopup) body .ModalPosition_Content ._3ZGAogR97jc- {
+    background: transparent;
+    box-shadow: none;
+}
+html:not(.ModalDialogPopup) body .ModalPosition_Content ._3ZGAogR97jc-::after {
+    display: none;
+}
+
 /* Game name */
 body ._3ZGAogR97jc- .fvQMzWsdSWQ- {
     color: rgb(205, 214, 244);
